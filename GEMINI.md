@@ -12,11 +12,13 @@ The application separates the static user interface from content data to optimiz
 * `index.html` - Static application shell, header, tabs, search, and modal container.
 * `css/style.css` - Visual styling, typography, responsive rules, and theme variables.
 * `js/app.js` - Data loader, search filtering, and modal interaction logic.
+* `serve.js` - Zero-dependency local development server (`node serve.js`).
+* `validate.js` - Automated schema, content quality, and placeholder guardrail auditor.
 * `data/ai.json` - Artificial Intelligence & Foundations research entries.
 * `data/edge.json` - Edge Computing & Micro-Inference research entries.
 * `data/transport.json` - Intelligent Transportation & Autonomous Mobility entries.
 * `data/enterprise.json` - AI-driven engineering practices, SDD paradigms, and roles.
-* `.github/workflows/deploy.yml` - Automated GitHub Pages deployment pipeline.
+* `.github/workflows/deploy.yml` - Automated GitHub Pages deployment pipeline with CI test gate.
 
 ---
 
@@ -61,11 +63,12 @@ Update the `data-publish-utc` attribute and label in `index.html`:
 </div>
 ```
 
-### 4. Verification & Validation
-Run JSON syntax validation before committing:
+### 4. Verification & Guardrail Audit
+Run the automated guardrail validation before staging:
 ```bash
-python3 -c "import json, glob; [json.load(open(f)) for f in glob.glob('data/*.json')]; print('JSON files validated successfully')"
+node validate.js
 ```
+*Never commit or push if `validate.js` fails.*
 
 ### 5. Commit and Synchronize
 ```bash

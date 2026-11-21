@@ -15,6 +15,41 @@ A minimalist knowledge portal tracking advancements in Artificial Intelligence, 
 
 ---
 
+## Local Development & Preview
+
+Because modern web browsers enforce security rules preventing relative JSON fetching via `file:///`, use one of the zero-dependency local preview methods below:
+
+### Option 1: Native Node.js (Recommended)
+No `npm install` needed—uses built-in Node.js modules:
+```bash
+node serve.js
+```
+Open **[http://localhost:8000](http://localhost:8000)** in your browser.
+
+### Option 2: Python 3
+```bash
+python3 -m http.server 8000
+```
+Open **[http://localhost:8000](http://localhost:8000)** in your browser.
+
+### Option 3: NPX Serve
+```bash
+npx serve .
+```
+
+---
+
+## Content Integrity & Pre-Commit Guardrails
+
+To prevent committing broken JSON, corrupted schemas, missing URLs, or placeholder text, run the automated validator:
+```bash
+node validate.js
+```
+
+This verification also runs automatically as a CI quality gate in GitHub Actions on every push to `main`. If validation fails, deployment to GitHub Pages is automatically blocked.
+
+---
+
 ## Architecture & Maintenance
 
 This repository utilizes a modular data architecture:

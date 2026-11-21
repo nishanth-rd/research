@@ -1,0 +1,174 @@
+#!/usr/bin/env node
+
+/**
+ * Automated Content Guardrails & Integrity Validator
+ * Checks JSON schemas, URL formats, placeholder tokens, and viewing content integrity.
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+const ROOT_DIR = __dirname;
+const DATA_DIR = path.join(ROOT_DIR, 'data');
+const EXPECTED_TABS = ['ai', 'edge', 'transport', 'enterprise'];
+
+console.log('🔍 Running Pre-Commit & CI Content Guardrails...\n');
+
+let hasErrors = false;
+
+function error(msg) {
+  console.error(`❌ [GUARDRAIL ERROR] ${msg}`);
+  hasErrors = true;
+}
+
+function success(msg) {
+  console.log(`✅ ${msg}`);
+}
+
+// 1. Validate Core Viewer Files Exist & Non-Empty
+const requiredViewerFiles = [
+  'index.html',
+  'css/style.css',
+  'js/app.js',
+  'LICENSE',
+  'README.md',
+  'GEMINI.md'
+];
+
+requiredViewerFiles.forEach(file => {
+  const filePath = path.join(ROOT_DIR, file);
+  if (!fs.existsSync(filePath)) {
+    error(`Required file missing: ${file}`);
+  } else {
+    const stat = fs.statSync(filePath);
+    if (stat.size === 0) {
+      error(`Required file is empty: ${file}`);
+    }
+  }
+});
+success('Core viewer files verified.');
+
+// 2. Validate index.html UTC timestamp format
+try {
+  const indexHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf-8');
+  const match = indexHtml.match(/data-publish-utc="([^"]+)"/);
+  if (!match) {
+    error('index.html is missing data-publish-utc attribute.');
+  } else {
+    const timestamp = match[1];
+    const parsedDate = new Date(timestamp);
+    if (isNaN(parsedDate.getTime()) || !timestamp.endsWith('Z')) {
+      error(`Invalid UTC timestamp in index.html: "${timestamp}". Must be ISO UTC (e.g. 2026-11-21T17:05:00Z).`);
+    } else {
+      success(`index.html publish timestamp valid: ${timestamp}`);
+    }
+  }
+} catch (e) {
+  error(`Could not read index.html: ${e.message}`);
+}
+
+// 3. Prohibited Placeholder Tokens
+const prohibitedTokens = ['TODO', 'FIXME', 'LOREM IPSUM', 'UNDEFINED', 'NULL', '[INSERT]'];
+
+function checkProhibitedTokens(text, context) {
+  const upper = text.toUpperCase();
+  prohibitedTokens.forEach(token => {
+    if (upper.includes(token)) {
+      error(`Prohibited placeholder token "${token}" found in ${context}`);
+    }
+  });
+}
+
+// 4. Validate Each Data File in data/
+EXPECTED_TABS.forEach(tabId => {
+  const fileName = `${tabId}.json`;
+  const filePath = path.join(DATA_DIR, fileName);
+
+  if (!fs.existsSync(filePath)) {
+    error(`Missing required data file: data/${fileName}`);
+    return;
+  }
+
+  let data;
+  try {
+    const raw = fs.readFileSync(filePath, 'utf-8');
+    checkProhibitedTokens(raw, `data/${fileName}`);
+    data = JSON.parse(raw);
+  } catch (e) {
+    error(`Failed to parse JSON in data/${fileName}: ${e.message}`);
+    return;
+  }
+
+  // Schema checks
+  if (data.tabId !== tabId) {
+    error(`data/${fileName} has mismatched tabId "${data.tabId}", expected "${tabId}"`);
+  }
+
+  if (!data.tabTitle || typeof data.tabTitle !== 'string') {
+    error(`data/${fileName} missing valid tabTitle`);
+  }
+
+  // Macro Trends Check
+  if (!data.macroTrends) {
+    error(`data/${fileName} missing macroTrends object`);
+  } else {
+    const mt = data.macroTrends;
+    if (!mt.title || !mt.timeframe || !Array.isArray(mt.points) || mt.points.length === 0) {
+      error(`data/${fileName} macroTrends has incomplete structure or empty points`);
+    }
+    if (!mt.disclaimer || !mt.disclaimer.includes('AI-Generated')) {
+      error(`data/${fileName} macroTrends missing required red AI disclaimer text`);
+    }
+  }
+
+  // Item checks
+  const items = (data.papers || []).concat(data.paradigms || []);
+  if (items.length === 0) {
+    error(`data/${fileName} contains zero content records`);
+  }
+
+  items.forEach((item, idx) => {
+    const prefix = `data/${fileName} item #${idx + 1} (${item.id || 'unknown'})`;
+    
+    if (!item.id || typeof item.id !== 'string') error(`${prefix}: missing valid id`);
+    if (!item.title || item.title.trim().length < 5) error(`${prefix}: title too short or missing`);
+    if (typeof item.year !== 'number' || item.year < 2020 || item.year > 2030) {
+      error(`${prefix}: invalid year "${item.year}". Must be between 2020 and 2030.`);
+    }
+    if (!Array.isArray(item.tags) || item.tags.length === 0) error(`${prefix}: missing tags array`);
+    
+    if (!item.paperUrl || !item.paperUrl.startsWith('https://')) {
+      error(`${prefix}: paperUrl must be a secure https:// link, found: "${item.paperUrl}"`);
+    }
+    
+    if (!item.teaser || item.teaser.trim().length < 10) error(`${prefix}: teaser is too short or missing`);
+    
+    if (!Array.isArray(item.summaryPoints) || item.summaryPoints.length < 3) {
+      error(`${prefix}: summaryPoints must contain at least 3 bullet points`);
+    }
+  });
+
+  // Special checks for Tab 4 (Enterprise / Engineering)
+  if (tabId === 'enterprise') {
+    if (!data.pipelineDiagram || !data.pipelineDiagram.textualFlow || data.pipelineDiagram.textualFlow.length < 50) {
+      error('data/enterprise.json missing valid textual pipelineDiagram');
+    }
+    if (!Array.isArray(data.trendingRoles) || data.trendingRoles.length === 0) {
+      error('data/enterprise.json missing trendingRoles');
+    }
+    if (!Array.isArray(data.emergingStandards) || data.emergingStandards.length === 0) {
+      error('data/enterprise.json missing emergingStandards');
+    }
+  }
+
+  success(`data/${fileName} passed schema, URL, and content validations (${items.length} records).`);
+});
+
+console.log('');
+if (hasErrors) {
+  console.error('❌ Guardrail verification FAILED. Please correct errors before committing.\n');
+  process.exit(1);
+} else {
+  console.log('✅ ALL CONTENT & VIEWING GUARDRAILS PASSED SUCCESSFULLY.\n');
+  process.exit(0);
+}
