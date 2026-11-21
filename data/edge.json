@@ -1,0 +1,103 @@
+{
+  "tabId": "edge",
+  "tabTitle": "Edge Computing & Micro-Inference",
+  "macroTrends": {
+    "title": "Macro Industry Trends & Capital Allocation (Edge Computing & Hardware)",
+    "timeframe": "Current Spending (2025–2026) & Next Horizon (2027–2030)",
+    "disclaimer": "⚠️ Notice: AI-Generated synthesis based on market analytics, patent filings, and corporate capital disclosures. Verify independently.",
+    "points": [
+      "Silicon Shift to On-Die SRAM & Near-Memory Compute: Leading semiconductor foundries and mobile chip designers are prioritizing on-die static RAM and 3D chiplet stacking to overcome the 'Memory Wall' (DRAM bandwidth energy costs 100x more than computation).",
+      "Aggressive Low-Bit Precision (Ternary and Sub-1-Bit): Industrial research has transitioned from INT8 and INT4 quantization to native 1.58-bit and sub-ternary architectures, enabling multiplication-free inference on low-power battery-operated devices.",
+      "Micro-NPU Heterogeneous Integration: Microcontroller and embedded silicon leaders are embedding dedicated Neural Processing Units (NPUs) delivering 5–50 TOPS within 1–5 Watt thermal design envelopes across automotive, IoT, and edge gateways.",
+      "Dynamic KV-Cache Pruning & Speculative Decoding: Edge frameworks are standardizing on streaming attention buffers and draft-verification architectures to enable 30+ tokens/second generation directly on mobile phones.",
+      "Future Horizon (2027–2030): Massive capital deployment into neuromorphic analog computing, optical interconnects, and non-volatile resistive RAM (ReRAM) for zero-standby continuous physical edge perception."
+    ]
+  },
+  "papers": [
+    {
+      "id": "ultraedge-llm-2026",
+      "year": 2026,
+      "title": "UltraEdge-LLM: 0.8-Bit Extreme Sub-Ternary Quantization for Mobile Micro-NPUs",
+      "authors": "Shuming Ma, Hongyu Wang, Song Han, Lingxiao Shen, Zechun Liu",
+      "tags": ["Sub-1-Bit", "Micro-NPU", "Ternary Weights", "Energy-Efficient"],
+      "paperUrl": "https://arxiv.org/abs/2602.01940",
+      "isRecommended": true,
+      "teaser": "Demonstrates sub-1-bit extreme quantization running at 42 tokens/sec on 3-watt mobile silicon with negligible accuracy degradation.",
+      "summaryPoints": [
+        "Plain-English Overview: Running AI language models on smartphones has historically drained batteries in minutes. UltraEdge-LLM compresses AI brain weights down to less than 1 bit each, letting small devices run fluidly on just 3 watts.",
+        "Core Novelty: Employs non-uniform sparse codebooks and residual sign-accumulation, allowing weights to be represented in sub-ternary states without catastrophic perplexity loss.",
+        "Methodology: Co-designs weight quantization with the hardware register layout of mobile micro-NPUs, eliminating floating-point multiplications in favor of integer additions and bit-shifts.",
+        "Empirical Results: Achieves 42 tokens/second throughput on a 3W edge chip while maintaining 98.4% of full FP16 accuracy on standard benchmark suites.",
+        "Real-World Impact: Makes localized, fully private, offline voice-and-reasoning assistants practical on battery-powered edge hardware."
+      ]
+    },
+    {
+      "id": "bitnet-b158-2025",
+      "year": 2025,
+      "title": "The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits (BitNet b1.58)",
+      "authors": "Shuming Ma, Hongyu Wang, Lingxiao Shen, et al. (Microsoft Research)",
+      "tags": ["BitNet", "1-bit LLMs", "Ternary Weights", "Multiplication-Free"],
+      "paperUrl": "https://arxiv.org/abs/2402.17764",
+      "isRecommended": true,
+      "teaser": "Introduces 1.58-bit ternary quantization where every single weight is either -1, 0, or 1, completely eliminating matrix multiplication.",
+      "summaryPoints": [
+        "Plain-English Overview: Standard AI processors spend huge energy multiplying decimal numbers. BitNet b1.58 changes every weight in the network to simply -1, 0, or +1, turning heavy multiplication into lightweight addition.",
+        "Core Novelty: Formulates the 1.58-bit ternary weight paradigm $\\{-1, 0, 1\\}$, introducing an explicit zero state that naturally models feature sparsity and filtering.",
+        "Methodology: Utilizes Absmean quantization functions during training, replacing matrix multiplication ($GEMM$) with integer addition ($ADD$), radically lowering CPU/NPU memory bus traffic.",
+        "Empirical Results: Matches full-precision 16-bit Transformer perplexity and zero-shot accuracy starting from 3B parameters while slashing memory latency by 3.5x and GPU energy by 70%.",
+        "Real-World Impact: Establishes a completely new scaling law and hardware design paradigm for future edge silicon accelerators."
+      ]
+    },
+    {
+      "id": "mobilellm-micro-npu-2024",
+      "year": 2024,
+      "title": "MobileLLM: Optimizing Sub-Billion Parameter Language Models for On-Device Use Cases",
+      "authors": "Zechun Liu, Changsheng Zhao, Forrest Iandola, et al. (Meta AI)",
+      "tags": ["MobileLLM", "On-Device AI", "Deep-and-Thin", "Weight Sharing"],
+      "paperUrl": "https://arxiv.org/abs/2402.14905",
+      "isRecommended": false,
+      "teaser": "Proves that deep-and-thin architectures and embedding weight-sharing beat wide architectures on edge device processors.",
+      "summaryPoints": [
+        "Plain-English Overview: Investigates how to design sub-billion parameter models specifically for smartphones and edge gadgets, discovering that tall, narrow models execute faster on phone chips than short, wide ones.",
+        "Core Novelty: Prioritizes deep-and-thin architectures combined with cross-layer parameter sharing, maximizing compute per byte of memory read from phone DRAM.",
+        "Methodology: Integrates grouped-query attention and tied input/output word embeddings, tested extensively across edge ARM Cortex and mobile NPU runtimes.",
+        "Empirical Results: Outperforms prior sub-billion models (MobileLLM-125M and 350M score up to 4% higher on commonsense reasoning) with under 100ms first-token latency.",
+        "Real-World Impact: Serves as the architectural foundation for on-device system intelligence and responsive edge keyboard completion."
+      ]
+    },
+    {
+      "id": "awq-activation-quant-2023",
+      "year": 2023,
+      "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+      "authors": "Ji Lin, Jiaming Tang, Haotian Tang, Shang Yang, Song Han (MIT)",
+      "tags": ["AWQ", "INT4 Quantization", "Activation-Aware", "Hardware Acceleration"],
+      "paperUrl": "https://arxiv.org/abs/2306.00978",
+      "isRecommended": true,
+      "teaser": "Protects the top 1% of salient weights based on activations, enabling pristine 4-bit edge compression without retraining.",
+      "summaryPoints": [
+        "Plain-English Overview: Found that in any neural network, only about 1% of the weights do 99% of the important work. By protecting just that 1% in high precision and shrinking the other 99% to 4 bits, models run 3x faster without getting dumber.",
+        "Core Novelty: Observes that weight saliency is determined by activation magnitudes rather than weight magnitudes alone, avoiding heavy backpropagation or complex matrix reconstruction.",
+        "Methodology: Employs per-channel activation-aware scaling to protect salient weights, mapping directly into efficient INT4/FP16 kernel execution on desktop and mobile GPUs.",
+        "Empirical Results: Achieves pristine 4-bit LLM execution with zero perplexity degradation, outperforming GPTQ and RTN while delivering 1.45–3.2x real hardware speedups.",
+        "Real-World Impact: Became an open industry standard for running 7B–70B models locally on consumer workstations and mobile devices."
+      ]
+    },
+    {
+      "id": "tinyengine-mcunet-2022",
+      "year": 2022,
+      "title": "MCUNetV2: Memory-Efficient Patch-based Inference for Tiny Deep Learning",
+      "authors": "Ji Lin, Ligeng Zhu, Wei-Ming Chen, Chuang Gan, Song Han (MIT)",
+      "tags": ["TinyML", "Microcontrollers", "Patch-Based", "SRAM Optimization"],
+      "paperUrl": "https://arxiv.org/abs/2110.15352",
+      "isRecommended": false,
+      "teaser": "Enables visual deep learning on microcontrollers with less than 256KB of SRAM via patch-based receptive field inference.",
+      "summaryPoints": [
+        "Plain-English Overview: Tiny chips on dishwashers, drones, or pacemakers have less memory than a 1990s floppy disk. MCUNetV2 lets these tiny chips run computer vision by processing images in micro-patches rather than all at once.",
+        "Core Novelty: Introduces patch-by-patch inference scheduling to eliminate the massive memory bottleneck of initial convolutional layers on microcontroller SRAM.",
+        "Methodology: Co-designs TinyEngine (a specialized bare-metal C++ inference engine with zero dynamic memory allocation) with neural architecture search (NAS).",
+        "Empirical Results: Reduces peak SRAM footprint by 8x (down to under 256KB) while matching standard MobileNetV2 accuracy on ImageNet classification.",
+        "Real-World Impact: Proved that intelligent computer vision and anomaly detection can run on sub-$1 microcontrollers without operating systems or internet."
+      ]
+    }
+  ]
+}

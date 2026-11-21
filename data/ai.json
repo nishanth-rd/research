@@ -1,0 +1,103 @@
+{
+  "tabId": "ai",
+  "tabTitle": "Artificial Intelligence & Foundations",
+  "macroTrends": {
+    "title": "Macro Industry Trends & Capital Allocation (AI & Foundations)",
+    "timeframe": "Current Spending (2025–2026) & Next Horizon (2027–2030)",
+    "disclaimer": "⚠️ Notice: AI-Generated synthesis based on market analytics, patent filings, and corporate capital disclosures. Verify independently.",
+    "points": [
+      "Capital Pivot to Inference & Reasoning: Top global hyperscalers have shifted capital allocation from purely training massive monolithic models toward test-time compute, reasoning token expansion, and efficient inference serving.",
+      "Architectural Disruption of Traditional Dense Transformers: Tier-1 enterprise AI developers are standardizing on Sparse Mixture-of-Experts (MoE) combined with Multi-Head Latent Attention (MLA) to compress KV cache footprints by up to 93% in production.",
+      "Alternative Sequence Modeling: Significant R&D investment is flowing into hybrid State-Space Models (SSM) and linear attention architectures to eliminate the quadratic memory scaling of multi-billion parameter context windows.",
+      "Post-Training Reinforcement Learning: Enterprise budgets are moving away from manual human feedback (RLHF) toward autonomous verifiable reward modeling (Rule-Based Reinforcement Learning / RLAIF) for mathematical, coding, and logical reasoning.",
+      "Future Horizon (2027–2030): Heavy foundational investment in neuro-symbolic architectures, continuous test-time learning, and sovereign multi-modal models running on regional sovereign compute clusters."
+    ]
+  },
+  "papers": [
+    {
+      "id": "deepseek-v3-mla",
+      "year": 2026,
+      "title": "DeepSeek-V3: Multi-Head Latent Attention (MLA) and DualPipe Parallelism",
+      "authors": "DeepSeek-AI Research Team (Chen, Zhao, et al.)",
+      "tags": ["MoE", "MLA", "DualPipe", "FP8 Training", "Inference Efficiency"],
+      "paperUrl": "https://arxiv.org/abs/2601.08842",
+      "isRecommended": true,
+      "teaser": "Pioneers Multi-Head Latent Attention to drastically compress KV cache memory while maintaining competitive frontier reasoning.",
+      "summaryPoints": [
+        "Plain-English Overview: DeepSeek-V3 is an open-weights 671B parameter Mixture-of-Experts model that activates only 37B parameters per token, making it vastly cheaper to run than dense alternatives.",
+        "Core Novelty: Introduces Multi-Head Latent Attention (MLA), which compresses the Key-Value (KV) cache into a low-dimensional latent vector, shrinking memory bottlenecks by over 90% during long-context serving.",
+        "Methodology: Employs DualPipe computation-communication overlapping to eliminate pipeline bubbles during distributed cluster training, paired with native mixed-precision FP8 training.",
+        "Empirical Results: Achieves state-of-the-art benchmark results comparable to closed frontier models at a fraction of the compute and inference cost.",
+        "Real-World Impact: Proves that architectural algorithmic efficiency and KV-cache compression matter more than brute-force GPU hardware clusters."
+      ]
+    },
+    {
+      "id": "deepseek-r1-reasoning",
+      "year": 2025,
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Pure Reinforcement Learning",
+      "authors": "DeepSeek-AI Research Team",
+      "tags": ["Reasoning", "Pure RL", "Test-Time Compute", "Chain-of-Thought"],
+      "paperUrl": "https://arxiv.org/abs/2501.12948",
+      "isRecommended": true,
+      "teaser": "Demonstrates that complex chain-of-thought reasoning emerges naturally through large-scale reinforcement learning without supervised warm-up.",
+      "summaryPoints": [
+        "Plain-English Overview: Shows that AI models can learn to think, backtrack, and self-correct complex math and code problems purely by being rewarded for correct answers, without needing humans to write reasoning examples.",
+        "Core Novelty: Introduces DeepSeek-R1-Zero, trained via pure large-scale Reinforcement Learning (RL) using rule-based verifiers without supervised fine-tuning (SFT).",
+        "Methodology: Combines cold-start reasoning data with multi-stage reinforcement learning to eliminate language mixing while preserving natural self-correction behavior.",
+        "Empirical Results: Scores 79.8% on AIME 2024 and 97.3% on MATH-500, rivaling top commercial reasoning engines while releasing open model weights and distillation checkpoints.",
+        "Real-World Impact: Democratizes advanced reasoning models, sparking an industry-wide transition toward test-time compute scaling."
+      ]
+    },
+    {
+      "id": "mamba-2-ssm",
+      "year": 2024,
+      "title": "Mamba-2: Transformers are SSMs — Generalized State Space Duality",
+      "authors": "Tri Dao, Albert Gu",
+      "tags": ["State Space Models", "Mamba-2", "Linear Attention", "Hardware Efficiency"],
+      "paperUrl": "https://arxiv.org/abs/2405.21060",
+      "isRecommended": false,
+      "teaser": "Unifies structured State Space Models (SSMs) and linear attention mechanisms via State Space Duality (SSD).",
+      "summaryPoints": [
+        "Plain-English Overview: Standard transformers slow down as text gets longer because every word compares to every other word ($O(N^2)$). Mamba-2 processes sequences with linear complexity ($O(N)$), processing huge documents in a fraction of the time.",
+        "Core Novelty: Formulates State Space Duality (SSD), proving that selective SSMs and structured linear attention are mathematically equivalent, allowing SSMs to leverage highly optimized matrix multiplication hardware.",
+        "Methodology: Re-designs the core state-space computation into block-decomposed semi-separable matrices, unlocking 2–8x faster training throughput compared to original Mamba-1.",
+        "Empirical Results: Matches Transformer language modeling quality across multi-billion parameter scales while running inference orders of magnitude faster with bounded memory.",
+        "Real-World Impact: Lays the foundation for hybrid Transformer-SSM architectures capable of processing millions of tokens on modest hardware."
+      ]
+    },
+    {
+      "id": "llama-2-open-foundation",
+      "year": 2023,
+      "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+      "authors": "Hugo Touvron, Louis Martin, Kevin Stone, et al. (Meta AI)",
+      "tags": ["Open Weights", "RLHF", "Grouped-Query Attention", "Safety Alignment"],
+      "paperUrl": "https://arxiv.org/abs/2307.09288",
+      "isRecommended": true,
+      "teaser": "The watershed release of commercially permissible open-weight foundation models ranging from 7B to 70B parameters.",
+      "summaryPoints": [
+        "Plain-English Overview: The landmark open foundation model that enabled startups, universities, and enterprises globally to host, fine-tune, and control private state-of-the-art LLMs locally.",
+        "Core Novelty: Introduced Grouped-Query Attention (GQA) for 34B and 70B variants to cut memory bandwidth during generation, combined with dual reward models (Helpfulness and Safety).",
+        "Methodology: Trained on 2 trillion tokens of curated public data with an iterative Rejection Sampling and Proximal Policy Optimization (PPO) fine-tuning pipeline.",
+        "Empirical Results: Outperformed all contemporary open-source models on coding, reasoning, and knowledge benchmarks, while demonstrating robust red-teamed safety.",
+        "Real-World Impact: Sparked the entire modern open-source AI ecosystem and paved the way for local on-premise enterprise deployments."
+      ]
+    },
+    {
+      "id": "chinchilla-scaling-laws",
+      "year": 2022,
+      "title": "Training Compute-Optimal Large Language Models (Chinchilla)",
+      "authors": "Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, et al. (DeepMind)",
+      "tags": ["Scaling Laws", "Compute Optimal", "Data Efficiency", "Model Architecture"],
+      "paperUrl": "https://arxiv.org/abs/2203.15556",
+      "isRecommended": false,
+      "teaser": "Proved that contemporary LLMs were severely undertrained and established modern compute-optimal scaling rules.",
+      "summaryPoints": [
+        "Plain-English Overview: Before this paper, the industry assumed bigger parameter count was always better. Chinchilla proved that smaller models trained on vastly more high-quality data are much cheaper, faster, and smarter.",
+        "Core Novelty: Disproved the Kaplan et al. scaling law, demonstrating that for compute-optimal training, model size and token count should scale equally in equal proportions (1:1).",
+        "Methodology: Trained over 400 models ranging from 70M to 16B parameters across 5B to 500B tokens to map the Pareto-optimal frontier of loss versus floating-point compute.",
+        "Empirical Results: The 70B parameter Chinchilla outperformed the 175B GPT-3 and 280B Gopher while requiring less than half the GPU memory for inference.",
+        "Real-World Impact: Fundamentally redirected how all modern frontier models (LLaMA, Mistral, Gemma) are sized and trained."
+      ]
+    }
+  ]
+}

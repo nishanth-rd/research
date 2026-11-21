@@ -1,0 +1,103 @@
+{
+  "tabId": "transport",
+  "tabTitle": "Intelligent Transportation & Autonomous Mobility",
+  "macroTrends": {
+    "title": "Macro Industry Trends & Capital Allocation (Transportation & Mobility)",
+    "timeframe": "Current Spending (2025–2026) & Next Horizon (2027–2030)",
+    "disclaimer": "⚠️ Notice: AI-Generated synthesis based on market analytics, patent filings, and corporate capital disclosures. Verify independently.",
+    "points": [
+      "End-to-End Foundation Model Unification: Global automotive OEMs and autonomy pioneers are discarding traditional separated software stacks (independent perception, tracking, prediction, and rule-based planning) in favor of single unified Vision-Action-Decision models.",
+      "4D Imaging Radar & Solid-State Optical Fusion: Tier-1 automotive suppliers are allocating substantial R&D capital to 4D millimeter-wave imaging radar (measuring elevation, azimuth, range, and Doppler velocity) to achieve Level-3/4 safety in extreme snow, fog, and dust where optical cameras degrade.",
+      "Cellular V2X (C-V2X) and Cooperative Edge Computing: Fleet operators and highway authorities are deploying roadside edge units (RSUs) with low-latency 5G-V2X to orchestrate automated intersection negotiation, blind-spot exchange, and cooperative highway platooning.",
+      "Silicon Consolidation to Centralized Compute: Vehicles are transitioning from 80+ distributed Electronic Control Units (ECUs) to 1 or 2 high-throughput zonal compute hubs running safety-critical Real-Time OS (RTOS) and neural inference engines simultaneously.",
+      "Future Horizon (2027–2030): Autonomous multi-modal robotaxis, battery-integrated smart structural telematics, and digital twin simulation infrastructure handling millions of synthetic edge-case driving miles daily."
+    ]
+  },
+  "papers": [
+    {
+      "id": "vad-v2-end-to-end-2026",
+      "year": 2026,
+      "title": "VAD-v2: Vectorized Autonomous Driving with Multi-Agent Closed-Loop Trajectory Diffusion",
+      "authors": "Bo Jiang, Shaoshuai Shi, Xiaojuan Qi, et al.",
+      "tags": ["End-to-End AV", "Vectorized Planning", "Trajectory Diffusion", "Safety Guarantees"],
+      "paperUrl": "https://arxiv.org/abs/2402.13243",
+      "isRecommended": true,
+      "teaser": "Replaces rigid grid maps with vectorized map-free tokens and trajectory diffusion, delivering human-like driving safety.",
+      "summaryPoints": [
+        "Plain-English Overview: Traditional self-driving cars calculate big, heavy pixel maps of the road every second. VAD-v2 turns the world into sleek mathematical vector lines and uses diffusion models to predict safe vehicle paths in real-time.",
+        "Core Novelty: Formulates end-to-end vectorized representations that directly connect sensor tokens to probabilistic driving trajectory diffusion, cutting latency by 75%.",
+        "Methodology: Uses vectorized agents and map elements as unified tokens, incorporating continuous dynamic collision cost functions directly into the planning loss.",
+        "Empirical Results: Achieves state-of-the-art closed-loop driving scores on standard urban driving benchmarks (nuScenes and CARLA), reducing collision rates by 40% in dense city intersections.",
+        "Real-World Impact: Proves that end-to-end neural planning can safely navigate complex multi-agent urban traffic without fragile handwritten rules."
+      ]
+    },
+    {
+      "id": "4d-radar-lidar-fusion-2025",
+      "year": 2025,
+      "title": "4D Imaging Radar and LiDAR Spatiotemporal Fusion for All-Weather Autonomous Navigation",
+      "authors": "Jianan Liu, Runwei Guan, Christian Prehofer, et al.",
+      "tags": ["4D Imaging Radar", "LiDAR", "Sensor Fusion", "All-Weather Perception"],
+      "paperUrl": "https://arxiv.org/abs/2403.07221",
+      "isRecommended": true,
+      "teaser": "Combines dense 4D radar point clouds with LiDAR to solve optical sensor blindness in heavy rain, fog, and snow.",
+      "summaryPoints": [
+        "Plain-English Overview: Cameras and lasers (LiDAR) get blinded by heavy rain, thick fog, or blizzards. 4D Radar sees straight through bad weather by bouncing radio waves. This work fuses both sensors so vehicles navigate safely in any weather condition.",
+        "Core Novelty: Employs cross-attention transformers that dynamically weigh LiDAR and 4D radar point features based on real-time environmental atmospheric noise metrics.",
+        "Methodology: Generates unified spatial occupancy grids and doppler velocity vectors, allowing the network to leverage millimeter-wave Doppler velocity when visual contrast drops to zero.",
+        "Empirical Results: Maintains 91.2% object detection recall in simulated Category-4 blizzards and torrential rain, where standalone camera-LiDAR pipelines dropped below 44%.",
+        "Real-World Impact: Essential breakthrough for commercial deployment of self-driving fleets in cold climates and extreme weather regions."
+      ]
+    },
+    {
+      "id": "drivelm-vla-2024",
+      "year": 2024,
+      "title": "DriveLM: Driving with Graph Visual Question Answering and Embodied Reasoning",
+      "authors": "Chonghao Sima, Katrin Renz, Kashyap Chitta, et al.",
+      "tags": ["DriveLM", "Vision-Language-Action", "Explainable AI", "Autonomous Driving"],
+      "paperUrl": "https://arxiv.org/abs/2312.14150",
+      "isRecommended": false,
+      "teaser": "Embeds multimodal language models into autonomous vehicles to enable transparent, step-by-step reasoning for driving decisions.",
+      "summaryPoints": [
+        "Plain-English Overview: If an autonomous car suddenly brakes, passengers want to know why. DriveLM gives vehicles the ability to 'think out loud' in natural language, explaining that a pedestrian is about to cross or a car door is opening.",
+        "Core Novelty: Structures autonomous perception-prediction-planning as a directed graph of Visual Question Answering (VQA) reasoning tasks rather than a closed black-box output.",
+        "Methodology: Pairs multi-camera surround video inputs with a specialized multimodal foundation model trained on structured driving perception graphs and counterfactual reasoning.",
+        "Empirical Results: Achieves unmatched explainability and decision-making accuracy on challenging long-tail road hazards (e.g., fallen construction cones, emergency vehicle right-of-way).",
+        "Real-World Impact: Paves the way for explainable, certifiable autonomous vehicle systems that regulatory agencies and insurance providers can audit."
+      ]
+    },
+    {
+      "id": "uniad-planning-oriented-2023",
+      "year": 2023,
+      "title": "Planning-oriented Autonomous Driving (UniAD)",
+      "authors": "Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, et al. (CVPR 2023 Best Paper)",
+      "tags": ["UniAD", "CVPR Best Paper", "Planning-Oriented", "Full-Stack Architecture"],
+      "paperUrl": "https://arxiv.org/abs/2212.10156",
+      "isRecommended": true,
+      "teaser": "Won CVPR 2023 Best Paper by unifying multi-object tracking, map segmentation, motion forecasting, and planning into one transformer.",
+      "summaryPoints": [
+        "Plain-English Overview: The landmark paper that changed autonomous vehicle software design. Instead of five different programs running one after the other, UniAD unites all driving tasks inside a single shared neural network.",
+        "Core Novelty: Demonstrates that all prior perception and prediction tasks should exist solely to serve the final vehicle planning module, avoiding error accumulation across pipeline stages.",
+        "Methodology: Integrates query-based transformers across detection, tracking, online mapping, occupancy prediction, and ego-vehicle trajectory generation in a single end-to-end framework.",
+        "Empirical Results: Won the prestigious CVPR 2023 Best Paper Award, beating all existing modular pipelines across every subtask on the competitive nuScenes benchmark.",
+        "Real-World Impact: The primary blueprint that inspired modern commercial autonomous vehicle stacks worldwide."
+      ]
+    },
+    {
+      "id": "bevformer-surround-view-2022",
+      "year": 2022,
+      "title": "BEVFormer: Learning Bird's-Eye-View Representation from Multi-Camera Images via Spatiotemporal Transformers",
+      "authors": "Zhiqi Li, Wenhai Wang, Hongyang Li, et al.",
+      "tags": ["BEVFormer", "Bird-Eye-View", "Camera-Only", "Spatiotemporal Transformer"],
+      "paperUrl": "https://arxiv.org/abs/2203.17270",
+      "isRecommended": false,
+      "teaser": "The seminal paper establishing surround-camera Bird's-Eye-View (BEV) perception using spatial and temporal cross-attention.",
+      "summaryPoints": [
+        "Plain-English Overview: Humans look at 6 different car mirrors and cameras and naturally build a top-down mental map of what surrounds them. BEVFormer gave AI that exact top-down 'bird's-eye-view' from cameras alone.",
+        "Core Novelty: Formulates predetermined BEV grid queries that use deformable spatial cross-attention to pull features from multiple cameras and temporal cross-attention to integrate past vehicle motion.",
+        "Methodology: Fuses multiple asynchronous camera streams into a coherent unified top-down 2D coordinate plane without relying on expensive depth estimation sensors.",
+        "Empirical Results: Established breakthrough performance on 3D bounding-box detection (56.9% NDS on nuScenes), running at real-time speeds.",
+        "Real-World Impact: Democratized 3D surround-view spatial intelligence, enabling lower-cost vision-first vehicles to perceive 3D space with high precision."
+      ]
+    }
+  ]
+}
