@@ -130,6 +130,15 @@ EXPECTED_TABS.forEach(tabId => {
   if (items.length === 0) {
     error(`data/${fileName} contains zero content records`);
   }
+  if (items.length !== 50) {
+    error(`data/${fileName} expected 50 items (10 per year for 2022-2026), found ${items.length}`);
+  }
+  [2026, 2025, 2024, 2023, 2022].forEach(y => {
+    const count = items.filter(it => it.year === y).length;
+    if (count !== 10) {
+      error(`data/${fileName} year ${y} expected exactly 10 items, found ${count}`);
+    }
+  });
   totalRecordCount += items.length;
 
   items.forEach((item, idx) => {
@@ -178,6 +187,10 @@ EXPECTED_TABS.forEach(tabId => {
 });
 
 console.log(`\n📊 Total verified catalogue entries across all tabs: ${totalRecordCount}`);
+
+if (totalRecordCount !== 200) {
+  error(`Expected exactly 200 total records across 4 tabs, found ${totalRecordCount}`);
+}
 
 if (hasErrors) {
   console.error('❌ Guardrail verification FAILED. Please correct errors before committing.\n');

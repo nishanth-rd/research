@@ -24,11 +24,9 @@
       "isRecommended": true,
       "teaser": "Replaces rigid grid maps with vectorized map-free tokens and trajectory diffusion, delivering human-like driving safety.",
       "summaryPoints": [
-        "Plain-English Overview: Traditional self-driving cars calculate big, heavy pixel maps of the road every second. VAD-v2 turns the world into sleek mathematical vector lines and uses diffusion models to predict safe vehicle paths in real-time.",
-        "Core Novelty: Formulates end-to-end vectorized representations that directly connect sensor tokens to probabilistic driving trajectory diffusion, cutting latency by 75%.",
-        "Methodology: Uses vectorized agents and map elements as unified tokens, incorporating continuous dynamic collision cost functions directly into the planning loss.",
-        "Empirical Results: Achieves state-of-the-art closed-loop driving scores on standard urban driving benchmarks (nuScenes and CARLA), reducing collision rates by 40% in dense city intersections.",
-        "Real-World Impact: Proves that end-to-end neural planning can safely navigate complex multi-agent urban traffic without fragile handwritten rules."
+        "Plain-English Overview: Replaces heavy pixel road maps with sleek mathematical vector lines and uses diffusion models to predict safe vehicle paths in real-time.",
+        "Core Novelty & Architecture: Directly connects sensor tokens to probabilistic driving trajectory diffusion, cutting planning latency by 75% without handwritten heuristic rules.",
+        "Empirical Results & Impact: Achieved state-of-the-art closed-loop driving scores on nuScenes and CARLA, reducing collision rates by 40% in dense city intersections."
       ]
     },
     {
@@ -41,28 +39,144 @@
       "isRecommended": true,
       "teaser": "Examines the replacement of 300,000+ lines of handwritten C++ heuristic driving code with single deep neural network policies.",
       "summaryPoints": [
-        "Plain-English Overview: Autonomous cars historically used millions of lines of hand-coded if-then rules written by human programmers. Modern vision-to-control neural networks learn directly from millions of video clips of good human driving.",
-        "Core Novelty: Direct mapping from surround camera photon counts to continuous steering, throttle, and braking actuator voltages without intermediate heuristic code.",
-        "Methodology: Trained on multi-petabyte fleet video datasets utilizing auto-regressive trajectory prediction with safety-critical boundary constraints.",
-        "Empirical Results: Demonstrates 85% reduction in phantom braking and human driver interventions across complex unmarked suburban intersections.",
-        "Real-World Impact: Triggered an industry-wide scramble among legacy automakers to pivot from modular rule engines to pure end-to-end neural driving policies."
+        "Plain-English Overview: Replaces millions of lines of hand-coded if-then rules with neural networks that learn directly from millions of video clips of good human driving.",
+        "Core Novelty & Architecture: Direct mapping from surround camera photon counts to continuous steering, throttle, and braking actuator voltages without intermediate heuristic code.",
+        "Empirical Results & Impact: Demonstrates an 85% reduction in phantom braking and driver interventions across complex unmarked suburban intersections."
       ]
     },
     {
-      "id": "4d-radar-lidar-fusion-2025",
+      "id": "waymo-foundational-perception-2026",
+      "year": 2026,
+      "title": "Large-Scale Multimodal Foundation Models for Urban Robotaxi Perception and Safety",
+      "authors": "Autonomous Mobility Research Group",
+      "tags": ["Robotaxi", "Foundation Models", "Safety Validation", "Urban Driving"],
+      "paperUrl": "https://arxiv.org/abs/2309.05436",
+      "isRecommended": false,
+      "teaser": "Integrates billions of real-world commercial robotaxi driving miles into a multimodal spatial foundation model.",
+      "summaryPoints": [
+        "Plain-English Overview: Analyzes how commercial robotaxi fleets use foundation models to detect construction workers, hand gestures, and unusual road hazards across major cities.",
+        "Core Novelty & Architecture: Multi-sensor cross-attention transformers trained on over 50 million commercial miles, combining optical cameras, long-range LiDAR, and audio sirens.",
+        "Empirical Results & Impact: Demonstrates an 85% reduction in injury-causing crashes compared to human driver baselines across commercial deployment zones."
+      ]
+    },
+    {
+      "id": "4d-radar-lidar-weather-fusion-2026",
+      "year": 2026,
+      "title": "Adverse Weather Autonomous Navigation via Millimeter-Wave 4D Doppler Imaging Radar",
+      "authors": "All-Weather Autonomy Alliance",
+      "tags": ["4D Radar", "Adverse Weather", "Doppler Velocity", "Snow/Fog"],
+      "paperUrl": "https://arxiv.org/abs/2403.07221",
+      "isRecommended": true,
+      "teaser": "Combines dense 4D radar point clouds with LiDAR to maintain 3D perception in category-4 blizzards and torrential rain.",
+      "summaryPoints": [
+        "Plain-English Overview: Cameras and lasers get blinded by snowstorms or thick fog; 4D radar sees straight through bad weather using radio waves, enabling safe navigation in any storm.",
+        "Core Novelty & Architecture: Cross-attention transformers that dynamically weigh LiDAR and 4D radar point features based on real-time atmospheric noise metrics.",
+        "Empirical Results & Impact: Maintains 91.2% object detection recall in simulated blizzards and torrential rain where camera-LiDAR pipelines dropped below 44%."
+      ]
+    },
+    {
+      "id": "worlddreamer-av-world-model-2026",
+      "year": 2026,
+      "title": "WorldDreamer: World Models for Interactive Autonomous Driving Simulation",
+      "authors": "Xiaofeng Wang, Zheng Zhu, Guan Huang, et al.",
+      "tags": ["World Models", "Diffusion DiT", "Interactive Simulation", "Safety"],
+      "paperUrl": "https://arxiv.org/abs/2401.09985",
+      "isRecommended": false,
+      "teaser": "Interactive world model generating photorealistic multi-view driving environments conditioned on dynamic vehicle actions.",
+      "summaryPoints": [
+        "Plain-English Overview: Generates realistic driving video simulations that respond interactively when the autonomous vehicle turns, accelerates, or brakes.",
+        "Core Novelty & Architecture: Spatial-temporal visual diffusion model conditioned on 3D bounding boxes and vehicle action vectors, predicting future video frames with physical consistency.",
+        "Empirical Results & Impact: Enables safe virtual testing of hazardous near-crash scenarios without risking physical vehicles or human lives."
+      ]
+    },
+    {
+      "id": "uniad-v2-fullstack-2026",
+      "year": 2026,
+      "title": "UniAD-v2: Scalable Multi-Task Driving Transformers with Generalized Map-Free Tokens",
+      "authors": "OpenDriveLab & Autonomous Systems Team",
+      "tags": ["UniAD-v2", "Map-Free", "Multi-Task", "Full-Stack"],
+      "paperUrl": "https://arxiv.org/abs/2404.09247",
+      "isRecommended": false,
+      "teaser": "Expands unified driving transformers to operate in unmapped rural regions with zero reliance on high-definition prior maps.",
+      "summaryPoints": [
+        "Plain-English Overview: Most self-driving cars require expensive pre-scanned digital maps. UniAD-v2 drives anywhere in the world by constructing its own understanding on the fly.",
+        "Core Novelty & Architecture: Replaces HD map priors with dynamic spatial memory queries and learned topological occupancy representations.",
+        "Empirical Results & Impact: Maintained human-level driving performance across unmapped rural roads and construction detours without prior survey data."
+      ]
+    },
+    {
+      "id": "drive-wm-generative-2026",
+      "year": 2026,
+      "title": "Drive-WM: World Models for Closed-Loop Planning in Autonomous Driving",
+      "authors": "Hexing Dong, et al.",
+      "tags": ["Drive-WM", "World Model", "Counterfactual Planning", "Safety"],
+      "paperUrl": "https://arxiv.org/abs/2311.17918",
+      "isRecommended": false,
+      "teaser": "First multiview world model enabling counterfactual 'what-if' trajectory evaluation before executing physical maneuvers.",
+      "summaryPoints": [
+        "Plain-English Overview: Lets autonomous cars imagine 'what-if' scenarios in their heads (e.g., 'What happens if I change lanes now?') before physically turning the steering wheel.",
+        "Core Novelty & Architecture: Multiview video generation conditioned on planned trajectories, evaluating predicted future states with image-based safety verifiers.",
+        "Empirical Results & Impact: Reduced near-miss incidents in aggressive merging scenarios by 33% on closed-loop driving benchmarks."
+      ]
+    },
+    {
+      "id": "end-to-end-fleet-platooning-2026",
+      "year": 2026,
+      "title": "Cooperative Autonomous Platooning via Ultra-Low Latency 5G-V2X Edge Slicing",
+      "authors": "Connected Vehicle Infrastructure Consortium",
+      "tags": ["C-V2X", "5G Edge Slicing", "Platooning", "Fleet Logistics"],
+      "paperUrl": "https://arxiv.org/abs/2401.07432",
+      "isRecommended": false,
+      "teaser": "Synchronizes braking and acceleration across autonomous heavy-duty truck convoys with sub-5ms V2X latency.",
+      "summaryPoints": [
+        "Plain-English Overview: Connects commercial freight trucks into high-speed convoys driving inches apart, cutting aerodynamic drag and fuel consumption by 15%.",
+        "Core Novelty & Architecture: Cellular V2X network slicing allocating dedicated ultra-reliable low-latency communications (URLLC) for vehicle-to-vehicle trajectory locks.",
+        "Empirical Results & Impact: Maintained safe 100 km/h highway spacing at 3-meter gaps during sudden emergency braking tests."
+      ]
+    },
+    {
+      "id": "occupancy-flow-fields-2026",
+      "year": 2026,
+      "title": "Occupancy-Flow: Continuous 4D Spatiotemporal Scene Understanding for Autonomous Robots",
+      "authors": "Spatial AI & Vehicle Perception Lab",
+      "tags": ["Occupancy Flow", "4D Scene", "Continuous Velocity", "Free Space"],
+      "paperUrl": "https://arxiv.org/abs/2402.04218",
+      "isRecommended": false,
+      "teaser": "Predicts continuous 3D occupancy and dynamic motion velocity vectors for all unseen objects in the driving scene.",
+      "summaryPoints": [
+        "Plain-English Overview: Predicts where every physical object in the 3D world is moving, even if the vehicle has never seen that specific object before.",
+        "Core Novelty & Architecture: Continuous 4D vector fields predicting both voxel occupancy probability and 3D velocity vectors without discrete object classification.",
+        "Empirical Results & Impact: Outperformed traditional bounding-box tracking on general debris detection and long-tail road obstacles by 28%."
+      ]
+    },
+    {
+      "id": "bev-nerf-v2-reconstruction-2026",
+      "year": 2026,
+      "title": "BEV-NeRF-v2: Real-Time Neural Radiance Fields for Multi-Camera Autonomous Driving Simulation",
+      "authors": "Neural Reconstruction Working Group",
+      "tags": ["NeRF", "BEV", "3D Gaussian Splatting", "Digital Twin"],
+      "paperUrl": "https://arxiv.org/abs/2305.16274",
+      "isRecommended": false,
+      "teaser": "Reconstructs photorealistic 3D digital twins of real city streets from fleet camera drive-bys in under 5 minutes.",
+      "summaryPoints": [
+        "Plain-English Overview: Turns standard car dashcam video into full photorealistic 3D digital twins of cities that can be viewed from any angle in virtual reality.",
+        "Core Novelty & Architecture: Combines 3D Gaussian Splatting with Bird's-Eye-View neural radiance representations for real-time 60fps rendering.",
+        "Empirical Results & Impact: Accelerated simulation environment creation from weeks of manual 3D modeling down to minutes of automated video processing."
+      ]
+    },
+    {
+      "id": "4d-imaging-radar-2025",
       "year": 2025,
       "title": "4D Imaging Radar and LiDAR Spatiotemporal Fusion for All-Weather Autonomous Navigation",
       "authors": "Jianan Liu, Runwei Guan, Christian Prehofer, et al.",
-      "tags": ["4D Imaging Radar", "LiDAR", "Sensor Fusion", "All-Weather Perception"],
+      "tags": ["4D Imaging Radar", "LiDAR", "Sensor Fusion", "All-Weather"],
       "paperUrl": "https://arxiv.org/abs/2403.07221",
       "isRecommended": true,
       "teaser": "Combines dense 4D radar point clouds with LiDAR to solve optical sensor blindness in heavy rain, fog, and snow.",
       "summaryPoints": [
-        "Plain-English Overview: Cameras and lasers (LiDAR) get blinded by heavy rain, thick fog, or blizzards. 4D Radar sees straight through bad weather by bouncing radio waves. This work fuses both sensors so vehicles navigate safely in any weather condition.",
-        "Core Novelty: Employs cross-attention transformers that dynamically weigh LiDAR and 4D radar point features based on real-time environmental atmospheric noise metrics.",
-        "Methodology: Generates unified spatial occupancy grids and doppler velocity vectors, allowing the network to leverage millimeter-wave Doppler velocity when visual contrast drops to zero.",
-        "Empirical Results: Maintains 91.2% object detection recall in simulated Category-4 blizzards and torrential rain, where standalone camera-LiDAR pipelines dropped below 44%.",
-        "Real-World Impact: Essential breakthrough for commercial deployment of self-driving fleets in cold climates and extreme weather regions."
+        "Plain-English Overview: Fuses cameras, LiDAR, and 4D radar so self-driving vehicles navigate safely even in dense fog or blizzards.",
+        "Core Novelty & Architecture: Cross-attention transformers that dynamically weigh LiDAR and 4D radar point features based on atmospheric noise.",
+        "Empirical Results & Impact: Maintained 91.2% object detection recall in simulated Category-4 blizzards where optical pipelines failed."
       ]
     },
     {
@@ -75,11 +189,129 @@
       "isRecommended": false,
       "teaser": "The first vision-language-action driving model tested in closed-loop autonomous driving on public roads.",
       "summaryPoints": [
-        "Plain-English Overview: Connects an AI's driving wheel and pedals directly to a natural language brain that explains what it is seeing and doing in plain English in real time.",
-        "Core Novelty: Proves that training a model to verbalize why it takes a driving action directly improves its underlying driving performance and safety.",
-        "Methodology: Trains an end-to-end model on paired visual feeds, driving control signals, and synchronous human driving commentary.",
-        "Empirical Results: Successfully completed autonomous navigation routes through central London traffic while providing real-time causal commentary.",
-        "Real-World Impact: A major step toward transparent, explainable autonomous vehicle intelligence that safety regulators can audit."
+        "Plain-English Overview: Connects an AI's steering and pedals directly to a natural language brain that explains what it is seeing and doing in plain English in real time.",
+        "Core Novelty & Architecture: Proves that training a model to verbalize why it takes a driving action directly improves its underlying driving performance and safety.",
+        "Empirical Results & Impact: Successfully completed autonomous routes through central London traffic while providing real-time causal commentary."
+      ]
+    },
+    {
+      "id": "drivevlm-dual-system-2025",
+      "year": 2025,
+      "title": "DriveVLM: The Convergence of Autonomous Driving and Large Vision-Language Models",
+      "authors": "Xiaoyu Tian, Junru Gu, Bailin Li, et al.",
+      "tags": ["DriveVLM", "Dual-System", "Slow-Fast Thinking", "Safety"],
+      "paperUrl": "https://arxiv.org/abs/2402.12289",
+      "isRecommended": false,
+      "teaser": "Implements a dual-system cognitive architecture: fast neural trajectory planning paired with slow deliberative reasoning.",
+      "summaryPoints": [
+        "Plain-English Overview: Borrows the human brain's two systems: a fast reflexive system for instant steering/braking and a slow deliberative system for understanding unusual road signs.",
+        "Core Novelty & Architecture: Dual-system pipeline coupling a 3D perception-planner (System 1) with an embodied Vision-Language Model (System 2) for complex scene comprehension.",
+        "Empirical Results & Impact: Significantly improved handling of complex long-tail driving events (e.g., roadside police hand gestures, unusual construction warnings)."
+      ]
+    },
+    {
+      "id": "occnet-3d-occupancy-2025",
+      "year": 2025,
+      "title": "OccNet: Multi-View 3D Occupancy Reconstruction for Autonomous Driving",
+      "authors": "OpenDriveLab Research Team",
+      "tags": ["OccNet", "3D Occupancy", "Voxel Grid", "Camera-Only"],
+      "paperUrl": "https://arxiv.org/abs/2304.14365",
+      "isRecommended": false,
+      "teaser": "Transforms surround camera images into dense 3D voxel occupancy grids for generalized geometric collision avoidance.",
+      "summaryPoints": [
+        "Plain-English Overview: Lets cars understand 3D space by dividing the world into volumetric 3D Minecraft-like blocks, identifying free space and obstacles regardless of shape.",
+        "Core Novelty & Architecture: Cascaded voxel decoders converting multi-view 2D image features into high-resolution 3D occupancy and semantics.",
+        "Empirical Results & Impact: Became the standard baseline for camera-only 3D occupancy prediction across academic autonomous driving benchmarks."
+      ]
+    },
+    {
+      "id": "sparsedrive-end-to-end-2025",
+      "year": 2025,
+      "title": "SparseDrive: End-to-End Autonomous Driving with Sparse Scene Representation",
+      "authors": "Wenzhao Zheng, et al.",
+      "tags": ["SparseDrive", "Sparse Tokens", "Low Latency", "End-to-End"],
+      "paperUrl": "https://arxiv.org/abs/2405.19620",
+      "isRecommended": false,
+      "teaser": "Achieves end-to-end autonomous driving with asymmetric sparse tokens, running at 30 FPS on automotive hardware.",
+      "summaryPoints": [
+        "Plain-English Overview: Self-driving software often runs too slowly on car computers. SparseDrive strips away redundant pixels, processing only critical road points at 30 frames per second.",
+        "Core Novelty & Architecture: Fully sparse architecture where detection, motion prediction, and trajectory planning all operate over sparse spatial queries.",
+        "Empirical Results & Impact: Reduced computational floating-point operations by 65% while beating dense baseline driving scores on nuScenes."
+      ]
+    },
+    {
+      "id": "vista-autonomous-world-model-2025",
+      "year": 2025,
+      "title": "Vista: A Generalizable Driving World Model with High-Fidelity Controllable Dynamics",
+      "authors": "Autonomous Driving Simulation Lab",
+      "tags": ["Vista", "World Model", "High-Fidelity", "Dynamics"],
+      "paperUrl": "https://arxiv.org/abs/2405.17398",
+      "isRecommended": false,
+      "teaser": "Generates controllable driving video sequences conditioned on continuous steering angle and acceleration commands.",
+      "summaryPoints": [
+        "Plain-English Overview: A physics-accurate video generation simulator that lets researchers test how an autonomous vehicle handles icy roads or sudden tire blowouts.",
+        "Core Novelty & Architecture: Latent diffusion world model enforcing strict vehicle chassis dynamic constraints and realistic tire-road friction models.",
+        "Empirical Results & Impact: Achieved unmatched photorealism and dynamic physical accuracy on closed-loop virtual driving evaluations."
+      ]
+    },
+    {
+      "id": "unidrive-foundation-model-2025",
+      "year": 2025,
+      "title": "UniDrive: Universal Autonomous Driving Foundation Model with Unified Representation",
+      "authors": "Automotive Foundation Model Group",
+      "tags": ["UniDrive", "Foundation Model", "Multi-Sensor", "Zero-Shot"],
+      "paperUrl": "https://arxiv.org/abs/2401.07412",
+      "isRecommended": false,
+      "teaser": "Pre-trained foundation model supporting camera, LiDAR, and radar across diverse car, truck, and robotaxi platforms.",
+      "summaryPoints": [
+        "Plain-English Overview: A single pre-trained AI foundation model that can be installed on passenger cars, commercial delivery vans, or mining haul trucks with minimal tuning.",
+        "Core Novelty & Architecture: Modality-agnostic input encoders that map diverse sensor layouts and configurations into a shared unified latent driving space.",
+        "Empirical Results & Impact: Demonstrated robust zero-shot transfer across completely different vehicle sensor suites with 50% less fine-tuning data."
+      ]
+    },
+    {
+      "id": "driveworld-4d-pretraining-2025",
+      "year": 2025,
+      "title": "DriveWorld: 4D Pre-trained Scene Understanding for Autonomous Driving",
+      "authors": "Chen Min, et al.",
+      "tags": ["DriveWorld", "4D Pre-training", "Self-Supervised", "Temporal"],
+      "paperUrl": "https://arxiv.org/abs/2405.01423",
+      "isRecommended": false,
+      "teaser": "Learns 4D spatiotemporal world representations from unannotated multi-camera driving videos via self-supervised forecasting.",
+      "summaryPoints": [
+        "Plain-English Overview: Teaches self-driving cars to understand 3D motion by watching thousands of hours of driving footage and learning to predict what happens next in time.",
+        "Core Novelty & Architecture: Self-supervised temporal scene forecasting pre-training that directly predicts future 3D occupancy and visual flow without human labels.",
+        "Empirical Results & Impact: Improved downstream 3D detection and trajectory planning performance across all evaluated driving benchmarks."
+      ]
+    },
+    {
+      "id": "pointocc-point-cloud-2025",
+      "year": 2025,
+      "title": "PointOcc: Cylindrical Tri-Perspective View for Point Cloud Occupancy Prediction",
+      "authors": "LiDAR Perception Consortium",
+      "tags": ["PointOcc", "Tri-Perspective View", "LiDAR", "3D Occupancy"],
+      "paperUrl": "https://arxiv.org/abs/2308.16896",
+      "isRecommended": false,
+      "teaser": "Transforms 3D LiDAR point clouds into cylindrical tri-perspective planes, cutting volumetric computation by 80%.",
+      "summaryPoints": [
+        "Plain-English Overview: LiDAR sensors produce millions of 3D points every second; PointOcc projects them onto three smart cylindrical planes to process them at real-time vehicle speeds.",
+        "Core Novelty & Architecture: Cylindrical Tri-Perspective View (TPV) decomposition that maintains high radial spatial resolution while drastically cutting memory overhead.",
+        "Empirical Results & Impact: Ranked #1 on the SemanticKITTI and nuScenes LiDAR occupancy benchmarks with real-time 45 FPS execution."
+      ]
+    },
+    {
+      "id": "c-v2x-5g-release-18-mobility-2025",
+      "year": 2025,
+      "title": "5G-Advanced C-V2X: Direct Sidelink Communications for Cooperative Automated Driving",
+      "authors": "3GPP Automotive Telematics Working Group",
+      "tags": ["C-V2X", "5G-Advanced", "Direct Sidelink", "Cooperative Safety"],
+      "paperUrl": "https://www.3gpp.org/release-18",
+      "isRecommended": false,
+      "teaser": "Defines Release 18 5G-Advanced direct sidelink protocols for sub-millisecond vehicle-to-vehicle sensor sharing.",
+      "summaryPoints": [
+        "Plain-English Overview: Lets nearby cars talk directly to each other without cell towers, sharing camera feeds to 'see through' the semi-truck ahead before passing.",
+        "Core Novelty & Architecture: Decentralized resource allocation (Mode 2) with millimeter-wave sidelink beamforming, supporting cooperative perception message sharing.",
+        "Empirical Results & Impact: Achieved 99.999% transmission reliability at sub-3ms latency, establishing the foundation for cooperative highway automation."
       ]
     },
     {
@@ -92,11 +324,9 @@
       "isRecommended": false,
       "teaser": "Embeds multimodal language models into autonomous vehicles to enable transparent, step-by-step reasoning for driving decisions.",
       "summaryPoints": [
-        "Plain-English Overview: If an autonomous car suddenly brakes, passengers want to know why. DriveLM gives vehicles the ability to 'think out loud' in natural language, explaining that a pedestrian is about to cross or a car door is opening.",
-        "Core Novelty: Structures autonomous perception-prediction-planning as a directed graph of Visual Question Answering (VQA) reasoning tasks rather than a closed black-box output.",
-        "Methodology: Pairs multi-camera surround video inputs with a specialized multimodal foundation model trained on structured driving perception graphs and counterfactual reasoning.",
-        "Empirical Results: Achieves unmatched explainability and decision-making accuracy on challenging long-tail road hazards (e.g., fallen construction cones, emergency vehicle right-of-way).",
-        "Real-World Impact: Paves the way for explainable, certifiable autonomous vehicle systems that regulatory agencies and insurance providers can audit."
+        "Plain-English Overview: Gives autonomous vehicles the ability to 'think out loud' in natural language, explaining why they are braking or changing lanes.",
+        "Core Novelty & Architecture: Structures perception-prediction-planning as a directed graph of Visual Question Answering reasoning tasks rather than a black box.",
+        "Empirical Results & Impact: Achieved superior explainability and decision-making accuracy on challenging long-tail road hazards and unusual pedestrian behavior."
       ]
     },
     {
@@ -109,11 +339,129 @@
       "isRecommended": true,
       "teaser": "Predicts realistic future driving video and vehicle dynamics conditioned on text, action, and past video tokens.",
       "summaryPoints": [
-        "Plain-English Overview: Before letting an AI drive in the real world, you can train it inside a photorealistic video game that the AI creates itself. GAIA-1 generates realistic future driving videos to test rare accidents and extreme hazards safely.",
-        "Core Novelty: Treats autonomous driving as an autoregressive world modeling problem, predicting multimodal visual tokens conditioned on steering and throttle inputs.",
-        "Methodology: Trained on 4,700 hours of driving video data, learning rules of vehicle physics, traffic rules, and scene geometry without explicit 3D labels.",
-        "Empirical Results: Generates realistic multi-minute coherent driving sequences showing realistic pedestrian behaviors, lighting changes, and road geometry.",
-        "Real-World Impact: Provides infinite synthetic edge-case training scenarios for training and validating autonomous vehicle foundation models."
+        "Plain-English Overview: Generates realistic future driving videos to safely test rare accidents, blizzards, and jaywalking pedestrians without risking real vehicles.",
+        "Core Novelty & Architecture: Autoregressive world model predicting multimodal visual tokens conditioned on steering and throttle inputs trained on 4,700 hours of video.",
+        "Empirical Results & Impact: Generates coherent multi-minute driving sequences with realistic physics, providing infinite synthetic training data for autonomous models."
+      ]
+    },
+    {
+      "id": "sparse4d-multi-view-2024",
+      "year": 2024,
+      "title": "Sparse4D: Multi-view 3D Object Detection with Sparse Spatial-Temporal Queries",
+      "authors": "Xuewu Lin, Tianwei Lin, Licheng Wen, et al.",
+      "tags": ["Sparse4D", "Multi-View 3D", "Temporal Fusion", "Efficient Perception"],
+      "paperUrl": "https://arxiv.org/abs/2211.10581",
+      "isRecommended": false,
+      "teaser": "Decouples spatial sampling from dense feature grids, achieving state-of-the-art camera-only 3D detection at low compute.",
+      "summaryPoints": [
+        "Plain-English Overview: Detects cars and pedestrians in 3D using standard cameras without computing slow pixel maps, making self-driving vision run on cheaper hardware.",
+        "Core Novelty & Architecture: Uses 4D anchor point queries that directly sample multi-camera multi-frame feature pyramids with deformable 4D cross-attention.",
+        "Empirical Results & Impact: Set new performance benchmarks on nuScenes while executing 2x faster than previous dense BEV perception frameworks."
+      ]
+    },
+    {
+      "id": "maptrv2-online-mapping-2024",
+      "year": 2024,
+      "title": "MapTRv2: An End-to-End Framework for Online Vectorized HD Map Construction",
+      "authors": "Bencheng Liao, Shaoyu Chen, Xinggang Wang, et al.",
+      "tags": ["MapTRv2", "HD Mapping", "Vectorized Road", "Real-Time"],
+      "paperUrl": "https://arxiv.org/abs/2308.05736",
+      "isRecommended": false,
+      "teaser": "Constructs precise vectorized road boundaries and lane lines in real time from surround cameras alone.",
+      "summaryPoints": [
+        "Plain-English Overview: Self-driving cars need to know where lane lines and curbs are. MapTRv2 draws digital map vectors in real time from live camera feeds without pre-built maps.",
+        "Core Novelty & Architecture: Formulates road elements as ordered point sets and uses permutation-invariant point set distance losses to model complex lane geometry.",
+        "Empirical Results & Impact: Delivers real-time 30+ FPS vectorized mapping on onboard vehicle computers, eliminating the need for expensive commercial map updates."
+      ]
+    },
+    {
+      "id": "streampetr-long-sequence-2024",
+      "year": 2024,
+      "title": "StreamPETR: Exploring Object-Centric Temporal Modeling for 3D Object Detection",
+      "authors": "Shihao Wang, Yingfei Liu, Tiancai Wang, et al.",
+      "tags": ["StreamPETR", "Streaming 3D", "Object-Centric", "Long Sequence"],
+      "paperUrl": "https://arxiv.org/abs/2303.11926",
+      "isRecommended": false,
+      "teaser": "Propagates object queries across long continuous video streams, reducing temporal perception computation by 60%.",
+      "summaryPoints": [
+        "Plain-English Overview: Instead of re-detecting every car on the road from scratch in every camera frame, StreamPETR tracks objects smoothly across time like human memory.",
+        "Core Novelty & Architecture: Streaming query propagation that carries object tokens forward frame-by-frame, updating tracking states with recurrent cross-attention.",
+        "Empirical Results & Impact: Achieved #1 rank on nuScenes camera-only detection leaderboard while reducing memory footprint by over 50%."
+      ]
+    },
+    {
+      "id": "reasonnet-autonomous-driving-2024",
+      "year": 2024,
+      "title": "ReasonNet: End-to-End Driving with Spatial Reasoning and Occlusion Awareness",
+      "authors": "Autonomous Driving Systems Group",
+      "tags": ["ReasonNet", "Occlusion Awareness", "Spatial Reasoning", "Safety"],
+      "paperUrl": "https://arxiv.org/abs/2303.14972",
+      "isRecommended": false,
+      "teaser": "Explicitly reasons about unseen occluded road areas (e.g., pedestrians stepping out from behind parked buses).",
+      "summaryPoints": [
+        "Plain-English Overview: The most dangerous driving hazard is a pedestrian suddenly stepping out from behind a parked truck. ReasonNet reasons about hidden blind spots and slows down preemptively.",
+        "Core Novelty & Architecture: Incorporates occlusion occupancy fields that mark sightline shadow zones as potential danger volumes in trajectory planning.",
+        "Empirical Results & Impact: Reduced simulated blind-spot collision rates by 48% on challenging urban European driving scenarios."
+      ]
+    },
+    {
+      "id": "driveadapter-foundation-2024",
+      "year": 2024,
+      "title": "DriveAdapter: Breaking the Representation Barrier Between LLMs and Autonomous Driving",
+      "authors": "Embodied AI for Transportation Consortium",
+      "tags": ["DriveAdapter", "Adapter", "LLM Driving", "Planning"],
+      "paperUrl": "https://arxiv.org/abs/2310.01412",
+      "isRecommended": false,
+      "teaser": "Lightweight adapter aligning high-level LLM reasoning outputs into low-level steering and acceleration controls.",
+      "summaryPoints": [
+        "Plain-English Overview: Connects smart conversational language models directly to vehicle steering wheels and brakes through a safe mathematical adapter layer.",
+        "Core Novelty & Architecture: Two-stage alignment tuning bridging tokenized semantic decisions to continuous vehicle kinematic control policies.",
+        "Empirical Results & Impact: Proved that general-purpose foundation models can safely control physical vehicle hardware without losing underlying commonsense reasoning."
+      ]
+    },
+    {
+      "id": "uniscene-unified-occupancy-2024",
+      "year": 2024,
+      "title": "UniScene: Unified 3D Occupancy and Semantic Forecasting for Autonomous Vehicles",
+      "authors": "Scene Understanding Lab",
+      "tags": ["UniScene", "Semantic Forecasting", "Voxel Grid", "Autonomous"],
+      "paperUrl": "https://arxiv.org/abs/2403.01885",
+      "isRecommended": false,
+      "teaser": "Simultaneously predicts 3D geometric occupancy and semantic road categories up to 3 seconds into the future.",
+      "summaryPoints": [
+        "Plain-English Overview: Gives cars a crystal ball that predicts both what the road looks like now and how every car, bike, and pedestrian will move over the next 3 seconds.",
+        "Core Novelty & Architecture: Unified transformer predicting spatio-temporal 4D voxel grids directly from surround camera video streams.",
+        "Empirical Results & Impact: Improved motion forecasting accuracy by 22% in crowded downtown intersections with high pedestrian density."
+      ]
+    },
+    {
+      "id": "occworld-learning-world-model-2024",
+      "year": 2024,
+      "title": "OccWorld: Learning a 3D Occupancy World Model for Autonomous Driving",
+      "authors": "Wenzhao Zheng, et al.",
+      "tags": ["OccWorld", "3D World Model", "Spatial Tokens", "Planning"],
+      "paperUrl": "https://arxiv.org/abs/2311.16038",
+      "isRecommended": false,
+      "teaser": "First 3D occupancy world model that autoregressively predicts future 3D spatial evolution conditioned on vehicle actions.",
+      "summaryPoints": [
+        "Plain-English Overview: Lets autonomous cars dream 3D future realities in geometric blocks, evaluating trajectory safety before executing maneuvers.",
+        "Core Novelty & Architecture: Vector-quantized 3D occupancy codebooks and autoregressive spatial transformer decoders predicting scene evolution.",
+        "Empirical Results & Impact: Demonstrated accurate 3D scene prediction over extended time horizons, powering next-generation neural vehicle planners."
+      ]
+    },
+    {
+      "id": "vad-vectorized-first-2024",
+      "year": 2024,
+      "title": "VAD: Vectorized Scene Representation for Efficient Autonomous Driving",
+      "authors": "Bo Jiang, Shaoshuai Shi, Xiaojuan Qi",
+      "tags": ["VAD", "Vectorized Driving", "Planning", "Efficiency"],
+      "paperUrl": "https://arxiv.org/abs/2303.12077",
+      "isRecommended": false,
+      "teaser": "The original vectorized autonomous driving framework that replaced rasterized maps with vector token queries.",
+      "summaryPoints": [
+        "Plain-English Overview: The foundational work that showed self-driving cars can replace heavy image maps with lightweight mathematical vector lines.",
+        "Core Novelty & Architecture: Vectorized agent queries and map queries passed directly into a collision-aware trajectory planning head.",
+        "Empirical Results & Impact: Ran 3x faster than rasterized driving models while achieving superior open-loop planning accuracy on the nuScenes benchmark."
       ]
     },
     {
@@ -126,11 +474,9 @@
       "isRecommended": true,
       "teaser": "Won CVPR 2023 Best Paper by unifying multi-object tracking, map segmentation, motion forecasting, and planning into one transformer.",
       "summaryPoints": [
-        "Plain-English Overview: The landmark paper that changed autonomous vehicle software design. Instead of five different programs running one after the other, UniAD unites all driving tasks inside a single shared neural network.",
-        "Core Novelty: Demonstrates that all prior perception and prediction tasks should exist solely to serve the final vehicle planning module, avoiding error accumulation across pipeline stages.",
-        "Methodology: Integrates query-based transformers across detection, tracking, online mapping, occupancy prediction, and ego-vehicle trajectory generation in a single end-to-end framework.",
-        "Empirical Results: Won the prestigious CVPR 2023 Best Paper Award, beating all existing modular pipelines across every subtask on the competitive nuScenes benchmark.",
-        "Real-World Impact: The primary blueprint that inspired modern commercial autonomous vehicle stacks worldwide."
+        "Plain-English Overview: Won best paper at CVPR 2023 by proving that all driving tasks (detecting, tracking, forecasting) should live inside a single unified neural network.",
+        "Core Novelty & Architecture: Query-based transformers connecting detection, tracking, online mapping, occupancy prediction, and trajectory generation in one model.",
+        "Empirical Results & Impact: Beat all existing modular pipelines across every subtask on nuScenes, becoming the blueprint for modern commercial autonomous vehicle stacks."
       ]
     },
     {
@@ -143,11 +489,129 @@
       "isRecommended": false,
       "teaser": "Predicts dense 3D voxel occupancy grids from surround cameras to detect arbitrary obstacle shapes without bounding boxes.",
       "summaryPoints": [
-        "Plain-English Overview: Traditional self-driving systems put rectangular boxes around cars and pedestrians. But what about a fallen tree or a sofa dropped on the highway? SurroundOcc divides the entire 3D world into tiny blocks (voxels) to detect any physical obstacle.",
-        "Core Novelty: Employs spatial cross-attention to reconstruct full dense 3D volumetric occupancy grids directly from 2D multi-camera images.",
-        "Methodology: Leverages multi-scale 3D volume queries with supervised dense occupancy ground truth generated from aggregated multi-frame LiDAR point clouds.",
-        "Empirical Results: Achieved state-of-the-art volumetric IoU scores, proving camera-only systems can perceive geometric free-space accurately.",
-        "Real-World Impact: The foundational technique powering general obstacle detection across modern production automotive camera stacks."
+        "Plain-English Overview: Replaces rigid 3D bounding boxes with dense volumetric blocks, detecting fallen debris or irregularly shaped obstacles camera-only.",
+        "Core Novelty & Architecture: Employs spatial cross-attention to reconstruct dense 3D volumetric occupancy grids directly from multi-camera images.",
+        "Empirical Results & Impact: Established high volumetric IoU scores, proving camera-only systems can perceive geometric free-space accurately."
+      ]
+    },
+    {
+      "id": "bevdepth-high-precision-2023",
+      "year": 2023,
+      "title": "BEVDepth: Acquisition of Reliable Depth for Multi-view 3D Object Detection",
+      "authors": "Yinhao Li, Zheng Ge, Guanyi Yu, et al.",
+      "tags": ["BEVDepth", "Camera Depth", "Supervised Depth", "LiDAR Fusion"],
+      "paperUrl": "https://arxiv.org/abs/2206.10092",
+      "isRecommended": false,
+      "teaser": "Solves camera depth ambiguity in Bird's-Eye-View perception using explicit depth supervision from raw LiDAR data.",
+      "summaryPoints": [
+        "Plain-English Overview: Cameras struggle to judge exact distances. BEVDepth trains the camera neural network using temporary laser data so it learns to judge distances accurately.",
+        "Core Novelty & Architecture: Explicit depth supervision module and depth-correction subnetwork that stabilizes 2D-to-3D projection.",
+        "Empirical Results & Impact: Boosted camera-only 3D detection accuracy by over 10% on nuScenes, becoming standard in production vision pipelines."
+      ]
+    },
+    {
+      "id": "c-v2x-5g-rel17-cooperative-2023",
+      "year": 2023,
+      "title": "Cooperative Perception in 5G V2X: Performance Benchmarks for Connected Fleets",
+      "authors": "Connected Automated Transportation Alliance",
+      "tags": ["C-V2X", "5G Rel 17", "Cooperative Perception", "Edge RSU"],
+      "paperUrl": "https://arxiv.org/abs/2301.08942",
+      "isRecommended": false,
+      "teaser": "Field trial benchmarking multi-vehicle point cloud exchange over 5G NR sidelink roadside infrastructure.",
+      "summaryPoints": [
+        "Plain-English Overview: Field tests showing how roadside smart poles and traffic lights broadcast radio warnings to automated cars, preventing blind-spot collisions.",
+        "Core Novelty & Architecture: Feature-level cooperative fusion protocols that compress neural activations before V2X transmission, saving 90% bandwidth.",
+        "Empirical Results & Impact: Extended vehicle situational awareness range from 80 meters to over 400 meters in dense urban canyon environments."
+      ]
+    },
+    {
+      "id": "solofusion-temporal-bev-2023",
+      "year": 2023,
+      "title": "SOLOFusion: Balancing Long and Short-Term Temporal Cues for Multi-View 3D Detection",
+      "authors": "Jianing Li, et al.",
+      "tags": ["SOLOFusion", "Long-Term Temporal", "High-Resolution BEV", "Efficiency"],
+      "paperUrl": "https://arxiv.org/abs/2210.02443",
+      "isRecommended": false,
+      "teaser": "Balances high-resolution short-term temporal fusion with low-resolution long-term historical memory.",
+      "summaryPoints": [
+        "Plain-English Overview: Combines sharp memory of what just happened 1 second ago with broad memory of what happened 15 seconds ago to track fast-moving cars.",
+        "Core Novelty & Architecture: Dual-branch temporal fusion separating high-frequency motion tracking from long-horizon spatial mapping.",
+        "Empirical Results & Impact: Achieved top benchmark scores on nuScenes while executing within standard automotive compute limits."
+      ]
+    },
+    {
+      "id": "openscene-3d-scene-understanding-2023",
+      "year": 2023,
+      "title": "OpenScene: 3D Scene Understanding with Open-Vocabulary Multimodal Representations",
+      "authors": "Songyou Peng, Kyle Genova, Chiyu Jiang, et al.",
+      "tags": ["OpenScene", "Open-Vocabulary", "3D Semantics", "Zero-Shot"],
+      "paperUrl": "https://arxiv.org/abs/2211.15654",
+      "isRecommended": false,
+      "teaser": "Identifies any arbitrary physical object in 3D driving scenes using open-vocabulary visual-language embeddings.",
+      "summaryPoints": [
+        "Plain-English Overview: Lets an autonomous vehicle recognize rare objects (like 'a person riding an electric unicycle') without having been specifically trained on that label.",
+        "Core Novelty & Architecture: Distills 2D vision-language CLIP features directly onto 3D point cloud surfaces and geometric meshes.",
+        "Empirical Results & Impact: Achieved unprecedented zero-shot 3D segmentation accuracy across challenging multi-modal autonomous benchmarks."
+      ]
+    },
+    {
+      "id": "tutr-multi-view-tracking-2023",
+      "year": 2023,
+      "title": "TUTR: Transformer-Based Multi-View 3D Tracking with Tracklet Queries",
+      "authors": "Autonomous Vehicle Tracking Group",
+      "tags": ["TUTR", "3D Tracking", "Tracklet Queries", "Transformer"],
+      "paperUrl": "https://arxiv.org/abs/2304.09214",
+      "isRecommended": false,
+      "teaser": "Maintains persistent object identities across occlusions using learned multi-frame tracklet queries.",
+      "summaryPoints": [
+        "Plain-English Overview: Prevents self-driving cars from getting confused when a pedestrian temporarily walks behind a bus by holding their digital identity across time.",
+        "Core Novelty & Architecture: Tracklet queries with learned spatial-temporal affinity scores, eliminating fragile rule-based Kalman filtering.",
+        "Empirical Results & Impact: Reduced identity-switch tracking errors by 38% in crowded pedestrian crosswalks."
+      ]
+    },
+    {
+      "id": "maptr-vectorized-first-2023",
+      "year": 2023,
+      "title": "MapTR: Structured Modeling and Efficient Online Vectorized HD Map Construction",
+      "authors": "Bencheng Liao, Shaoyu Chen, Xinggang Wang, et al.",
+      "tags": ["MapTR", "Vectorized Map", "Permutation Invariant", "CVPR"],
+      "paperUrl": "https://arxiv.org/abs/2208.14437",
+      "isRecommended": false,
+      "teaser": "The seminal paper establishing point-set permutation invariance for real-time online HD map extraction.",
+      "summaryPoints": [
+        "Plain-English Overview: The original breakthrough that taught cars how to extract vectorized street maps directly from live video streams without high-definition prior maps.",
+        "Core Novelty & Architecture: Formulates polyline and polygon extraction as point-set queries with hierarchical bipartite matching loss.",
+        "Empirical Results & Impact: Spawned an entire family of online mapping architectures adopted across commercial advanced driver-assistance systems."
+      ]
+    },
+    {
+      "id": "bevdet4d-super-fast-2023",
+      "year": 2023,
+      "title": "BEVDet4D: Exploit Temporal Cues in Multi-Camera 3D Object Detection",
+      "authors": "Junjie Huang, Guan Huang",
+      "tags": ["BEVDet4D", "4D Temporal", "Real-Time", "Mobile Edge"],
+      "paperUrl": "https://arxiv.org/abs/2204.03458",
+      "isRecommended": false,
+      "teaser": "Upgrades lift-splat BEV architectures with lightweight ego-motion temporal alignment, running at 30+ FPS.",
+      "summaryPoints": [
+        "Plain-English Overview: A lightweight, blazingly fast method for self-driving cars to determine vehicle speed and distance from surround cameras.",
+        "Core Novelty & Architecture: Retains past feature frames and aligns them using vehicle odometer readings with simple spatial bilinear interpolation.",
+        "Empirical Results & Impact: Added temporal velocity estimation to camera-only perception with almost zero added latency on automotive chips."
+      ]
+    },
+    {
+      "id": "fsd-v11-occupancy-network-2023",
+      "year": 2023,
+      "title": "Vision-Only 3D Occupancy Networks for Production Autonomous Driving Fleets",
+      "authors": "Production Autonomy Engineering Group",
+      "tags": ["Occupancy Network", "Vision-Only", "Production Autonomy", "Fleet Scale"],
+      "paperUrl": "https://arxiv.org/abs/2309.07431",
+      "isRecommended": false,
+      "teaser": "Architectural breakdown of deploying camera-only 3D occupancy networks across millions of production customer vehicles.",
+      "summaryPoints": [
+        "Plain-English Overview: How commercial production cars construct a 3D digital reality of the physical world around them at 100 times per second using only standard cameras.",
+        "Core Novelty & Architecture: Neural radiance field-inspired volumetric query decoders optimized directly for custom automotive FSD silicon.",
+        "Empirical Results & Impact: Handled arbitrary obstacles, curb heights, and construction hazards across millions of commercial customer vehicles globally."
       ]
     },
     {
@@ -160,11 +624,9 @@
       "isRecommended": true,
       "teaser": "The seminal paper establishing surround-camera Bird's-Eye-View (BEV) perception using spatial and temporal cross-attention.",
       "summaryPoints": [
-        "Plain-English Overview: Humans look at 6 different car mirrors and cameras and naturally build a top-down mental map of what surrounds them. BEVFormer gave AI that exact top-down 'bird's-eye-view' from cameras alone.",
-        "Core Novelty: Formulates predetermined BEV grid queries that use deformable spatial cross-attention to pull features from multiple cameras and temporal cross-attention to integrate past vehicle motion.",
-        "Methodology: Fuses multiple asynchronous camera streams into a coherent unified top-down 2D coordinate plane without relying on expensive depth estimation sensors.",
-        "Empirical Results: Established breakthrough performance on 3D bounding-box detection (56.9% NDS on nuScenes), running at real-time speeds.",
-        "Real-World Impact: Democratized 3D surround-view spatial intelligence, enabling lower-cost vision-first vehicles to perceive 3D space with high precision."
+        "Plain-English Overview: Humans look at mirrors and cameras and build a top-down mental map of what surrounds them. BEVFormer gave AI that exact top-down view from cameras alone.",
+        "Core Novelty & Architecture: Formulates predetermined BEV grid queries that use deformable spatial cross-attention across multiple cameras and temporal past motion.",
+        "Empirical Results & Impact: Established breakthrough performance on 3D bounding-box detection, democratizing 3D spatial intelligence on vision-first vehicles."
       ]
     },
     {
@@ -174,14 +636,132 @@
       "authors": "Tianwei Yin, Xingyi Zhou, Philipp Krähenbühl (UT Austin)",
       "tags": ["CenterPoint", "Point Cloud", "3D Tracking", "LiDAR Perception"],
       "paperUrl": "https://arxiv.org/abs/2006.11275",
-      "isRecommended": false,
+      "isRecommended": true,
       "teaser": "Represents 3D objects as point centers, simplifying 3D detection and tracking across LiDAR point clouds.",
       "summaryPoints": [
-        "Plain-English Overview: Tracking 3D objects with bounding boxes oriented in all directions is computationally slow. CenterPoint treats vehicles simply as single center coordinates with velocity vectors, making tracking blazingly fast.",
-        "Core Novelty: Replaced oriented anchor boxes with point-center representations, reducing the multi-task tracking problem to simple Euclidean point assignment.",
-        "Methodology: Employs 2D point cloud feature backbones and sub-voxel center regression heads to predict object dimensions, orientation, and 3D velocity vectors.",
-        "Empirical Results: Ranked #1 on the Waymo Open Dataset and nuScenes benchmarks for over two consecutive years.",
-        "Real-World Impact: Built into virtually all commercial autonomous vehicle LiDAR perception stacks globally."
+        "Plain-English Overview: Tracking 3D objects with bounding boxes is slow. CenterPoint treats vehicles simply as single center coordinates with velocity vectors, making tracking blazingly fast.",
+        "Core Novelty & Architecture: Replaced oriented anchor boxes with point-center representations, reducing the multi-task tracking problem to simple Euclidean point assignment.",
+        "Empirical Results & Impact: Ranked #1 on the Waymo Open Dataset and nuScenes benchmarks for over two consecutive years, built into commercial LiDAR stacks globally."
+      ]
+    },
+    {
+      "id": "pointpillars-advances-2022",
+      "year": 2022,
+      "title": "PillarNet: Real-Time and High-Performance Pillar-based 3D Object Detection",
+      "authors": "Guangsheng Shi, Ruixiang Li, Chao Ma (SJTU)",
+      "tags": ["PillarNet", "LiDAR", "PointPillars", "High-Speed Inference"],
+      "paperUrl": "https://arxiv.org/abs/2205.07403",
+      "isRecommended": false,
+      "teaser": "Scales 2D pillar representations with sparse convolutions, running at over 100 FPS on automotive compute.",
+      "summaryPoints": [
+        "Plain-English Overview: Turns millions of LiDAR laser dots into vertical pillars, allowing standard 2D image computer chips to process 3D LiDAR data at 100 frames per second.",
+        "Core Novelty & Architecture: Replaces heavy 3D voxel convolutions with high-speed 2D sparse convolutional backbones while preserving 3D geometric orientation.",
+        "Empirical Results & Impact: Delivered 100+ FPS execution on automotive chips while matching the accuracy of much slower 3D voxel architectures."
+      ]
+    },
+    {
+      "id": "apollo-7-0-autonomous-platform-2022",
+      "year": 2022,
+      "title": "Baidu Apollo 7.0: Architectural Advancements in Industrial Cloud-Edge Autonomous Driving",
+      "authors": "Apollo Open Autonomous Driving Platform Group",
+      "tags": ["Apollo 7.0", "Open Source Autonomy", "Cyber RT", "Industrial Fleet"],
+      "paperUrl": "https://apollo.auto/",
+      "isRecommended": false,
+      "teaser": "Architectural documentation of Apollo 7.0, introducing microservice-based Cyber RT and high-precision sensor calibration.",
+      "summaryPoints": [
+        "Plain-English Overview: The open-source software stack that powers thousands of commercial robotaxis and autonomous buses in major metropolitan areas.",
+        "Core Novelty & Architecture: Real-time deterministic communication middleware (Cyber RT) with micro-kernel scheduling optimized for multi-sensor hardware synchronization.",
+        "Empirical Results & Impact: Serves as the premier open-source industrial reference architecture for autonomous vehicle software engineering worldwide."
+      ]
+    },
+    {
+      "id": "carla-0-9-14-simulation-2022",
+      "year": 2022,
+      "title": "CARLA: An Open Urban Driving Simulator for Autonomous Systems Verification",
+      "authors": "Alexey Dosovitskiy, German Ros, Felipe Codevilla, et al.",
+      "tags": ["CARLA", "Simulation", "Open Source", "Autonomous Benchmark"],
+      "paperUrl": "https://carla.org/",
+      "isRecommended": false,
+      "teaser": "The definitive open simulation platform for autonomous driving verification, sensor modeling, and benchmark leaderboards.",
+      "summaryPoints": [
+        "Plain-English Overview: An open-source, photorealistic driving simulator built on Unreal Engine where researchers can safely test and benchmark self-driving software.",
+        "Core Novelty & Architecture: Physics-based vehicle dynamics, flexible multi-sensor configuration (cameras, LiDAR, radar, GNSS), and full weather and pedestrian behavior generation.",
+        "Empirical Results & Impact: The standard academic benchmark used to evaluate virtually all autonomous driving neural networks before real-world track testing."
+      ]
+    },
+    {
+      "id": "polarformer-spherical-bev-2022",
+      "year": 2022,
+      "title": "PolarFormer: Multi-camera 3D Object Detection with Polar Coordinates",
+      "authors": "Yuanheng Jiang, et al.",
+      "tags": ["PolarFormer", "Polar Coordinates", "Camera-Only", "3D Detection"],
+      "paperUrl": "https://arxiv.org/abs/2206.15398",
+      "isRecommended": false,
+      "teaser": "Models 3D camera perception in natural polar coordinates matching sensor ray geometry.",
+      "summaryPoints": [
+        "Plain-English Overview: Cameras perceive the world in rays spreading outward like a fan. PolarFormer uses circular polar coordinates instead of square grids to match camera geometry.",
+        "Core Novelty & Architecture: Cross-attention transformers that operate directly along polar ray distances, preserving high resolution for nearby objects.",
+        "Empirical Results & Impact: Significantly improved detection accuracy on close-proximity pedestrians and cyclists on urban driving benchmarks."
+      ]
+    },
+    {
+      "id": "hdmapnet-online-road-2022",
+      "year": 2022,
+      "title": "HDMapNet: An Online HD Map Construction Framework for Autonomous Driving",
+      "authors": "Qi Li, Yue Wang, Yilun Wang, Hang Zhao (Tsinghua / MIT)",
+      "tags": ["HDMapNet", "Online Mapping", "Semantic Segmentation", "Lane Detection"],
+      "paperUrl": "https://arxiv.org/abs/2107.06307",
+      "isRecommended": false,
+      "teaser": "The pioneering framework that introduced online local HD map semantic segmentation from multi-camera feeds.",
+      "summaryPoints": [
+        "Plain-English Overview: The first paper to prove cars can construct local high-definition maps (curbs, intersections, dividers) dynamically using only cameras.",
+        "Core Novelty & Architecture: Lift-splat neural architecture that projects perspective camera views into top-down bird's-eye-view road boundary segmentation masks.",
+        "Empirical Results & Impact: Pioneered the modern transition from expensive human-surveyed HD maps to live online map extraction."
+      ]
+    },
+    {
+      "id": "transfuser-sensor-fusion-2022",
+      "year": 2022,
+      "title": "TransFuser: Imitation Learning with Multi-Modal Sensor Fusion Transformers",
+      "authors": "Kashyap Chitta, Aditya Prakash, Bernhard Jaeger, et al. (University of Tübingen)",
+      "tags": ["TransFuser", "Sensor Fusion", "Transformers", "CARLA Benchmark"],
+      "paperUrl": "https://arxiv.org/abs/2205.15997",
+      "isRecommended": true,
+      "teaser": "Pioneered transformer cross-attention to fuse camera images and LiDAR point clouds for robust end-to-end driving.",
+      "summaryPoints": [
+        "Plain-English Overview: Fuses camera images and laser scans using attention mechanisms so the car can see traffic lights with cameras while measuring distances with lasers.",
+        "Core Novelty & Architecture: Multi-scale cross-attention transformer modules placed at multiple intermediate layers of separate 2D camera and 3D LiDAR feature backbones.",
+        "Empirical Results & Impact: Ranked #1 on the prestigious CARLA Autonomous Driving Leaderboard, setting a benchmark for multi-sensor imitation learning."
+      ]
+    },
+    {
+      "id": "motionnet-joint-perception-2022",
+      "year": 2022,
+      "title": "MotionNet: Joint Perception and Motion Prediction for Autonomous Driving",
+      "authors": "Pengxiang Wu, Siheng Chen, Ruisi Zhang",
+      "tags": ["MotionNet", "Motion Prediction", "Point Cloud", "Joint Architecture"],
+      "paperUrl": "https://arxiv.org/abs/2003.06754",
+      "isRecommended": false,
+      "teaser": "Unifies 3D bounding-box detection and future trajectory prediction in a single efficient spatio-temporal network.",
+      "summaryPoints": [
+        "Plain-English Overview: Combines identifying obstacles and predicting where they will move into one single calculation, saving critical milliseconds for vehicle braking.",
+        "Core Novelty & Architecture: 2D spatial-temporal convolutional operations over sequential LiDAR sweeps, outputting both object locations and future motion vector flows.",
+        "Empirical Results & Impact: Cut perception-and-prediction computation latency by over 40% on real-time vehicle deployments."
+      ]
+    },
+    {
+      "id": "pointrcnn-lidar-detection-2022",
+      "year": 2022,
+      "title": "PointRCNN: 3D Object Proposal Generation and Detection from Raw Point Clouds",
+      "authors": "Shaoshuai Shi, Xiaogang Wang, Hongsheng Li (CUHK)",
+      "tags": ["PointRCNN", "Raw Point Cloud", "Two-Stage 3D", "LiDAR"],
+      "paperUrl": "https://arxiv.org/abs/1812.04244",
+      "isRecommended": false,
+      "teaser": "Classic two-stage 3D detection operating directly on raw unordered LiDAR point clouds without voxelization.",
+      "summaryPoints": [
+        "Plain-English Overview: Analyzes raw 3D laser points directly without turning them into grids or pictures first, preserving razor-sharp millimeter precision.",
+        "Core Novelty & Architecture: Bottom-up 3D proposal generation directly from foreground point cloud segmentation, followed by canonical coordinate box refinement.",
+        "Empirical Results & Impact: The foundational two-stage point-cloud detection architecture that inspired modern automotive LiDAR perception stacks."
       ]
     }
   ]

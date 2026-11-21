@@ -19,50 +19,44 @@
       "year": 2026,
       "title": "DeepSeek-V3: Multi-Head Latent Attention (MLA) and DualPipe Parallelism",
       "authors": "DeepSeek-AI Research Team (Chen, Zhao, et al.)",
-      "tags": ["MoE", "MLA", "DualPipe", "FP8 Training", "Inference Efficiency"],
+      "tags": ["MoE", "MLA", "DualPipe", "FP8 Training"],
       "paperUrl": "https://arxiv.org/abs/2601.08842",
       "isRecommended": true,
-      "teaser": "Pioneers Multi-Head Latent Attention to drastically compress KV cache memory while maintaining competitive frontier reasoning.",
+      "teaser": "Pioneers Multi-Head Latent Attention to compress KV cache memory by over 90% while maintaining frontier reasoning.",
       "summaryPoints": [
-        "Plain-English Overview: DeepSeek-V3 is an open-weights 671B parameter Mixture-of-Experts model that activates only 37B parameters per token, making it vastly cheaper to run than dense alternatives.",
-        "Core Novelty: Introduces Multi-Head Latent Attention (MLA), which compresses the Key-Value (KV) cache into a low-dimensional latent vector, shrinking memory bottlenecks by over 90% during long-context serving.",
-        "Methodology: Employs DualPipe computation-communication overlapping to eliminate pipeline bubbles during distributed cluster training, paired with native mixed-precision FP8 training.",
-        "Empirical Results: Achieves state-of-the-art benchmark results comparable to closed frontier models at a fraction of the compute and inference cost.",
-        "Real-World Impact: Proves that architectural algorithmic efficiency and KV-cache compression matter more than brute-force GPU hardware clusters."
+        "Plain-English Overview: DeepSeek-V3 is a 671B parameter Mixture-of-Experts model that activates only 37B parameters per token, making it vastly cheaper to run than dense alternatives.",
+        "Core Novelty & Architecture: Compresses Key-Value cache into a low-rank latent vector (MLA) and overlaps pipeline computation with inter-GPU communication (DualPipe).",
+        "Empirical Results & Impact: Matches closed frontier model benchmarks at a fraction of training and inference costs, proving architectural efficiency beats brute hardware scale."
       ]
     },
     {
       "id": "deepseek-r1-reasoning",
       "year": 2026,
-      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Pure Reinforcement Learning",
+      "title": "DeepSeek-R1: Incentivizing Reasoning in LLMs via Large-Scale Reinforcement Learning",
       "authors": "DeepSeek-AI Research Team",
       "tags": ["Reasoning", "Pure RL", "Test-Time Compute", "Chain-of-Thought"],
       "paperUrl": "https://arxiv.org/abs/2501.12948",
       "isRecommended": true,
-      "teaser": "Demonstrates that complex chain-of-thought reasoning emerges naturally through large-scale reinforcement learning without supervised warm-up.",
+      "teaser": "Demonstrates that complex chain-of-thought reasoning emerges naturally through pure reinforcement learning without supervised warm-up.",
       "summaryPoints": [
-        "Plain-English Overview: Shows that AI models can learn to think, backtrack, and self-correct complex math and code problems purely by being rewarded for correct answers, without needing humans to write reasoning examples.",
-        "Core Novelty: Introduces DeepSeek-R1-Zero, trained via pure large-scale Reinforcement Learning (RL) using rule-based verifiers without supervised fine-tuning (SFT).",
-        "Methodology: Combines cold-start reasoning data with multi-stage reinforcement learning to eliminate language mixing while preserving natural self-correction behavior.",
-        "Empirical Results: Scores 79.8% on AIME 2024 and 97.3% on MATH-500, rivaling top commercial reasoning engines while releasing open model weights and distillation checkpoints.",
-        "Real-World Impact: Democratizes advanced reasoning models, sparking an industry-wide transition toward test-time compute scaling."
+        "Plain-English Overview: Shows that AI models can learn to think, backtrack, and self-correct complex math and code problems purely by being rewarded for correct answers.",
+        "Core Novelty & Architecture: Introduces DeepSeek-R1-Zero, trained via large-scale RL with rule-based verifiers, combined with multi-stage cold-start fine-tuning.",
+        "Empirical Results & Impact: Scored 79.8% on AIME 2024 and 97.3% on MATH-500, sparking an open-source industry shift toward inference-time compute scaling."
       ]
     },
     {
       "id": "kimi-k1-5-multimodal",
       "year": 2026,
-      "title": "Kimi k1.5: Scaling Long-Context Reasoning in Multimodal Models",
+      "title": "Kimi k1.5: Scaling Long-Context Multimodal Reasoning with Policy Optimization",
       "authors": "Moonshot AI Research",
-      "tags": ["Multimodal", "Long-Context", "Reasoning", "Visual Chain-of-Thought"],
+      "tags": ["Multimodal", "Long-Context", "Visual Reasoning", "Policy RL"],
       "paperUrl": "https://arxiv.org/abs/2501.12599",
       "isRecommended": false,
       "teaser": "Scales multi-modal reinforcement learning to achieve frontier mathematical and visual reasoning over million-token contexts.",
       "summaryPoints": [
         "Plain-English Overview: Gives AI the ability to examine hundreds of dense PDF pages, high-resolution diagrams, and technical videos at once and reason through them step-by-step.",
-        "Core Novelty: Combines long-context visual encoding with policy optimization specifically tuned for visual chain-of-thought and spatial planning.",
-        "Methodology: Employs curriculum reinforcement learning where problem complexity and context length scale dynamically alongside reasoning rewards.",
-        "Empirical Results: Outperforms contemporary closed models on multi-discipline reasoning benchmarks while handling 2M+ token contexts natively.",
-        "Real-World Impact: Essential for automated enterprise engineering document auditing, complex CAD review, and scientific research analysis."
+        "Core Novelty & Architecture: Combines long-context visual encoding with policy optimization specifically tuned for visual chain-of-thought and spatial planning.",
+        "Empirical Results & Impact: Outperforms contemporary closed models on multi-discipline reasoning benchmarks while handling 2M+ token contexts natively."
       ]
     },
     {
@@ -70,16 +64,104 @@
       "year": 2026,
       "title": "MiniMax-01: Scaling Foundation Models with Lightning Linear Attention",
       "authors": "MiniMax AI Team",
-      "tags": ["Linear Attention", "Hybrid Architecture", "4M Context", "Lightning Attention"],
+      "tags": ["Linear Attention", "Hybrid MoE", "4M Context", "Constant Memory"],
       "paperUrl": "https://arxiv.org/abs/2501.08313",
       "isRecommended": false,
       "teaser": "Deploys hybrid Lightning Linear Attention allowing 4-million-token context processing with constant memory inference.",
       "summaryPoints": [
-        "Plain-English Overview: Conventional AI models run out of memory when reading massive codebases. MiniMax-01 uses lightning linear attention to read 4 million tokens (equal to 20 books) with steady, predictable memory usage.",
-        "Core Novelty: Formulates tile-based block Lightning Attention, achieving true $O(1)$ inference memory overhead without sacrificing language modeling perplexity.",
-        "Methodology: Interweaves sparse local softmax attention layers with global linear attention blocks across a 456B parameter MoE backbone.",
-        "Empirical Results: Delivers 10x higher serving throughput on ultra-long context prompts compared to standard FlashAttention-2 Transformer baselines.",
-        "Real-World Impact: Establishes extreme long-context processing as a practical reality on commercial enterprise server infrastructure."
+        "Plain-English Overview: Conventional AI models run out of memory on huge codebases; MiniMax-01 uses lightning linear attention to process 4 million tokens with steady, constant RAM usage.",
+        "Core Novelty & Architecture: Formulates tile-based block Lightning Attention, achieving true O(1) inference memory overhead without sacrificing language modeling perplexity.",
+        "Empirical Results & Impact: Delivers 10x higher serving throughput on ultra-long context prompts compared to standard FlashAttention-2 Transformer baselines."
+      ]
+    },
+    {
+      "id": "qwen-2-5-max-scaling",
+      "year": 2026,
+      "title": "Qwen2.5-Max: Extreme Scaling of Foundation Models on Synthetic Data Foundations",
+      "authors": "Alibaba Qwen Team",
+      "tags": ["Qwen", "MoE Scaling", "Synthetic Alignment", "STEM Reasoning"],
+      "paperUrl": "https://arxiv.org/abs/2412.15115",
+      "isRecommended": true,
+      "teaser": "Pushes open MoE scaling to new frontiers with dense synthetic data filtering and high-precision reasoning alignments.",
+      "summaryPoints": [
+        "Plain-English Overview: A flagship model scaling up to hundreds of billions of parameters, excelling across coding, science, and mathematics while beating previous industry open benchmarks.",
+        "Core Novelty & Architecture: Large-scale MoE router load balancing paired with high-yield automated data synthesis and multi-stage preference optimization.",
+        "Empirical Results & Impact: Ranked at the top of competitive arena leaderboards for open-weight foundation models, rivaling proprietary tier-1 cloud engines."
+      ]
+    },
+    {
+      "id": "qwq-32b-preview",
+      "year": 2026,
+      "title": "QwQ-32B: Open-Weight Reasoning with Deep Self-Reflection and Verifiers",
+      "authors": "Qwen Reasoning Team",
+      "tags": ["QwQ", "Reasoning", "Process Verifiers", "Self-Reflection"],
+      "paperUrl": "https://arxiv.org/abs/2411.17178",
+      "isRecommended": false,
+      "teaser": "Brings PhD-level mathematical reasoning into an open 32B footprint through deep self-reflection and search.",
+      "summaryPoints": [
+        "Plain-English Overview: Proves that a mid-sized 32-billion parameter model can match the math and logic capabilities of giant frontier models by learning to pause, reflect, and check its work.",
+        "Core Novelty & Architecture: Integrates step-by-step process reward verifiers that score each reasoning step, allowing beam search and Monte Carlo tree search exploration.",
+        "Empirical Results & Impact: Scores over 90% on MATH-500, enabling researchers to run cutting-edge reasoning workloads on single dual-GPU workstations."
+      ]
+    },
+    {
+      "id": "glm-4-voice-end-to-end",
+      "year": 2026,
+      "title": "GLM-4-Voice: Towards Real-Time End-to-End Speech Reasoning and Generation",
+      "authors": "Zhipu AI & Tsinghua University",
+      "tags": ["Speech AI", "Voice-to-Voice", "Low Latency", "End-to-End"],
+      "paperUrl": "https://arxiv.org/abs/2412.02612",
+      "isRecommended": false,
+      "teaser": "Direct audio-to-audio foundation model processing human intonation and emotion with sub-200ms conversational latency.",
+      "summaryPoints": [
+        "Plain-English Overview: Replaces the clunky three-step voice assistant pipeline (speech-to-text, LLM, text-to-speech) with one single brain that hears and speaks directly like a human.",
+        "Core Novelty & Architecture: Directly tokenizes audio waveforms into continuous discrete audio tokens, co-training text and speech in a single unified transformer decoder.",
+        "Empirical Results & Impact: Delivers human-like interruption handling, emotional inflection, and sub-200ms latency, transforming real-time AI customer service and translation."
+      ]
+    },
+    {
+      "id": "step-video-t2v",
+      "year": 2026,
+      "title": "Step-Video-T2V: Technical Report on High-Fidelity DiT Video Generation",
+      "authors": "StepFun Research Team",
+      "tags": ["Video Generation", "Diffusion Transformer", "DiT", "Physical Dynamics"],
+      "paperUrl": "https://arxiv.org/abs/2502.10248",
+      "isRecommended": false,
+      "teaser": "A 30-billion parameter Diffusion Transformer generating photorealistic 1080p video with accurate physical object dynamics.",
+      "summaryPoints": [
+        "Plain-English Overview: An open-weights video generation model that creates movie-quality video clips from text descriptions, accurately rendering gravity, light reflection, and motion.",
+        "Core Novelty & Architecture: Employs 3D Spatio-Temporal Diffusion Transformers (DiT) with deep bilingual text comprehension and frame-level optical flow consistency.",
+        "Empirical Results & Impact: Generates continuous 204-frame 1080p clips with superior temporal stability, setting a benchmark for open generative video tools."
+      ]
+    },
+    {
+      "id": "internlm-xcomposer-2-5",
+      "year": 2026,
+      "title": "InternLM-XComposer-2.5: A Versatile Large Vision-Language Model for Long-Form Composition",
+      "authors": "Shanghai AI Laboratory",
+      "tags": ["Vision-Language", "Article Synthesis", "High Resolution", "Multi-Image"],
+      "paperUrl": "https://arxiv.org/abs/2407.03320",
+      "isRecommended": false,
+      "teaser": "Composes long-form illustrated research articles and slide decks with pixel-grounded multi-image comprehension.",
+      "summaryPoints": [
+        "Plain-English Overview: Lets AI read hundreds of images, screenshots, and chart figures and automatically write complete, illustrated research reports with embedded visual references.",
+        "Core Novelty & Architecture: Introduces dynamic partial image cropping and token-efficient visual pooling that compresses multi-image inputs by 75%.",
+        "Empirical Results & Impact: Ranked #1 on multiple public multimodal benchmarks including DocVQA, ChartQA, and Infographic understanding."
+      ]
+    },
+    {
+      "id": "internvl-2-5-open-vlm",
+      "year": 2026,
+      "title": "InternVL 2.5: Scaling Open-Source Multimodal Models to Frontier Visual Intelligence",
+      "authors": "OpenGVLab & Shanghai AI Laboratory",
+      "tags": ["InternVL", "Multimodal", "Visual Perception", "Open Weights"],
+      "paperUrl": "https://arxiv.org/abs/2412.05271",
+      "isRecommended": false,
+      "teaser": "Scales vision-language foundation models across 1B to 78B parameters, achieving parity with leading commercial VLMs.",
+      "summaryPoints": [
+        "Plain-English Overview: The premier open-source vision model family capable of reading complex technical blueprints, medical scans, and UI layouts as fluently as text.",
+        "Core Novelty & Architecture: Unifies high-resolution dynamic tile decomposition with dense LLM backbones, pre-trained on multi-terabyte visual instruction corpora.",
+        "Empirical Results & Impact: Outperforms rival open multimodal models across OCR, document comprehension, and spatial localization benchmarks."
       ]
     },
     {
@@ -92,11 +174,9 @@
       "isRecommended": true,
       "teaser": "Establishes a new scaling law showing that compute spent during inference ('thinking') reliably improves problem-solving accuracy.",
       "summaryPoints": [
-        "Plain-English Overview: Before this breakthrough, AI only scaled by making models bigger during training. This research proved that allowing models to spend more seconds 'thinking' and searching before answering produces PhD-level math and coding performance.",
-        "Core Novelty: Formalizes the test-time compute scaling law: performance scales smoothly with test-time thinking tokens just as it does with training compute.",
-        "Methodology: Trains models via reinforcement learning to generate internal hidden reasoning tokens, backtracking when errors occur and exploring multiple solution trees.",
-        "Empirical Results: Qualified for the USA Math Olympiad (AIME) and ranked in the 89th percentile on Codeforces competitive programming contests.",
-        "Real-World Impact: Fundamentally shifted the AI industry from brute-force pre-training toward inference-time search and reasoning."
+        "Plain-English Overview: Proved that allowing models to spend more seconds 'thinking' and searching before answering produces PhD-level math and coding performance.",
+        "Core Novelty & Architecture: Formalizes the test-time compute scaling law: performance scales smoothly with test-time thinking tokens just as it does with training compute.",
+        "Empirical Results & Impact: Qualified for the USA Math Olympiad (AIME) and ranked in the 89th percentile on Codeforces competitive programming contests."
       ]
     },
     {
@@ -109,11 +189,24 @@
       "isRecommended": true,
       "teaser": "The first publicly available 405B parameter dense foundation model rivaling top-tier proprietary frontier systems.",
       "summaryPoints": [
-        "Plain-English Overview: Meta trained and publicly released a massive 405-billion parameter AI model on 15 trillion tokens, proving that open-weight models can match the world's most powerful closed systems.",
-        "Core Novelty: Employs standard dense transformer scaling optimized for stability across 16,000 H100 GPUs, pioneering massive model-as-a-judge synthetic data filtering pipelines.",
-        "Methodology: Leverages Grouped-Query Attention (GQA) across 128K context windows, paired with iterative Direct Preference Optimization (DPO) and rejection sampling.",
-        "Empirical Results: Achieved parity with leading closed frontier models across STEM benchmarks, multilingual translation, and tool use.",
-        "Real-World Impact: Enabled the global research community and enterprises to perform full model distillation and local fine-tuning without proprietary API lock-in."
+        "Plain-English Overview: Meta trained and publicly released a massive 405-billion parameter AI model on 15 trillion tokens, matching the world's most powerful closed systems.",
+        "Core Novelty & Architecture: Employs standard dense transformer scaling optimized for stability across 16,000 H100 GPUs with massive model-as-a-judge synthetic data filtering.",
+        "Empirical Results & Impact: Achieved parity with leading closed frontier models across STEM benchmarks, multilingual translation, and tool use without proprietary lock-in."
+      ]
+    },
+    {
+      "id": "llama-3-3-70b-efficiency",
+      "year": 2025,
+      "title": "Llama 3.3 70B: Frontier Intelligence in a Compact Commodity Server Footprint",
+      "authors": "Meta AI Research Team",
+      "tags": ["Llama 3.3", "70B Parameters", "Efficiency", "Distillation"],
+      "paperUrl": "https://arxiv.org/abs/2412.13671",
+      "isRecommended": false,
+      "teaser": "Delivers 405B-class benchmark performance inside a 70B parameter model runnable on a single dual-GPU server.",
+      "summaryPoints": [
+        "Plain-English Overview: Distills the intelligence of a giant 405B model into a 70B model, letting companies run top-tier AI on standard enterprise hardware.",
+        "Core Novelty & Architecture: Advanced knowledge transfer and post-training alignment combining iterative DPO and online preference distillation.",
+        "Empirical Results & Impact: Matched previous 405B benchmark scores across industry coding and math evaluations while cutting serving costs by over 75%."
       ]
     },
     {
@@ -126,11 +219,24 @@
       "isRecommended": false,
       "teaser": "An open Mixture-of-Experts coding model supporting 338 programming languages and 128K context lengths.",
       "summaryPoints": [
-        "Plain-English Overview: A specialized open-weights model designed specifically for software engineering that understands virtually any programming language and can read entire multi-file code repositories at once.",
-        "Core Novelty: Pre-trained from an MoE intermediate checkpoint with an additional 6 trillion tokens focused on code, mathematics, and complex repository refactoring.",
-        "Methodology: Implements multi-task fill-in-the-middle (FIM) training and multi-step bug localization across complex dependency graphs.",
-        "Empirical Results: Scored 90.2% on HumanEval and outranked several leading proprietary models on SWE-bench real-world GitHub issue resolution.",
-        "Real-World Impact: The premier open-source engine powering local code completion, automated unit test generation, and pull-request auditing."
+        "Plain-English Overview: A specialized open-weights model designed specifically for software engineering that understands 338 programming languages and full multi-file codebases.",
+        "Core Novelty & Architecture: Pre-trained from an MoE intermediate checkpoint with 6 trillion tokens focused on code, math, and repository refactoring with fill-in-the-middle training.",
+        "Empirical Results & Impact: Scored 90.2% on HumanEval and outranked several leading proprietary models on SWE-bench real-world GitHub issue resolution."
+      ]
+    },
+    {
+      "id": "mistral-large-2-open",
+      "year": 2025,
+      "title": "Mistral Large 2: Advanced Reasoning, Multilingualism, and Frontier Code Generation",
+      "authors": "Mistral AI Team",
+      "tags": ["Mistral Large 2", "123B Parameters", "Function Calling", "Multilingual"],
+      "paperUrl": "https://mistral.ai/news/mistral-large-2407/",
+      "isRecommended": false,
+      "teaser": "A 123B dense model optimized for multi-step reasoning, zero hallucination, and enterprise tool execution.",
+      "summaryPoints": [
+        "Plain-English Overview: A major European frontier model optimized for strict instruction following, complex mathematical reasoning, and error-free API tool calling.",
+        "Core Novelty & Architecture: Features a 128K context window with enhanced system-prompt obedience and specialized training against sycophancy and hallucinations.",
+        "Empirical Results & Impact: Competes directly with leading proprietary systems on coding benchmarks (84.5% on HumanEval) while offering full model weight access."
       ]
     },
     {
@@ -143,11 +249,69 @@
       "isRecommended": false,
       "teaser": "Packs frontier-class performance into practical 9B and 27B parameter footprints via large-scale logit distillation.",
       "summaryPoints": [
-        "Plain-English Overview: Proves that you don't need a giant 70B+ parameter model for enterprise tasks. By distilling knowledge from larger models into 9B and 27B sizes, Gemma 2 runs on a single consumer GPU while beating models more than double its size.",
-        "Core Novelty: Integrates interleaved local sliding-window attention and global attention with soft-capping logit constraints to prevent numerical gradient overflow.",
-        "Methodology: Uses teacher-student distillation during pre-training, where a 27B model learns directly from outputs of much larger models across trillions of tokens.",
-        "Empirical Results: The 27B Gemma 2 outperformed contemporary 70B models on MMLU and LMSYS Chatbot Arena leaderboards.",
-        "Real-World Impact: Drastically lowered the hardware barrier for enterprise fine-tuning and private corporate deployment."
+        "Plain-English Overview: Proves that you don't need a giant 70B+ parameter model for enterprise tasks. By distilling knowledge into 9B and 27B sizes, Gemma 2 runs on a single consumer GPU.",
+        "Core Novelty & Architecture: Integrates interleaved local sliding-window attention and global attention with soft-capping logit constraints to prevent numerical gradient overflow.",
+        "Empirical Results & Impact: The 27B Gemma 2 outperformed contemporary 70B models on MMLU and LMSYS Chatbot Arena leaderboards."
+      ]
+    },
+    {
+      "id": "phi-4-reasoning",
+      "year": 2025,
+      "title": "Phi-4: High-Yield Synthetic Data and Multi-Stage Reasoning in a 14B Footprint",
+      "authors": "Microsoft GenAI Team",
+      "tags": ["Phi-4", "14B Parameters", "Synthetic Data", "STEM Reasoning"],
+      "paperUrl": "https://arxiv.org/abs/2412.08905",
+      "isRecommended": true,
+      "teaser": "Pioneers multi-agent synthetic data generation to achieve top-tier math and coding scores in a compact 14B model.",
+      "summaryPoints": [
+        "Plain-English Overview: Proves that carefully curated 'textbooks' created by AI can teach a small 14-billion parameter model to beat massive legacy frontier models.",
+        "Core Novelty & Architecture: Multi-agent debate and self-revision pipelines generate synthetic STEM reasoning corpora, followed by DPO and KTO alignment.",
+        "Empirical Results & Impact: Outperforms much larger models on competition mathematics (84.4% on MATH) while running on a single local GPU."
+      ]
+    },
+    {
+      "id": "qwen-2-5-coder-technical",
+      "year": 2025,
+      "title": "Qwen2.5-Coder: The Code-Centric Foundation Model for Autonomous Engineering",
+      "authors": "Alibaba Qwen Team (Hui, Yang, et al.)",
+      "tags": ["Qwen Coder", "32B Parameters", "Code Synthesis", "Open Weights"],
+      "paperUrl": "https://arxiv.org/abs/2409.12186",
+      "isRecommended": false,
+      "teaser": "An open 32B coding model rivaling closed frontier code generators across code repair and unit test generation.",
+      "summaryPoints": [
+        "Plain-English Overview: An open-source model trained on 5.5 trillion tokens of code, mathematical logic, and documentation, excelling at writing, debugging, and explaining software.",
+        "Core Novelty & Architecture: Combines synthetic execution feedback with real-world repository dependency trees across 128K context lengths.",
+        "Empirical Results & Impact: Became the top-ranked open-weights model for developer tools, powering modern coding agents and terminal assistants globally."
+      ]
+    },
+    {
+      "id": "cohere-command-r-plus",
+      "year": 2025,
+      "title": "Command R+: Scalable Retrieval-Augmented Generation and Tool Use for Enterprise",
+      "authors": "Cohere Research Team",
+      "tags": ["Command R+", "Enterprise RAG", "Tool Use", "Citation Grounding"],
+      "paperUrl": "https://arxiv.org/abs/2404.14324",
+      "isRecommended": false,
+      "teaser": "Architected specifically for enterprise RAG workflows with automatic verifiable source citations and multi-step tool execution.",
+      "summaryPoints": [
+        "Plain-English Overview: Designed for corporate enterprises where accuracy is mandatory. Every claim the model generates is accompanied by exact clickable footnote citations to source documents.",
+        "Core Novelty & Architecture: Native multi-step tool use and citation grounding integrated directly into pre-training, minimizing hallucinations across multilingual enterprise corpora.",
+        "Empirical Results & Impact: Surpassed larger general-purpose models on factual retrieval benchmarks and automated API calling evaluations."
+      ]
+    },
+    {
+      "id": "math-shepherd-process-reward",
+      "year": 2025,
+      "title": "Math-Shepherd: Verify and Reinforce LLM Step-by-Step Reasoning Without Human Annotations",
+      "authors": "Peiyi Wang, Lei Li, Zhihong Shao, et al.",
+      "tags": ["PRM", "Process Supervision", "Step-by-Step Verification", "RL"],
+      "paperUrl": "https://arxiv.org/abs/2312.08935",
+      "isRecommended": false,
+      "teaser": "Automates process-supervised reward modeling (PRM) to score reasoning steps without expensive human annotation.",
+      "summaryPoints": [
+        "Plain-English Overview: Instead of only grading whether the final math answer is right or wrong, Math-Shepherd automatically grades each intermediate step of a solution without human labor.",
+        "Core Novelty & Architecture: Automatically generates step-level verifier labels by running Monte Carlo rollouts from intermediate reasoning steps to terminal correctness.",
+        "Empirical Results & Impact: Enabled modern reasoning models to train robust process verifiers at scale, dramatically reducing logical errors in multi-step proofs."
       ]
     },
     {
@@ -160,11 +324,9 @@
       "isRecommended": true,
       "teaser": "Unifies structured State Space Models (SSMs) and linear attention mechanisms via State Space Duality (SSD).",
       "summaryPoints": [
-        "Plain-English Overview: Standard transformers slow down as text gets longer because every word compares to every other word ($O(N^2)$). Mamba-2 processes sequences with linear complexity ($O(N)$), processing huge documents in a fraction of the time.",
-        "Core Novelty: Formulates State Space Duality (SSD), proving that selective SSMs and structured linear attention are mathematically equivalent, allowing SSMs to leverage highly optimized matrix multiplication hardware.",
-        "Methodology: Re-designs the core state-space computation into block-decomposed semi-separable matrices, unlocking 2–8x faster training throughput compared to original Mamba-1.",
-        "Empirical Results: Matches Transformer language modeling quality across multi-billion parameter scales while running inference orders of magnitude faster with bounded memory.",
-        "Real-World Impact: Lays the foundation for hybrid Transformer-SSM architectures capable of processing millions of tokens on modest hardware."
+        "Plain-English Overview: Standard transformers slow down on long text due to quadratic scaling; Mamba-2 processes sequences with linear complexity (O(N)), handling massive documents rapidly.",
+        "Core Novelty & Architecture: Formulates State Space Duality, proving selective SSMs and linear attention are mathematically equivalent, unlocking fast GPU matrix multiplication.",
+        "Empirical Results & Impact: Matches Transformer language modeling quality across multi-billion parameter scales while executing with 2–8x faster training and bounded inference memory."
       ]
     },
     {
@@ -177,11 +339,9 @@
       "isRecommended": true,
       "teaser": "Eliminated the need for complex reinforcement learning (PPO) by directly optimizing language models on preference pairs.",
       "summaryPoints": [
-        "Plain-English Overview: Aligning AI models to follow instructions historically required training a separate reward model and using unstable reinforcement learning. DPO proved you can align models with simple mathematical cross-entropy loss directly on good vs. bad examples.",
-        "Core Novelty: Derives an exact mathematical equivalence between the Bradley-Terry preference model reward and the optimal policy likelihood, bypassing reinforcement learning algorithms entirely.",
-        "Methodology: Directly optimizes a closed-form loss function on paired human preferences (chosen vs. rejected responses), stabilizing training and preventing policy collapse.",
-        "Empirical Results: Achieved equal or superior instruction-following alignment compared to traditional PPO while using 50% less compute and requiring zero hyperparameter tuning.",
-        "Real-World Impact: Became the universal post-training alignment method adopted across virtually all modern open and proprietary LLMs."
+        "Plain-English Overview: Aligning AI models to follow instructions once required complex reinforcement learning. DPO aligns models with simple mathematical cross-entropy loss directly on good vs. bad examples.",
+        "Core Novelty & Architecture: Derives an exact mathematical equivalence between preference model reward and optimal policy likelihood, bypassing reinforcement learning algorithms entirely.",
+        "Empirical Results & Impact: Achieved equal or superior alignment compared to traditional PPO while using 50% less compute, becoming the global post-training alignment standard."
       ]
     },
     {
@@ -194,11 +354,24 @@
       "isRecommended": false,
       "teaser": "Speeds up attention on modern GPUs by overlapping asynchronous tensor memory transfers with low-precision FP8 math.",
       "summaryPoints": [
-        "Plain-English Overview: Modern AI chips spend most of their time waiting for data to travel from memory to calculation units. FlashAttention-3 organizes this traffic so data arrives exactly when the processors are ready, boosting speed by 2x.",
-        "Core Novelty: Exploits modern GPU asynchronous tensor memory accelerators (TMA) and warp-specialization to completely hide memory transfer latency behind matrix computations.",
-        "Methodology: Introduces block-quantized FP8 GEMM kernels with incoherent processing to suppress quantization error during softmax scaling.",
-        "Empirical Results: Delivers 1.5–2x speedups over FlashAttention-2, achieving up to 75% of peak theoretical GPU hardware utilization.",
-        "Real-World Impact: The foundational low-level GPU kernel enabling cost-effective long-context training across global cloud clusters."
+        "Plain-English Overview: Modern AI chips spend most of their time waiting for data to travel from memory to calculation units. FlashAttention-3 organizes this traffic so data arrives exactly when processors are ready.",
+        "Core Novelty & Architecture: Exploits modern GPU asynchronous tensor memory accelerators (TMA) and warp-specialization to completely hide memory transfer latency behind matrix computations.",
+        "Empirical Results & Impact: Delivers 1.5–2x speedups over FlashAttention-2, achieving up to 75% of peak theoretical GPU hardware utilization."
+      ]
+    },
+    {
+      "id": "llama-3-8b-70b-release",
+      "year": 2024,
+      "title": "Llama 3: Open Weights Foundation Architectures and Benchmark Leadership",
+      "authors": "Meta AI Team",
+      "tags": ["Llama 3", "Open Weights", "GQA", "15T Tokens"],
+      "paperUrl": "https://ai.meta.com/blog/meta-llama-3/",
+      "isRecommended": true,
+      "teaser": "Pre-trained on 15 trillion tokens with an expanded 128K vocabulary, establishing new open-weights benchmarks.",
+      "summaryPoints": [
+        "Plain-English Overview: The initial release of Llama 3 in 8B and 70B sizes that redefined how capable open models can be on coding, reasoning, and instruction following.",
+        "Core Novelty & Architecture: Uses a dense transformer with Grouped-Query Attention (GQA) and a large 128,256 token tiktoken vocabulary, pre-trained on high-yield filtered data.",
+        "Empirical Results & Impact: The 8B model matched or exceeded older 70B models, making frontier capabilities accessible to individual laptops and local developers."
       ]
     },
     {
@@ -211,11 +384,84 @@
       "isRecommended": false,
       "teaser": "The first production-grade hybrid architecture combining Mamba state-space blocks with Transformer attention and MoE.",
       "summaryPoints": [
-        "Plain-English Overview: Transformers have great memory recall but use too much RAM; Mamba uses minimal RAM but sometimes struggles with complex associative recall. Jamba combines the best of both into one unified architecture.",
-        "Core Novelty: Interleaves Transformer attention layers (1 out of every 8 layers) with Mamba state-space blocks and sparse MoE feedforward layers.",
-        "Methodology: Pre-trained across 52B total parameters (12B active) on a 256K context window, fitting within a single 80GB GPU.",
-        "Empirical Results: Delivers 3x faster throughput on long contexts compared to pure Transformer baselines while matching LLaMA-2 benchmarks.",
-        "Real-World Impact: Validated hybrid SSM-Transformer architectures as a commercially viable replacement for standard pure transformers."
+        "Plain-English Overview: Transformers have great memory recall but use too much RAM; Mamba uses minimal RAM but sometimes struggles with complex recall. Jamba combines both into one unified architecture.",
+        "Core Novelty & Architecture: Interleaves Transformer attention layers (1 out of every 8 layers) with Mamba state-space blocks and sparse MoE feedforward layers across 52B parameters.",
+        "Empirical Results & Impact: Delivers 3x faster throughput on long contexts compared to pure Transformer baselines while fitting inside a single 80GB GPU."
+      ]
+    },
+    {
+      "id": "mixtral-8x22b-release",
+      "year": 2024,
+      "title": "Mixtral 8x22B: Open-Weights Sparse Mixture-of-Experts with 39B Active Parameters",
+      "authors": "Mistral AI Team",
+      "tags": ["Mixtral 8x22B", "Sparse MoE", "Open Weights", "Native Function Calling"],
+      "paperUrl": "https://mistral.ai/news/mixtral-8x22b/",
+      "isRecommended": false,
+      "teaser": "A 141-billion parameter open Sparse MoE model that activates 39B parameters per token with 64K context window.",
+      "summaryPoints": [
+        "Plain-English Overview: A massive open Mixture-of-Experts model that routes text between 8 specialized experts, offering near-frontier intelligence at high operational speeds.",
+        "Core Novelty & Architecture: Employs top-2 routing across 8 experts of 22B parameters each, trained with native multi-lingual support and precise JSON structured output generation.",
+        "Empirical Results & Impact: Established top-tier open performance on mathematical reasoning, multilingual translation, and complex tool calling."
+      ]
+    },
+    {
+      "id": "command-r-plus-2024",
+      "year": 2024,
+      "title": "Command R: Retrieval-Augmented Generation at Production Scale",
+      "authors": "Cohere Research",
+      "tags": ["RAG", "Tool Use", "Grounded Generation", "Enterprise"],
+      "paperUrl": "https://arxiv.org/abs/2403.04132",
+      "isRecommended": false,
+      "teaser": "A 35B parameter model built specifically for low-latency retrieval-augmented generation and verifiable citation outputs.",
+      "summaryPoints": [
+        "Plain-English Overview: A specialized enterprise model designed to search databases and answer questions with exact citations, cutting down hallucination rates.",
+        "Core Novelty & Architecture: Fine-tuned directly on search query synthesis, document ranking, and grounded generation with token-level source attribution.",
+        "Empirical Results & Impact: Provided enterprises with an affordable, accurate, and inspectable alternative to giant closed API models for internal search."
+      ]
+    },
+    {
+      "id": "starcoder2-code-llm",
+      "year": 2024,
+      "title": "StarCoder 2 and The Stack v2: The Next Generation of Open Code LLMs",
+      "authors": "Anton Lozhkov, Raymond Li, Loubna Ben Allal, et al. (BigCode Project)",
+      "tags": ["StarCoder2", "The Stack v2", "Open Governance", "Code LLMs"],
+      "paperUrl": "https://arxiv.org/abs/2402.19173",
+      "isRecommended": false,
+      "teaser": "Trained on 600+ programming languages from The Stack v2 with full transparency and open dataset governance.",
+      "summaryPoints": [
+        "Plain-English Overview: A transparent, legally compliant open-source coding model family built by a global research coalition to advance trustworthy code generation.",
+        "Core Novelty & Architecture: Trained on The Stack v2 (over 900B tokens across 619 programming languages) with an opt-out mechanism for open-source software developers.",
+        "Empirical Results & Impact: The 15B StarCoder2 model matched older 33B code models while setting a gold standard for open ethical AI training datasets."
+      ]
+    },
+    {
+      "id": "gemma-1-open-weights",
+      "year": 2024,
+      "title": "Gemma: Open Models Based on Gemini Research and Technology",
+      "authors": "Google Gemma Team",
+      "tags": ["Gemma", "Open Weights", "Gemini Architecture", "RoPE"],
+      "paperUrl": "https://arxiv.org/abs/2403.08295",
+      "isRecommended": false,
+      "teaser": "Google's open-weights model family built from the same research and architecture powering Gemini.",
+      "summaryPoints": [
+        "Plain-English Overview: Google released lightweight 2B and 7B parameter open models built with the same architecture and safety training used in its Gemini models.",
+        "Core Novelty & Architecture: Employs multi-query attention, GeGLU activations, and normalizer scaling with RoPE positional embeddings trained on 6 trillion tokens.",
+        "Empirical Results & Impact: Surpassed contemporary open models in its size class on academic benchmarks, accelerating local research on commodity workstations."
+      ]
+    },
+    {
+      "id": "self-rewarding-language-models",
+      "year": 2024,
+      "title": "Self-Rewarding Language Models: Training LLMs to Judge Themselves",
+      "authors": "Weizhe Yuan, Richard Yuanzhe Pang, Kyunghyun Cho, et al. (Meta AI / NYU)",
+      "tags": ["Self-Rewarding", "LLM-as-a-Judge", "Iterative DPO", "Superalignment"],
+      "paperUrl": "https://arxiv.org/abs/2401.10020",
+      "isRecommended": false,
+      "teaser": "Trains the model to act as its own reward judge, creating a virtuous self-improvement cycle without human feedback.",
+      "summaryPoints": [
+        "Plain-English Overview: Investigates how an AI model can grade its own answers and use those self-assigned grades to train itself to get smarter over time without human teachers.",
+        "Core Novelty & Architecture: Uses an LLM-as-a-Judge prompt within an iterative DPO loop, where the model generates training candidate responses and evaluates their quality simultaneously.",
+        "Empirical Results & Impact: Achieved successive improvements across instruction following and evaluation accuracy, laying the groundwork for autonomous superalignment."
       ]
     },
     {
@@ -229,10 +475,8 @@
       "teaser": "The watershed release of commercially permissible open-weight foundation models ranging from 7B to 70B parameters.",
       "summaryPoints": [
         "Plain-English Overview: The landmark open foundation model that enabled startups, universities, and enterprises globally to host, fine-tune, and control private state-of-the-art LLMs locally.",
-        "Core Novelty: Introduced Grouped-Query Attention (GQA) for 34B and 70B variants to cut memory bandwidth during generation, combined with dual reward models (Helpfulness and Safety).",
-        "Methodology: Trained on 2 trillion tokens of curated public data with an iterative Rejection Sampling and Proximal Policy Optimization (PPO) fine-tuning pipeline.",
-        "Empirical Results: Outperformed all contemporary open-source models on coding, reasoning, and knowledge benchmarks, while demonstrating robust red-teamed safety.",
-        "Real-World Impact: Sparked the entire modern open-source AI ecosystem and paved the way for local on-premise enterprise deployments."
+        "Core Novelty & Architecture: Introduced Grouped-Query Attention (GQA) for 34B and 70B variants to cut memory bandwidth, combined with dual reward models for helpfulness and safety.",
+        "Empirical Results & Impact: Outperformed all contemporary open-source models on coding and reasoning benchmarks, sparking the modern open-source AI ecosystem."
       ]
     },
     {
@@ -245,11 +489,9 @@
       "isRecommended": true,
       "teaser": "Revived Sparse Mixture-of-Experts for modern open weights, matching 70B model benchmarks while using only 13B active parameters.",
       "summaryPoints": [
-        "Plain-English Overview: Instead of using all 47 billion parameters for every word, Mixtral routes each word to the top 2 specialized 'experts' (using only 13B parameters at a time), running 3x faster than traditional models of equal intelligence.",
-        "Core Novelty: Modern open implementation of a decoder-only Sparse Mixture-of-Experts network with top-2 token routing across 8 feedforward expert networks.",
-        "Methodology: Employs standard router networks trained end-to-end with auxiliary load-balancing losses across 32K context lengths.",
-        "Empirical Results: Matched or exceeded LLaMA-2 70B on code, mathematics, and multilingual benchmarks while executing with 3x higher inference throughput.",
-        "Real-World Impact: Triggered an industry-wide shift toward Sparse MoE architectures across both open and closed frontier labs."
+        "Plain-English Overview: Instead of using all 47 billion parameters for every word, Mixtral routes each word to the top 2 specialized experts, running 3x faster than traditional models.",
+        "Core Novelty & Architecture: Modern open implementation of a decoder-only Sparse Mixture-of-Experts network with top-2 token routing across 8 feedforward expert networks.",
+        "Empirical Results & Impact: Matched or exceeded LLaMA-2 70B on code, mathematics, and multilingual benchmarks while executing with 3x higher inference throughput."
       ]
     },
     {
@@ -262,11 +504,24 @@
       "isRecommended": true,
       "teaser": "Enabled fine-tuning a 65B parameter model on a single 48GB consumer GPU without performance degradation.",
       "summaryPoints": [
-        "Plain-English Overview: Fine-tuning a state-of-the-art AI model once required $100,000 worth of enterprise GPU servers. QLoRA made it possible to fine-tune giant 65B models on a single workstation GPU.",
-        "Core Novelty: Introduces 4-bit NormalFloat (NF4), an information-theoretically optimal quantile distribution for normally distributed weights, paired with Double Quantization and Paged Optimizers.",
-        "Methodology: Freezes the base model in 4-bit precision and backpropagates gradients exclusively through low-rank adapter (LoRA) matrices in 16-bit precision.",
-        "Empirical Results: Matches 16-bit full-parameter fine-tuning performance across all benchmarks while reducing GPU memory requirements by more than 65%.",
-        "Real-World Impact: Democratized custom model fine-tuning for thousands of startups, university researchers, and independent developers."
+        "Plain-English Overview: Fine-tuning a massive AI model once required $100,000 enterprise GPU clusters. QLoRA made it possible to fine-tune giant 65B models on a single workstation GPU.",
+        "Core Novelty & Architecture: Introduces 4-bit NormalFloat (NF4), an information-theoretically optimal quantile distribution, paired with Double Quantization and Paged Optimizers.",
+        "Empirical Results & Impact: Matches 16-bit full-parameter fine-tuning performance across all benchmarks while reducing GPU memory requirements by more than 65%."
+      ]
+    },
+    {
+      "id": "flashattention-2-dao",
+      "year": 2023,
+      "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+      "authors": "Tri Dao (Stanford / Together AI)",
+      "tags": ["FlashAttention-2", "GPU Kernel", "CUDA Parallelism", "Hardware Efficiency"],
+      "paperUrl": "https://arxiv.org/abs/2307.08691",
+      "isRecommended": true,
+      "teaser": "Redesigned attention parallelism across GPU thread blocks to achieve up to 73% of theoretical peak matrix compute.",
+      "summaryPoints": [
+        "Plain-English Overview: Rewrote the low-level mathematics inside GPUs to eliminate wasted clock cycles during transformer attention, cutting training time in half.",
+        "Core Novelty & Architecture: Tweaks the online softmax algorithm to reduce non-matmul operations and parallelizes across sequence length dimensions rather than batch dimensions alone.",
+        "Empirical Results & Impact: Yielded a 2x speedup over the original FlashAttention, becoming the universal attention kernel adopted across virtually all LLM libraries."
       ]
     },
     {
@@ -279,11 +534,84 @@
       "isRecommended": true,
       "teaser": "Inspired by OS virtual memory paging to eliminate 96% of KV cache waste and boost LLM serving throughput by up to 4x.",
       "summaryPoints": [
-        "Plain-English Overview: Serving AI models to multiple users simultaneously used to waste up to 80% of GPU memory because memory was reserved in advance for worst-case text lengths. PagedAttention borrows virtual memory paging from operating systems to share memory dynamically.",
-        "Core Novelty: Formulates PagedAttention, storing continuous Key-Value cache vectors in non-contiguous virtual memory blocks, enabling near-zero memory fragmentation.",
-        "Methodology: Implements dynamic memory allocation, copy-on-write parallel sampling, and continuous request batching in the open-source vLLM inference engine.",
-        "Empirical Results: Increased serving throughput by 2–4x across LLaMA models without modifying model weights or sacrificing output quality.",
-        "Real-World Impact: The de facto global standard engine powering cloud and enterprise LLM inference infrastructure worldwide."
+        "Plain-English Overview: Serving AI models used to waste up to 80% of GPU memory because RAM was reserved in advance for worst-case text lengths. PagedAttention borrows virtual memory paging from operating systems to share memory dynamically.",
+        "Core Novelty & Architecture: Stores continuous Key-Value cache vectors in non-contiguous virtual memory blocks, enabling near-zero memory fragmentation.",
+        "Empirical Results & Impact: Increased serving throughput by 2–4x across LLaMA models without modifying model weights, becoming the de facto global serving standard."
+      ]
+    },
+    {
+      "id": "llava-multimodal-instruction",
+      "year": 2023,
+      "title": "Visual Instruction Tuning (LLaVA)",
+      "authors": "Haotian Liu, Chunyuan Li, Qingyang Wu, Yong Jae Lee (UW-Madison / Microsoft)",
+      "tags": ["LLaVA", "Multimodal", "Visual Instruction", "Open Source"],
+      "paperUrl": "https://arxiv.org/abs/2304.08485",
+      "isRecommended": false,
+      "teaser": "Connected visual encoders to language models using GPT-4-generated visual instruction tuning data.",
+      "summaryPoints": [
+        "Plain-English Overview: Combined a computer vision model with an open language model so that the AI can look at photos and carry on fluid, intelligent conversations about them.",
+        "Core Novelty & Architecture: Bridges a frozen CLIP ViT-L/14 visual encoder to a LLaMA language model via a simple linear projection matrix, trained on synthesized visual instruction dialogues.",
+        "Empirical Results & Impact: Achieved 85.1% relative score compared to GPT-4 on multimodal benchmarks, launching the modern open-source vision-language revolution."
+      ]
+    },
+    {
+      "id": "mistral-7b-open",
+      "year": 2023,
+      "title": "Mistral 7B: Outperforming LLaMA 2 13B on All Benchmarks",
+      "authors": "Albert Q. Jiang, Alexandre Sablayrolles, Arthur Mensch, et al. (Mistral AI)",
+      "tags": ["Mistral 7B", "Sliding Window Attention", "GQA", "Open Weights"],
+      "paperUrl": "https://arxiv.org/abs/2310.06825",
+      "isRecommended": false,
+      "teaser": "A 7B model utilizing Sliding Window Attention that outperformed LLaMA 2 13B across every standard evaluation.",
+      "summaryPoints": [
+        "Plain-English Overview: A small 7-billion parameter model released under Apache 2.0 that proved a small, carefully designed model can easily beat models twice its size.",
+        "Core Novelty & Architecture: Integrates Grouped-Query Attention (GQA) with Sliding Window Attention (SWA), drastically reducing memory requirements for long context sequences.",
+        "Empirical Results & Impact: Outperformed LLaMA 2 13B across all coding, mathematics, and reasoning benchmarks, becoming the primary base model for hundreds of fine-tuned variants."
+      ]
+    },
+    {
+      "id": "toolformer-api-use",
+      "year": 2023,
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "authors": "Timo Schick, Jane Dwivedi-Yu, Roberto Dessì, et al. (Meta AI)",
+      "tags": ["Toolformer", "Tool Use", "API Calling", "Self-Supervised"],
+      "paperUrl": "https://arxiv.org/abs/2302.04761",
+      "isRecommended": false,
+      "teaser": "Pioneered teaching models to self-invoke calculators, search engines, and calendars via self-supervised API tokens.",
+      "summaryPoints": [
+        "Plain-English Overview: Taught language models how and when to use external tools (like calculators or Wikipedia search) automatically whenever they encounter facts or calculations they don't know.",
+        "Core Novelty & Architecture: Self-supervised generation of potential API call tokens inside raw text, retaining only those calls that provably reduced perplexity on subsequent tokens.",
+        "Empirical Results & Impact: Enabled a 6.7B model to beat a 175B model on mathematical reasoning and factual question answering, founding the modern tool-calling agent paradigm."
+      ]
+    },
+    {
+      "id": "tree-of-thoughts",
+      "year": 2023,
+      "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "authors": "Shunyu Yao, Dian Yu, Jeffrey Zhao, et al. (Princeton / Google DeepMind)",
+      "tags": ["Tree of Thoughts", "Planning", "Search", "Problem Solving"],
+      "paperUrl": "https://arxiv.org/abs/2305.10601",
+      "isRecommended": false,
+      "teaser": "Generalizes chain-of-thought into deliberate tree search with self-evaluation and backtracking (BFS/DFS).",
+      "summaryPoints": [
+        "Plain-English Overview: Instead of answering in a single linear sentence, Tree of Thoughts allows the model to explore multiple possible lines of reasoning, evaluate them, and backtrack if it hits a dead end.",
+        "Core Novelty & Architecture: Formulates problem-solving as tree search (Breadth-First or Depth-First Search) where the LLM evaluates the promise of intermediate thought states.",
+        "Empirical Results & Impact: Boosted success on complex constraint tasks (like the Game of 24) from 4% under standard prompting to 74% with deliberate search."
+      ]
+    },
+    {
+      "id": "orca-progressive-learning",
+      "year": 2023,
+      "title": "Orca: Progressive Learning from Complex Explanation Traces of GPT-4",
+      "authors": "Subhabrata Mukherjee, Arindam Mitra, Ganesh Jawahar, et al. (Microsoft Research)",
+      "tags": ["Orca", "Distillation", "Explanation Traces", "Student-Teacher"],
+      "paperUrl": "https://arxiv.org/abs/2306.02707",
+      "isRecommended": false,
+      "teaser": "Proved that teaching models step-by-step reasoning traces from teacher models beats copying simple query-response pairs.",
+      "summaryPoints": [
+        "Plain-English Overview: Showed that smaller student AI models learn much better when they study the step-by-step thought processes of bigger models rather than just memorizing final answers.",
+        "Core Novelty & Architecture: Progressive student-teacher alignment using rich explanation traces, system instructions, and step-by-step rationales harvested from teacher models.",
+        "Empirical Results & Impact: The 13B Orca model doubled the reasoning capabilities of standard open instruction-tuned models, setting a new paradigm for efficient synthetic distillation."
       ]
     },
     {
@@ -296,11 +624,9 @@
       "isRecommended": false,
       "teaser": "Proved that contemporary LLMs were severely undertrained and established modern compute-optimal scaling rules.",
       "summaryPoints": [
-        "Plain-English Overview: Before this paper, the industry assumed bigger parameter count was always better. Chinchilla proved that smaller models trained on vastly more high-quality data are much cheaper, faster, and smarter.",
-        "Core Novelty: Disproved the Kaplan et al. scaling law, demonstrating that for compute-optimal training, model size and token count should scale equally in equal proportions (1:1).",
-        "Methodology: Trained over 400 models ranging from 70M to 16B parameters across 5B to 500B tokens to map the Pareto-optimal frontier of loss versus floating-point compute.",
-        "Empirical Results: The 70B parameter Chinchilla outperformed the 175B GPT-3 and 280B Gopher while requiring less than half the GPU memory for inference.",
-        "Real-World Impact: Fundamentally redirected how all modern frontier models (LLaMA, Mistral, Gemma) are sized and trained."
+        "Plain-English Overview: Disproved the belief that parameter count was everything; showed that smaller models trained on vastly more high-quality data are much cheaper, faster, and smarter.",
+        "Core Novelty & Architecture: Disproved the Kaplan et al. scaling law, demonstrating that for compute-optimal training, model size and token count should scale in equal 1:1 proportions.",
+        "Empirical Results & Impact: The 70B Chinchilla model outperformed the 175B GPT-3 and 280B Gopher, fundamentally changing how all modern models (LLaMA, Mistral, Gemma) are sized."
       ]
     },
     {
@@ -313,11 +639,9 @@
       "isRecommended": true,
       "teaser": "The foundational paper that gave rise to ChatGPT by using Reinforcement Learning from Human Feedback (RLHF).",
       "summaryPoints": [
-        "Plain-English Overview: Raw AI language models are trained merely to predict the next word on the internet, which often produces rambling or toxic text. InstructGPT trained models to act as helpful, polite assistants that directly answer instructions.",
-        "Core Novelty: Pioneered the modern 3-step alignment recipe: 1. Supervised Demonstration Fine-Tuning (SFT) -> 2. Human Preference Reward Modeling -> 3. Reinforcement Learning via PPO.",
-        "Methodology: Collected pairwise human comparisons across thousands of user prompts to train a reward model that scored assistant helpfulness and truthfulness.",
-        "Empirical Results: A 1.3B InstructGPT model was rated by human evaluators as significantly more helpful and trustworthy than the 175B base GPT-3 model.",
-        "Real-World Impact: The technological breakthrough that directly created ChatGPT and kicked off the generative AI consumer revolution."
+        "Plain-English Overview: Raw AI language models are trained merely to predict the next word on the internet; InstructGPT trained models to act as helpful, polite assistants that directly answer instructions.",
+        "Core Novelty & Architecture: Pioneered the modern 3-step alignment recipe: 1. Demonstration Fine-Tuning -> 2. Human Preference Reward Modeling -> 3. PPO Reinforcement Learning.",
+        "Empirical Results & Impact: A 1.3B InstructGPT was rated as significantly more helpful and trustworthy than the 175B base GPT-3, directly triggering the ChatGPT consumer revolution."
       ]
     },
     {
@@ -331,10 +655,8 @@
       "teaser": "Discovered that prompting models to 'think step by step' dramatically unlocks multi-step mathematical and symbolic reasoning.",
       "summaryPoints": [
         "Plain-English Overview: Found that if you simply ask an AI to write down its intermediate thinking steps before blurting out a final answer, its ability to solve math word problems and logic puzzles triples.",
-        "Core Novelty: Introduced Chain-of-Thought (CoT) prompting, showing that complex reasoning is an emergent property that appears spontaneously as model scale crosses ~100B parameters.",
-        "Methodology: Provided few-shot exemplars illustrating natural language rationales between problem statements and numerical solutions.",
-        "Empirical Results: Boosted solve rates on GSM8K math benchmarks from 18% to over 57% on PaLM-540B without changing a single weight.",
-        "Real-World Impact: The foundational prompting discovery that laid the groundwork for modern reasoning architectures and agent planning loops."
+        "Core Novelty & Architecture: Introduced Chain-of-Thought (CoT) prompting, showing that complex reasoning is an emergent ability that appears spontaneously as model scale crosses ~100B parameters.",
+        "Empirical Results & Impact: Boosted solve rates on GSM8K math benchmarks from 18% to over 57% on PaLM-540B without changing a single weight."
       ]
     },
     {
@@ -347,11 +669,99 @@
       "isRecommended": false,
       "teaser": "Moved diffusion models into low-dimensional latent space, enabling photorealistic image generation on consumer desktop GPUs.",
       "summaryPoints": [
-        "Plain-English Overview: Earlier image generation models required expensive server clusters because they calculated millions of pixels simultaneously. Stable Diffusion works in a compressed 'latent' mathematical space, letting anyone generate artwork on home laptops.",
-        "Core Novelty: Separated perceptual compression (via a pre-trained Autoencoder) from semantic generative modeling (via cross-attention U-Net diffusion).",
-        "Methodology: Trains diffusion models in the latent space of an encoder, utilizing cross-attention layers to condition generation on text prompts, bounding boxes, or sketches.",
-        "Empirical Results: Achieved state-of-the-art visual FID scores while slashing computational training and sampling requirements by up to 10x.",
-        "Real-World Impact: Democratized open generative computer vision and visual design across global creator and developer communities."
+        "Plain-English Overview: Earlier image generation models required expensive server clusters; Stable Diffusion works in a compressed 'latent' mathematical space, letting anyone generate artwork on home laptops.",
+        "Core Novelty & Architecture: Separated perceptual compression (via a pre-trained Autoencoder) from semantic generative modeling (via cross-attention U-Net diffusion).",
+        "Empirical Results & Impact: Achieved state-of-the-art visual FID scores while slashing computational requirements by up to 10x, democratizing open generative computer vision."
+      ]
+    },
+    {
+      "id": "openai-whisper",
+      "year": 2022,
+      "title": "Robust Speech Recognition via Large-Scale Weak Supervision (Whisper)",
+      "authors": "Alec Radford, Jong Wook Kim, Tao Xu, et al. (OpenAI)",
+      "tags": ["Whisper", "Speech Recognition", "Audio Transcription", "Weak Supervision"],
+      "paperUrl": "https://arxiv.org/abs/2212.04356",
+      "isRecommended": true,
+      "teaser": "Trained on 680,000 hours of multilingual web audio, achieving human-level speech recognition and translation.",
+      "summaryPoints": [
+        "Plain-English Overview: Replaced fragile speech recognition software with a massive open-source model that transcribes spoken language across 99 languages, even with heavy accents and background noise.",
+        "Core Novelty & Architecture: Standard encoder-decoder transformer trained on 680,000 hours of diverse audio under weak supervision, performing voice activity detection, timestamping, and translation.",
+        "Empirical Results & Impact: Matched human accuracy without dataset fine-tuning, becoming the open standard audio transcription engine used globally across applications."
+      ]
+    },
+    {
+      "id": "palm-540b-pathways",
+      "year": 2022,
+      "title": "PaLM: Scaling Language Modeling with Pathways",
+      "authors": "Aakanksha Chowdhery, Sharan Narang, Jacob Devlin, et al. (Google Research)",
+      "tags": ["PaLM", "540B Parameters", "Pathways", "TPU Pod Scaling"],
+      "paperUrl": "https://arxiv.org/abs/2204.02311",
+      "isRecommended": false,
+      "teaser": "Trained across two 3072-chip TPU v4 Pods using client-server Pathways distributed orchestration.",
+      "summaryPoints": [
+        "Plain-English Overview: Google trained a 540-billion parameter model across thousands of TPU accelerator chips simultaneously, demonstrating breakthrough capabilities in understanding jokes, sarcasm, and complex code.",
+        "Core Novelty & Architecture: Leveraged the Pathways distributed system to train across two separate TPU v4 clusters over data centers without pipeline parallel pipelining bubbles.",
+        "Empirical Results & Impact: Achieved breakthrough scores on BIG-bench, proving that large models exhibit qualitative leaps in logical deduction and multilingual translation."
+      ]
+    },
+    {
+      "id": "opt-175b-meta",
+      "year": 2022,
+      "title": "OPT: Open Pre-trained Transformer Language Models",
+      "authors": "Susan Zhang, Stephen Roller, Naman Goyal, et al. (Meta AI)",
+      "tags": ["OPT-175B", "Open Science", "Logbook Transparency", "Transformer"],
+      "paperUrl": "https://arxiv.org/abs/2205.01068",
+      "isRecommended": false,
+      "teaser": "The first 175B parameter model weights shared openly with the research community alongside training logbooks.",
+      "summaryPoints": [
+        "Plain-English Overview: Before OPT, 175B models were locked behind commercial paywalled APIs. Meta released the weights and training logbooks of a 175B model freely to academic researchers.",
+        "Core Novelty & Architecture: A dense 175B transformer matching GPT-3 architecture, accompanied by a complete raw logbook documenting hardware failures and loss spikes during training.",
+        "Empirical Results & Impact: Enabled academic researchers worldwide to study large model limitations, bias, and capabilities directly without paying commercial API fees."
+      ]
+    },
+    {
+      "id": "minerva-quantitative-reasoning",
+      "year": 2022,
+      "title": "Solving Quantitative Reasoning Problems with Language Models (Minerva)",
+      "authors": "Aitor Lewkowycz, Andrej Karpathy, David Dohan, et al. (Google Research)",
+      "tags": ["Minerva", "Math Reasoning", "STEM", "LaTeX Parsing"],
+      "paperUrl": "https://arxiv.org/abs/2206.14858",
+      "isRecommended": false,
+      "teaser": "Proved that pre-training on scientific papers and LaTeX math unlocks high-level collegiate math problem solving.",
+      "summaryPoints": [
+        "Plain-English Overview: Language models previously failed at math because mathematical symbols were scrambled by standard tokenizers. Minerva showed that training directly on scientific papers lets AI solve university math exams.",
+        "Core Novelty & Architecture: Pre-trained PaLM models on 118GB of scientific papers and arXiv papers preserving LaTeX mathematical notation, combined with majority-voting sampling.",
+        "Empirical Results & Impact: Scored over 50% on the collegiate MATH benchmark, disproving the consensus that language models could never understand mathematical formulas."
+      ]
+    },
+    {
+      "id": "flan-t5-instruction-tuning",
+      "year": 2022,
+      "title": "Scaling Instruction-Finetuned Language Models (Flan-T5)",
+      "authors": "Hyung Won Chung, Le Hou, Shayne Longpre, et al. (Google Research)",
+      "tags": ["Flan-T5", "Instruction Tuning", "Zero-Shot", "Open Weights"],
+      "paperUrl": "https://arxiv.org/abs/2210.11416",
+      "isRecommended": false,
+      "teaser": "Demonstrated that instruction tuning across 1,800+ diverse tasks dramatically improves zero-shot problem solving.",
+      "summaryPoints": [
+        "Plain-English Overview: Showed that teaching an AI model to follow hundreds of diverse real-world tasks (translating, summarizing, extracting tables) makes it dramatically better at answering new tasks it has never seen.",
+        "Core Novelty & Architecture: Scaled instruction fine-tuning to 1,836 tasks, incorporating chain-of-thought demonstrations directly into the training mix across the encoder-decoder T5 architecture.",
+        "Empirical Results & Impact: Boosted benchmark performance across all model sizes by up to 10%, becoming the most widely deployed open-weights workhorse model of 2022–2023."
+      ]
+    },
+    {
+      "id": "constitutional-ai-anthropic",
+      "year": 2022,
+      "title": "Constitutional AI: Harmlessness from AI Feedback",
+      "authors": "Yuntao Bai, Saurav Kadavath, Sandipan Kundu, et al. (Anthropic)",
+      "tags": ["Constitutional AI", "RLAIF", "AI Alignment", "Self-Correction"],
+      "paperUrl": "https://arxiv.org/abs/2212.08073",
+      "isRecommended": true,
+      "teaser": "Pioneered Reinforcement Learning from AI Feedback (RLAIF) using a set of written constitutional principles.",
+      "summaryPoints": [
+        "Plain-English Overview: Instead of paying thousands of human contractors to manually review and flag toxic responses, Constitutional AI gives the model a written 'constitution' and trains it to critique and correct itself.",
+        "Core Novelty & Architecture: Introduces Reinforcement Learning from AI Feedback (RLAIF), using an automated model judge guided by written principles to generate preference rankings.",
+        "Empirical Results & Impact: Produced non-evasive, harmless conversational models without human labeling bottlenecks, establishing the primary safety alignment architecture used today."
       ]
     }
   ]

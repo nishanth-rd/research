@@ -43,7 +43,6 @@ function setupEventListeners() {
 
       currentTab = tabId;
       currentSearch = '';
-      selectedYear = 'all';
       if (searchInput) searchInput.value = '';
       loadTab(currentTab);
     });
@@ -85,6 +84,11 @@ async function loadTab(tabId) {
       if (!response.ok) throw new Error(`HTTP error ${response.status}`);
       cache[tabId] = await response.json();
     }
+    const items = (cache[tabId].papers || []).concat(cache[tabId].paradigms || []);
+    const availableYears = [...new Set(items.map(p => p.year))].sort((a, b) => b - a);
+    // Default to the latest year available in this tab
+    selectedYear = availableYears.length > 0 ? String(availableYears[0]) : 'all';
+
     renderYearPills();
     renderCurrentTab();
   } catch (error) {
@@ -150,9 +154,12 @@ function renderCurrentTab() {
 // Render Standard Tabs (AI, Edge, Transport)
 function renderStandardResearchTab(data) {
   let html = '';
+  const items = (data.papers || []).concat(data.paradigms || []);
+  const availableYears = [...new Set(items.map(p => p.year))].sort((a, b) => b - a);
+  const latestYearStr = availableYears.length > 0 ? String(availableYears[0]) : '';
 
-  // 1. Render Macro Trends Card (if no search or search matches, and on 'all' years)
-  if (data.macroTrends && selectedYear === 'all' && (!currentSearch || 'macro trends industry capital investment'.includes(currentSearch))) {
+  // 1. Render Macro Trends Card (if no search or search matches, and on 'all' or latest year)
+  if (data.macroTrends && (selectedYear === 'all' || selectedYear === latestYearStr) && (!currentSearch || 'macro trends industry capital investment'.includes(currentSearch))) {
     html += renderMacroTrendsCard(data.macroTrends);
   }
 
@@ -204,14 +211,17 @@ function renderStandardResearchTab(data) {
 // Render Special Tab 4 (AI-Driven Engineering & Applied R&D)
 function renderEnterpriseTab(data) {
   let html = '';
+  const items = (data.papers || []).concat(data.paradigms || []);
+  const availableYears = [...new Set(items.map(p => p.year))].sort((a, b) => b - a);
+  const latestYearStr = availableYears.length > 0 ? String(availableYears[0]) : '';
 
   // 1. Macro Trends Card
-  if (data.macroTrends && selectedYear === 'all' && (!currentSearch || 'macro trends industry enterprise r&d'.includes(currentSearch))) {
+  if (data.macroTrends && (selectedYear === 'all' || selectedYear === latestYearStr) && (!currentSearch || 'macro trends industry enterprise r&d'.includes(currentSearch))) {
     html += renderMacroTrendsCard(data.macroTrends);
   }
 
-  // 2. Textual Pipeline Diagram (only show on 'all' years and no search query)
-  if (data.pipelineDiagram && selectedYear === 'all' && !currentSearch) {
+  // 2. Textual Pipeline Diagram (show on 'all' or latest year, and no search query)
+  if (data.pipelineDiagram && (selectedYear === 'all' || selectedYear === latestYearStr) && !currentSearch) {
     html += `
       <div class="diagram-container">
         <div class="diagram-title">${escapeHtml(data.pipelineDiagram.title)}</div>
@@ -252,7 +262,7 @@ function renderEnterpriseTab(data) {
   }
 
   // 4. Trending Roles in Enterprise R&D
-  if (data.trendingRoles && selectedYear === 'all' && !currentSearch) {
+  if (data.trendingRoles && (selectedYear === 'all' || selectedYear === latestYearStr) && !currentSearch) {
     html += `
       <section class="year-section">
         <h3 class="year-heading">High-Impact Technical Roles in Industry R&D</h3>
@@ -272,7 +282,7 @@ function renderEnterpriseTab(data) {
   }
 
   // 5. Emerging Industry Standards
-  if (data.emergingStandards && selectedYear === 'all' && !currentSearch) {
+  if (data.emergingStandards && (selectedYear === 'all' || selectedYear === latestYearStr) && !currentSearch) {
     html += `
       <section class="year-section">
         <h3 class="year-heading">Emerging Open Standards Shaping the Next Era</h3>
