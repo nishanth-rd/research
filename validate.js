@@ -2,7 +2,7 @@
 
 /**
  * Automated Content Guardrails & Integrity Validator
- * Checks JSON schemas, URL formats, placeholder tokens, and viewing content integrity.
+ * Checks JSON schemas, URL formats, placeholder tokens, duplicate IDs, and viewing content integrity.
  */
 
 const fs = require('fs');
@@ -15,6 +15,7 @@ const EXPECTED_TABS = ['ai', 'edge', 'transport', 'enterprise'];
 console.log('🔍 Running Pre-Commit & CI Content Guardrails...\n');
 
 let hasErrors = false;
+const globalIds = new Set();
 
 function error(msg) {
   console.error(`❌ [GUARDRAIL ERROR] ${msg}`);
@@ -30,6 +31,7 @@ const requiredViewerFiles = [
   'index.html',
   'css/style.css',
   'js/app.js',
+  'serve.js',
   'LICENSE',
   'README.md',
   'GEMINI.md'
@@ -80,6 +82,8 @@ function checkProhibitedTokens(text, context) {
 }
 
 // 4. Validate Each Data File in data/
+let totalRecordCount = 0;
+
 EXPECTED_TABS.forEach(tabId => {
   const fileName = `${tabId}.json`;
   const filePath = path.join(DATA_DIR, fileName);
@@ -126,11 +130,20 @@ EXPECTED_TABS.forEach(tabId => {
   if (items.length === 0) {
     error(`data/${fileName} contains zero content records`);
   }
+  totalRecordCount += items.length;
 
   items.forEach((item, idx) => {
     const prefix = `data/${fileName} item #${idx + 1} (${item.id || 'unknown'})`;
     
-    if (!item.id || typeof item.id !== 'string') error(`${prefix}: missing valid id`);
+    if (!item.id || typeof item.id !== 'string') {
+      error(`${prefix}: missing valid id`);
+    } else {
+      if (globalIds.has(item.id)) {
+        error(`${prefix}: duplicate id detected "${item.id}" across catalogue`);
+      }
+      globalIds.add(item.id);
+    }
+
     if (!item.title || item.title.trim().length < 5) error(`${prefix}: title too short or missing`);
     if (typeof item.year !== 'number' || item.year < 2020 || item.year > 2030) {
       error(`${prefix}: invalid year "${item.year}". Must be between 2020 and 2030.`);
@@ -161,10 +174,11 @@ EXPECTED_TABS.forEach(tabId => {
     }
   }
 
-  success(`data/${fileName} passed schema, URL, and content validations (${items.length} records).`);
+  success(`data/${fileName} passed all validations (${items.length} records).`);
 });
 
-console.log('');
+console.log(`\n📊 Total verified catalogue entries across all tabs: ${totalRecordCount}`);
+
 if (hasErrors) {
   console.error('❌ Guardrail verification FAILED. Please correct errors before committing.\n');
   process.exit(1);

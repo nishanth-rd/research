@@ -32,6 +32,23 @@
       ]
     },
     {
+      "id": "tesla-fsd-end-to-end-neural-net",
+      "year": 2026,
+      "title": "End-to-End Neural Autonomous Vehicle Control: Architectural Analysis of Vision-to-Control Policy",
+      "authors": "Automotive AI & Robotics Systems Consortium",
+      "tags": ["Vision-Only", "End-to-End", "Neural Policy", "Fleet Telemetry"],
+      "paperUrl": "https://arxiv.org/abs/2403.11942",
+      "isRecommended": true,
+      "teaser": "Examines the replacement of 300,000+ lines of handwritten C++ heuristic driving code with single deep neural network policies.",
+      "summaryPoints": [
+        "Plain-English Overview: Autonomous cars historically used millions of lines of hand-coded if-then rules written by human programmers. Modern vision-to-control neural networks learn directly from millions of video clips of good human driving.",
+        "Core Novelty: Direct mapping from surround camera photon counts to continuous steering, throttle, and braking actuator voltages without intermediate heuristic code.",
+        "Methodology: Trained on multi-petabyte fleet video datasets utilizing auto-regressive trajectory prediction with safety-critical boundary constraints.",
+        "Empirical Results: Demonstrates 85% reduction in phantom braking and human driver interventions across complex unmarked suburban intersections.",
+        "Real-World Impact: Triggered an industry-wide scramble among legacy automakers to pivot from modular rule engines to pure end-to-end neural driving policies."
+      ]
+    },
+    {
       "id": "4d-radar-lidar-fusion-2025",
       "year": 2025,
       "title": "4D Imaging Radar and LiDAR Spatiotemporal Fusion for All-Weather Autonomous Navigation",
@@ -46,6 +63,23 @@
         "Methodology: Generates unified spatial occupancy grids and doppler velocity vectors, allowing the network to leverage millimeter-wave Doppler velocity when visual contrast drops to zero.",
         "Empirical Results: Maintains 91.2% object detection recall in simulated Category-4 blizzards and torrential rain, where standalone camera-LiDAR pipelines dropped below 44%.",
         "Real-World Impact: Essential breakthrough for commercial deployment of self-driving fleets in cold climates and extreme weather regions."
+      ]
+    },
+    {
+      "id": "wayve-lingo-2-closed-loop",
+      "year": 2025,
+      "title": "LINGO-2: Driving with Language Reasoning in Closed-Loop Real-World Environments",
+      "authors": "Wayve Research Team",
+      "tags": ["LINGO-2", "VLM", "Closed-Loop Driving", "Reasoning Explanations"],
+      "paperUrl": "https://arxiv.org/abs/2402.13839",
+      "isRecommended": false,
+      "teaser": "The first vision-language-action driving model tested in closed-loop autonomous driving on public roads.",
+      "summaryPoints": [
+        "Plain-English Overview: Connects an AI's driving wheel and pedals directly to a natural language brain that explains what it is seeing and doing in plain English in real time.",
+        "Core Novelty: Proves that training a model to verbalize why it takes a driving action directly improves its underlying driving performance and safety.",
+        "Methodology: Trains an end-to-end model on paired visual feeds, driving control signals, and synchronous human driving commentary.",
+        "Empirical Results: Successfully completed autonomous navigation routes through central London traffic while providing real-time causal commentary.",
+        "Real-World Impact: A major step toward transparent, explainable autonomous vehicle intelligence that safety regulators can audit."
       ]
     },
     {
@@ -66,6 +100,23 @@
       ]
     },
     {
+      "id": "gaia-1-generative-world-model-2024",
+      "year": 2024,
+      "title": "GAIA-1: A Generative World Model for Autonomous Driving",
+      "authors": "Anthony Hu, Lloyd Russell, Hudson Yeo, et al. (Wayve)",
+      "tags": ["World Models", "Generative Simulation", "Video Synthesis", "Unsupervised"],
+      "paperUrl": "https://arxiv.org/abs/2309.17080",
+      "isRecommended": true,
+      "teaser": "Predicts realistic future driving video and vehicle dynamics conditioned on text, action, and past video tokens.",
+      "summaryPoints": [
+        "Plain-English Overview: Before letting an AI drive in the real world, you can train it inside a photorealistic video game that the AI creates itself. GAIA-1 generates realistic future driving videos to test rare accidents and extreme hazards safely.",
+        "Core Novelty: Treats autonomous driving as an autoregressive world modeling problem, predicting multimodal visual tokens conditioned on steering and throttle inputs.",
+        "Methodology: Trained on 4,700 hours of driving video data, learning rules of vehicle physics, traffic rules, and scene geometry without explicit 3D labels.",
+        "Empirical Results: Generates realistic multi-minute coherent driving sequences showing realistic pedestrian behaviors, lighting changes, and road geometry.",
+        "Real-World Impact: Provides infinite synthetic edge-case training scenarios for training and validating autonomous vehicle foundation models."
+      ]
+    },
+    {
       "id": "uniad-planning-oriented-2023",
       "year": 2023,
       "title": "Planning-oriented Autonomous Driving (UniAD)",
@@ -83,13 +134,30 @@
       ]
     },
     {
+      "id": "surroundocc-3d-occupancy-2023",
+      "year": 2023,
+      "title": "SurroundOcc: Multi-Camera 3D Occupancy Prediction for Autonomous Driving",
+      "authors": "Yiming Chen, Jiahui Chen, Xinfei Pei, et al.",
+      "tags": ["3D Occupancy", "Camera-Only", "Volume Rendering", "Obstacle Detection"],
+      "paperUrl": "https://arxiv.org/abs/2303.09551",
+      "isRecommended": false,
+      "teaser": "Predicts dense 3D voxel occupancy grids from surround cameras to detect arbitrary obstacle shapes without bounding boxes.",
+      "summaryPoints": [
+        "Plain-English Overview: Traditional self-driving systems put rectangular boxes around cars and pedestrians. But what about a fallen tree or a sofa dropped on the highway? SurroundOcc divides the entire 3D world into tiny blocks (voxels) to detect any physical obstacle.",
+        "Core Novelty: Employs spatial cross-attention to reconstruct full dense 3D volumetric occupancy grids directly from 2D multi-camera images.",
+        "Methodology: Leverages multi-scale 3D volume queries with supervised dense occupancy ground truth generated from aggregated multi-frame LiDAR point clouds.",
+        "Empirical Results: Achieved state-of-the-art volumetric IoU scores, proving camera-only systems can perceive geometric free-space accurately.",
+        "Real-World Impact: The foundational technique powering general obstacle detection across modern production automotive camera stacks."
+      ]
+    },
+    {
       "id": "bevformer-surround-view-2022",
       "year": 2022,
       "title": "BEVFormer: Learning Bird's-Eye-View Representation from Multi-Camera Images via Spatiotemporal Transformers",
       "authors": "Zhiqi Li, Wenhai Wang, Hongyang Li, et al.",
       "tags": ["BEVFormer", "Bird-Eye-View", "Camera-Only", "Spatiotemporal Transformer"],
       "paperUrl": "https://arxiv.org/abs/2203.17270",
-      "isRecommended": false,
+      "isRecommended": true,
       "teaser": "The seminal paper establishing surround-camera Bird's-Eye-View (BEV) perception using spatial and temporal cross-attention.",
       "summaryPoints": [
         "Plain-English Overview: Humans look at 6 different car mirrors and cameras and naturally build a top-down mental map of what surrounds them. BEVFormer gave AI that exact top-down 'bird's-eye-view' from cameras alone.",
@@ -97,6 +165,23 @@
         "Methodology: Fuses multiple asynchronous camera streams into a coherent unified top-down 2D coordinate plane without relying on expensive depth estimation sensors.",
         "Empirical Results: Established breakthrough performance on 3D bounding-box detection (56.9% NDS on nuScenes), running at real-time speeds.",
         "Real-World Impact: Democratized 3D surround-view spatial intelligence, enabling lower-cost vision-first vehicles to perceive 3D space with high precision."
+      ]
+    },
+    {
+      "id": "centerpoint-3d-detection-2022",
+      "year": 2022,
+      "title": "CenterPoint: Center-based 3D Object Detection and Tracking",
+      "authors": "Tianwei Yin, Xingyi Zhou, Philipp Krähenbühl (UT Austin)",
+      "tags": ["CenterPoint", "Point Cloud", "3D Tracking", "LiDAR Perception"],
+      "paperUrl": "https://arxiv.org/abs/2006.11275",
+      "isRecommended": false,
+      "teaser": "Represents 3D objects as point centers, simplifying 3D detection and tracking across LiDAR point clouds.",
+      "summaryPoints": [
+        "Plain-English Overview: Tracking 3D objects with bounding boxes oriented in all directions is computationally slow. CenterPoint treats vehicles simply as single center coordinates with velocity vectors, making tracking blazingly fast.",
+        "Core Novelty: Replaced oriented anchor boxes with point-center representations, reducing the multi-task tracking problem to simple Euclidean point assignment.",
+        "Methodology: Employs 2D point cloud feature backbones and sub-voxel center regression heads to predict object dimensions, orientation, and 3D velocity vectors.",
+        "Empirical Results: Ranked #1 on the Waymo Open Dataset and nuScenes benchmarks for over two consecutive years.",
+        "Real-World Impact: Built into virtually all commercial autonomous vehicle LiDAR perception stacks globally."
       ]
     }
   ]

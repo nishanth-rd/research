@@ -2,11 +2,13 @@
 let currentTab = 'ai';
 const cache = {};
 let currentSearch = '';
+let selectedYear = 'all';
 
 // DOM Elements
 const contentContainer = document.getElementById('content-container');
 const tabButtons = document.querySelectorAll('.tab-tile');
 const searchInput = document.getElementById('search-input');
+const yearFilterBar = document.getElementById('year-filter-bar');
 const modalOverlay = document.getElementById('modal-overlay');
 const modalCloseBtn = document.getElementById('modal-close-btn');
 const modalTitle = document.getElementById('modal-title');
@@ -41,6 +43,7 @@ function setupEventListeners() {
 
       currentTab = tabId;
       currentSearch = '';
+      selectedYear = 'all';
       if (searchInput) searchInput.value = '';
       loadTab(currentTab);
     });
@@ -82,6 +85,7 @@ async function loadTab(tabId) {
       if (!response.ok) throw new Error(`HTTP error ${response.status}`);
       cache[tabId] = await response.json();
     }
+    renderYearPills();
     renderCurrentTab();
   } catch (error) {
     console.error('Failed to load tab data:', error);
@@ -92,6 +96,43 @@ async function loadTab(tabId) {
       </div>
     `;
   }
+}
+
+// Render Year Navigation Filter Bar
+function renderYearPills() {
+  if (!yearFilterBar) return;
+  const data = cache[currentTab];
+  if (!data) return;
+
+  const items = (data.papers || []).concat(data.paradigms || []);
+  const availableYears = [...new Set(items.map(p => p.year))].sort((a, b) => b - a);
+
+  let pillsHtml = `
+    <button class="year-pill ${selectedYear === 'all' ? 'active' : ''}" data-year="all" type="button">
+      All Years (${items.length})
+    </button>
+  `;
+
+  availableYears.forEach(year => {
+    const count = items.filter(p => p.year === year).length;
+    pillsHtml += `
+      <button class="year-pill ${selectedYear === String(year) ? 'active' : ''}" data-year="${year}" type="button">
+        ${year} (${count})
+      </button>
+    `;
+  });
+
+  yearFilterBar.innerHTML = pillsHtml;
+
+  // Add click listener to pills
+  yearFilterBar.querySelectorAll('.year-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      selectedYear = pill.getAttribute('data-year');
+      yearFilterBar.querySelectorAll('.year-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      renderCurrentTab();
+    });
+  });
 }
 
 // Render Current Tab Based on Type
@@ -110,13 +151,18 @@ function renderCurrentTab() {
 function renderStandardResearchTab(data) {
   let html = '';
 
-  // 1. Render Macro Trends Card (if no search or search matches)
-  if (data.macroTrends && (!currentSearch || 'macro trends industry capital investment'.includes(currentSearch))) {
+  // 1. Render Macro Trends Card (if no search or search matches, and on 'all' years)
+  if (data.macroTrends && selectedYear === 'all' && (!currentSearch || 'macro trends industry capital investment'.includes(currentSearch))) {
     html += renderMacroTrendsCard(data.macroTrends);
   }
 
-  // 2. Filter and Group Papers by Year
-  const filteredPapers = data.papers.filter(p => {
+  // 2. Filter and Group Papers by Year & Search
+  const filteredPapers = (data.papers || []).filter(p => {
+    // Year filter
+    if (selectedYear !== 'all' && String(p.year) !== selectedYear) {
+      return false;
+    }
+    // Search query filter
     if (!currentSearch) return true;
     const matchTitle = p.title.toLowerCase().includes(currentSearch);
     const matchTeaser = p.teaser.toLowerCase().includes(currentSearch);
@@ -127,7 +173,7 @@ function renderStandardResearchTab(data) {
   });
 
   if (filteredPapers.length === 0) {
-    html += '<div style="text-align:center; padding: 3rem 1rem; color: #64748b;">No research articles match your search query.</div>';
+    html += '<div style="text-align:center; padding: 3rem 1rem; color: #64748b;">No research articles match your search or year filter.</div>';
     contentContainer.innerHTML = html;
     attachCardListeners(data);
     return;
@@ -139,8 +185,11 @@ function renderStandardResearchTab(data) {
   years.forEach(year => {
     const yearPapers = filteredPapers.filter(p => p.year === year);
     html += `
-      <section class="year-section">
-        <h3 class="year-heading">${year} Research Milestones</h3>
+      <section class="year-section" id="year-${year}">
+        <h3 class="year-heading">
+          <span>${year} Research Milestones</span>
+          <span class="year-count-badge">${yearPapers.length}</span>
+        </h3>
         <div class="articles-stack">
           ${yearPapers.map(paper => renderArticleTile(paper)).join('')}
         </div>
@@ -157,12 +206,12 @@ function renderEnterpriseTab(data) {
   let html = '';
 
   // 1. Macro Trends Card
-  if (data.macroTrends && (!currentSearch || 'macro trends industry enterprise r&d'.includes(currentSearch))) {
+  if (data.macroTrends && selectedYear === 'all' && (!currentSearch || 'macro trends industry enterprise r&d'.includes(currentSearch))) {
     html += renderMacroTrendsCard(data.macroTrends);
   }
 
-  // 2. Textual Pipeline Diagram
-  if (data.pipelineDiagram && !currentSearch) {
+  // 2. Textual Pipeline Diagram (only show on 'all' years and no search query)
+  if (data.pipelineDiagram && selectedYear === 'all' && !currentSearch) {
     html += `
       <div class="diagram-container">
         <div class="diagram-title">${escapeHtml(data.pipelineDiagram.title)}</div>
@@ -173,7 +222,10 @@ function renderEnterpriseTab(data) {
   }
 
   // 3. Practitioner Paradigms
-  const filteredParadigms = data.paradigms.filter(p => {
+  const filteredParadigms = (data.paradigms || []).filter(p => {
+    if (selectedYear !== 'all' && String(p.year) !== selectedYear) {
+      return false;
+    }
     if (!currentSearch) return true;
     const matchTitle = p.title.toLowerCase().includes(currentSearch);
     const matchTeaser = p.teaser.toLowerCase().includes(currentSearch);
@@ -182,18 +234,25 @@ function renderEnterpriseTab(data) {
   });
 
   if (filteredParadigms.length > 0) {
-    html += `
-      <section class="year-section">
-        <h3 class="year-heading">Modern Engineering Paradigms for Practitioners</h3>
-        <div class="articles-stack">
-          ${filteredParadigms.map(p => renderArticleTile(p)).join('')}
-        </div>
-      </section>
-    `;
+    const years = [...new Set(filteredParadigms.map(p => p.year))].sort((a, b) => b - a);
+    years.forEach(year => {
+      const yearItems = filteredParadigms.filter(p => p.year === year);
+      html += `
+        <section class="year-section">
+          <h3 class="year-heading">
+            <span>${year} Engineering Paradigms & Practices</span>
+            <span class="year-count-badge">${yearItems.length}</span>
+          </h3>
+          <div class="articles-stack">
+            ${yearItems.map(p => renderArticleTile(p)).join('')}
+          </div>
+        </section>
+      `;
+    });
   }
 
   // 4. Trending Roles in Enterprise R&D
-  if (data.trendingRoles && !currentSearch) {
+  if (data.trendingRoles && selectedYear === 'all' && !currentSearch) {
     html += `
       <section class="year-section">
         <h3 class="year-heading">High-Impact Technical Roles in Industry R&D</h3>
@@ -213,7 +272,7 @@ function renderEnterpriseTab(data) {
   }
 
   // 5. Emerging Industry Standards
-  if (data.emergingStandards && !currentSearch) {
+  if (data.emergingStandards && selectedYear === 'all' && !currentSearch) {
     html += `
       <section class="year-section">
         <h3 class="year-heading">Emerging Open Standards Shaping the Next Era</h3>

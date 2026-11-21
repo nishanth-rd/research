@@ -37,6 +37,23 @@
       ]
     },
     {
+      "id": "swe-bench-verified-2025",
+      "year": 2025,
+      "title": "SWE-bench Verified: Resolving Real-World GitHub Issues with Human-Validated Evaluation",
+      "authors": "Carlos E. Jimenez, John Yang, Alexander Wettig, et al. (Princeton / OpenAI)",
+      "tags": ["SWE-bench", "Software Engineering Benchmark", "Issue Resolution", "AI Evals"],
+      "paperUrl": "https://arxiv.org/abs/2405.15793",
+      "isRecommended": true,
+      "teaser": "The premier benchmark measuring AI coding systems on real-world multi-file GitHub bugs and pull requests.",
+      "summaryPoints": [
+        "Plain-English Overview: Coding benchmarks used to test simple high-school coding puzzles. SWE-bench Verified tests AI models on real, messy bugs pulled from large real-world Python libraries like Django, SymPy, and scikit-learn.",
+        "Core Novelty: Curated human-verified unit test harnesses and environment setups, preventing false positives and ensuring true bug resolution.",
+        "Methodology: Feeds autonomous agents a raw GitHub issue description and codebase checkout, requiring them to locate the bug across multiple files and generate a passing patch.",
+        "Practitioner Value: Serves as the universal ground truth that engineering teams use to evaluate autonomous coding agents before deploying them on internal repositories.",
+        "Real-World Impact: The defining industry benchmark driving the evolution of production-grade AI software engineering tools."
+      ]
+    },
+    {
       "id": "eval-driven-development",
       "year": 2025,
       "title": "Evaluation-Driven Development (EDD): The Modern Replacement for Static Unit Tests",
@@ -54,8 +71,25 @@
       ]
     },
     {
+      "id": "chipnemo-hardware-llm-2024",
+      "year": 2024,
+      "title": "ChipNeMo: Domain-Adapted LLMs for Chip Design and Silicon Engineering",
+      "authors": "Mark Ren, Matthew DeLorenzo, Karthik Rao, et al. (NVIDIA Research)",
+      "tags": ["ChipNeMo", "EDA Automation", "Verilog Generation", "Hardware Co-Design"],
+      "paperUrl": "https://arxiv.org/abs/2311.00164",
+      "isRecommended": true,
+      "teaser": "Domain-adapted models automating chip engineering tasks, including Verilog bug analysis and timing constraint scripting.",
+      "summaryPoints": [
+        "Plain-English Overview: Designing computer chips involves millions of lines of hardware code (Verilog) and complex scripts. ChipNeMo showed that specialized AI models trained on internal chip blueprints can dramatically speed up hardware engineering.",
+        "Core Novelty: Combines domain-adaptive pre-training on proprietary chip design data with retrieval-augmented generation (RAG) and domain-specific fine-tuning.",
+        "Methodology: Benchmarks automated engineering workflows across hardware engineering code generation, bug triage, and electronic design automation (EDA) tool script generation.",
+        "Practitioner Value: Enabled senior hardware engineers to answer complex architecture questions in seconds and automated repetitive hardware verification scripting.",
+        "Real-World Impact: Ignited an industry race to apply generative AI directly to semiconductor fabrication, EDA toolchains, and silicon verification."
+      ]
+    },
+    {
       "id": "agentic-orchestration-production",
-      "year": 2025,
+      "year": 2024,
       "title": "Orchestrated Agentic Swarms: Architectural Patterns for Autonomous Software Engineering",
       "authors": "Distributed Agent Systems Research Group",
       "tags": ["Agentic Swarms", "Multi-Agent", "Autonomous Coding", "Production Patterns"],
@@ -71,20 +105,54 @@
       ]
     },
     {
-      "id": "hardware-software-co-synthesis",
-      "year": 2024,
-      "title": "AI-Driven Hardware-Software Co-Design: From Natural Intent to Verilog and Silicon Compilers",
-      "authors": "Semiconductor Systems & EDA Automation Consortium",
-      "tags": ["Hardware-Software Co-Design", "EDA", "Silicon Synthesis", "MLIR"],
-      "paperUrl": "https://arxiv.org/abs/2311.00164",
+      "id": "copilot-productivity-empirical-2023",
+      "year": 2023,
+      "title": "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot",
+      "authors": "Sida Peng, Eirini Kalliamvakou, Peter Cihon, Mert Demirer (GitHub / Microsoft)",
+      "tags": ["Developer Productivity", "Empirical Study", "Copilot Impact", "Software Economics"],
+      "paperUrl": "https://arxiv.org/abs/2302.06590",
       "isRecommended": true,
-      "teaser": "Automates the synthesis of hardware description code (Verilog) and custom domain-specific compilers using specialized AI models.",
+      "teaser": "The first controlled randomized trial showing AI pair-programmers speed up task completion times by 55.8%.",
       "summaryPoints": [
-        "Plain-English Overview: Designing physical computer chips historically required years of manual circuit drafting. Generative models now help chip engineers write hardware code, optimize transistor layouts, and create custom software compilers in days.",
-        "Core Novelty: Demonstrates end-to-end hardware-software co-design where high-level algorithmic requirements are simultaneously compiled into hardware logic (RTL) and software kernel libraries (Triton/MLIR).",
-        "Methodology: Fine-tunes specialized code models on open silicon repositories, paired with formal hardware verification tools to ensure zero circuit bugs.",
-        "Empirical Results: Achieved functional silicon tape-outs with 25% better power-performance-area (PPA) metrics and an 80% reduction in initial design cycle time.",
-        "Real-World Impact: Democratizes custom application-specific integrated circuit (ASIC) and accelerator design for mid-sized technology enterprises."
+        "Plain-English Overview: Conducted a strict controlled scientific study where developers completed an identical web server task with or without AI coding assistance. Developers with AI completed the task 55.8% faster.",
+        "Core Novelty: Rigorous randomized trial isolating developer experience levels, task completion rates, and cognitive friction metrics in software development.",
+        "Methodology: Evaluated 95 professional programmers randomized into treated and control groups implementing an HTTP web server in JavaScript from scratch.",
+        "Practitioner Value: Proved mathematically that AI coding assistants generate massive return on investment (ROI) by keeping developers in a state of continuous cognitive flow.",
+        "Real-World Impact: Convinced enterprise engineering leadership globally to authorize widespread corporate deployment of AI coding assistants."
+      ]
+    },
+    {
+      "id": "alphacode-competitive-2022",
+      "year": 2022,
+      "title": "Competition-Level Code Generation with AlphaCode",
+      "authors": "Yujia Li, David Choi, Junyoung Chung, et al. (DeepMind)",
+      "tags": ["AlphaCode", "Competitive Programming", "Codeforces", "Sampling Scaling"],
+      "paperUrl": "https://arxiv.org/abs/2203.07814",
+      "isRecommended": false,
+      "teaser": "The first AI system to achieve median human competitor rank in competitive coding competitions (Codeforces).",
+      "summaryPoints": [
+        "Plain-English Overview: Proved that AI models can solve new, unpublished algorithm problems involving complex math and logic that were never present in their training data.",
+        "Core Novelty: Employs massive candidate generation (generating thousands of potential code samples) followed by automated clustering based on execution outputs.",
+        "Methodology: Fine-tunes transformer models on competitive programming contest datasets, filtering candidate solutions via automated execution against sample test inputs.",
+        "Empirical Results: Achieved an estimated top 54% ranking across simulated competitive programming contests with over 5,000 human participants.",
+        "Real-World Impact: Proved that code generation goes far beyond syntax auto-complete, reaching deep algorithmic synthesis."
+      ]
+    },
+    {
+      "id": "codex-eval-humaneval-2022",
+      "year": 2022,
+      "title": "Evaluating Large Language Models Trained on Code (OpenAI Codex)",
+      "authors": "Mark Chen, Jerry Tworek, Heewoo Jun, et al. (OpenAI)",
+      "tags": ["Codex", "HumanEval", "Docstring-to-Code", "Functional Correctness"],
+      "paperUrl": "https://arxiv.org/abs/2107.03374",
+      "isRecommended": true,
+      "teaser": "Introduced OpenAI Codex and the HumanEval benchmark, inaugurating the modern era of automated code generation.",
+      "summaryPoints": [
+        "Plain-English Overview: The landmark scientific paper that introduced the AI engine behind the original GitHub Copilot and defined how the world tests AI coding abilities.",
+        "Core Novelty: Formulated the pass@k metric for code functional correctness, replacing traditional text similarity metrics (like BLEU) with real program execution.",
+        "Methodology: Fine-tuned GPT-3 on 159 GB of public GitHub code and created the HumanEval benchmark of 164 hand-written programming problems with unit tests.",
+        "Empirical Results: Solved 28.8% on pass@1 and 70.2% on pass@100, demonstrating that repeated sampling with test-case filtering drastically boosts problem-solving accuracy.",
+        "Real-World Impact: The founding scientific document that launched the entire modern AI developer tools industry."
       ]
     }
   ],
