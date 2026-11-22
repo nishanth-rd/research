@@ -1,4 +1,4 @@
-# Research & Systems Pulse
+# Tech & AI Research Hub
 
 A minimalist knowledge portal tracking advancements in Artificial Intelligence, Edge Systems, Autonomous Mobility, and Modern AI-Native Engineering Paradigms. Styled in an authentic **Ocean and Slate** color palette with high-density technical curation.
 
