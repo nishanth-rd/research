@@ -1,6 +1,6 @@
 # Research & Systems Pulse
 
-A minimalist knowledge portal tracking advancements in Artificial Intelligence, Edge Systems, Autonomous Mobility, and Modern AI-Native Engineering Paradigms.
+A minimalist knowledge portal tracking advancements in Artificial Intelligence, Edge Systems, Autonomous Mobility, and Modern AI-Native Engineering Paradigms. Styled in an authentic **Ocean and Slate** color palette with high-density technical curation.
 
 🌐 **Live Portal:** [https://nishanth-rd.github.io/research/](https://nishanth-rd.github.io/research/)
 
