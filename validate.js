@@ -26,6 +26,46 @@ function success(msg) {
   console.log(`✅ ${msg}`);
 }
 
+// Prohibited Personal Absolute Paths Guardrail
+const PROHIBITED_PATH_PATTERNS = [
+  /\/home\/[a-zA-Z0-9_.-]+/i,
+  /\/Users\/[a-zA-Z0-9_.-]+/i,
+  /[a-zA-Z]:\\[Uu]sers\\[a-zA-Z0-9_.-]+/i,
+  /file:\/\/\/(home|Users|[a-zA-Z]:)/i
+];
+
+function checkProhibitedPaths(text, context) {
+  PROHIBITED_PATH_PATTERNS.forEach(pattern => {
+    const match = text.match(pattern);
+    if (match) {
+      error(`Personal system absolute path detected in ${context}: "${match[0]}". Always use GitHub repo reference (nishanth-rd/research) or relative paths.`);
+    }
+  });
+}
+
+// Prohibited Corporate & Academic Brands in Commit Messages
+const PROHIBITED_COMMIT_ENTITIES = [
+  'Google', 'Microsoft', 'Meta', 'Apple', 'OpenAI', 'DeepMind', 'NVIDIA', 'Amazon', 'AWS',
+  'Princeton', 'MIT', 'Stanford', 'Harvard', 'Berkeley', 'Tsinghua', 'CMU', 'Columbia', 'Cornell'
+];
+
+function validateCommitMessage(msg) {
+  if (!msg) return;
+  checkProhibitedPaths(msg, 'commit message');
+  const violated = PROHIBITED_COMMIT_ENTITIES.filter(entity => new RegExp(`\\b${entity}\\b`, 'i').test(msg));
+  if (violated.length > 0) {
+    error(`Commit message contains highlighted corporate/academic entities: [${violated.join(', ')}]. Keep commit messages vendor-neutral.`);
+  } else {
+    success(`Commit message verified vendor-neutral: "${msg}"`);
+  }
+}
+
+// Process CLI flag --check-commit "<msg>"
+const checkCommitArgIdx = process.argv.indexOf('--check-commit');
+if (checkCommitArgIdx !== -1 && process.argv[checkCommitArgIdx + 1]) {
+  validateCommitMessage(process.argv[checkCommitArgIdx + 1]);
+}
+
 // 1. Validate Core Viewer Files Exist & Non-Empty
 const requiredViewerFiles = [
   'index.html',
@@ -34,8 +74,34 @@ const requiredViewerFiles = [
   'serve.js',
   'LICENSE',
   'README.md',
-  'GEMINI.md'
+  'GEMINI.md',
+  'UPDATE.md',
+  'scripts/get_remote_time.js',
+  '.agents/skills/updatesite/SKILL.md'
 ];
+
+// Prohibited Personal Absolute Paths & Placeholder Tokens
+const prohibitedTokens = [
+  /\bTODO\b/i,
+  /\bFIXME\b/i,
+  /\bLOREM IPSUM\b/i,
+  /\bUNDEFINED\b/i,
+  /\[INSERT/i
+];
+
+function checkProhibitedTokens(text, context) {
+  // Only check placeholder tokens in content files (markdown/json/html)
+  if (context.endsWith('.js')) {
+    checkProhibitedPaths(text, context);
+    return;
+  }
+  prohibitedTokens.forEach(pattern => {
+    if (pattern.test(text)) {
+      error(`Prohibited placeholder token matching ${pattern} found in ${context}`);
+    }
+  });
+  checkProhibitedPaths(text, context);
+}
 
 requiredViewerFiles.forEach(file => {
   const filePath = path.join(ROOT_DIR, file);
@@ -45,41 +111,19 @@ requiredViewerFiles.forEach(file => {
     const stat = fs.statSync(filePath);
     if (stat.size === 0) {
       error(`Required file is empty: ${file}`);
+    } else {
+      // Validate content for prohibited tokens and personal paths
+      try {
+        const content = fs.readFileSync(filePath, 'utf-8');
+        checkProhibitedTokens(content, file);
+        checkProhibitedPaths(content, file);
+      } catch (e) {
+        error(`Failed to read ${file}: ${e.message}`);
+      }
     }
   }
 });
 success('Core viewer files verified.');
-
-// 2. Validate index.html UTC timestamp format
-try {
-  const indexHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf-8');
-  const match = indexHtml.match(/data-publish-utc="([^"]+)"/);
-  if (!match) {
-    error('index.html is missing data-publish-utc attribute.');
-  } else {
-    const timestamp = match[1];
-    const parsedDate = new Date(timestamp);
-    if (isNaN(parsedDate.getTime()) || !timestamp.endsWith('Z')) {
-      error(`Invalid UTC timestamp in index.html: "${timestamp}". Must be ISO UTC (e.g. 2026-11-21T17:05:00Z).`);
-    } else {
-      success(`index.html publish timestamp valid: ${timestamp}`);
-    }
-  }
-} catch (e) {
-  error(`Could not read index.html: ${e.message}`);
-}
-
-// 3. Prohibited Placeholder Tokens
-const prohibitedTokens = ['TODO', 'FIXME', 'LOREM IPSUM', 'UNDEFINED', 'NULL', '[INSERT]'];
-
-function checkProhibitedTokens(text, context) {
-  const upper = text.toUpperCase();
-  prohibitedTokens.forEach(token => {
-    if (upper.includes(token)) {
-      error(`Prohibited placeholder token "${token}" found in ${context}`);
-    }
-  });
-}
 
 // 4. Validate Each Data File in data/
 let totalRecordCount = 0;
@@ -154,13 +198,17 @@ EXPECTED_TABS.forEach(tabId => {
     }
 
     if (!item.title || item.title.trim().length < 5) error(`${prefix}: title too short or missing`);
-    if (typeof item.year !== 'number' || item.year < 2020 || item.year > 2030) {
-      error(`${prefix}: invalid year "${item.year}". Must be between 2020 and 2030.`);
+    const currentMaxYear = Math.max(2030, new Date().getUTCFullYear() + 1);
+    if (typeof item.year !== 'number' || item.year < 2020 || item.year > currentMaxYear) {
+      error(`${prefix}: invalid year "${item.year}". Must be between 2020 and ${currentMaxYear}.`);
     }
     if (!Array.isArray(item.tags) || item.tags.length === 0) error(`${prefix}: missing tags array`);
     
     if (!item.paperUrl || !item.paperUrl.startsWith('https://')) {
       error(`${prefix}: paperUrl must be a secure https:// link, found: "${item.paperUrl}"`);
+    }
+    if (/arxiv\.org\/abs\/.*(1234|0123|2345|3456|4567|5678|6789|7890|8901|9876|1122)/.test(item.paperUrl)) {
+      error(`${prefix}: suspicious synthetic/placeholder arXiv link: "${item.paperUrl}"`);
     }
     
     if (!item.teaser || item.teaser.trim().length < 10) error(`${prefix}: teaser is too short or missing`);

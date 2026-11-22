@@ -14,6 +14,9 @@ The application separates the static user interface from content data to optimiz
 * `js/app.js` - Data loader, search filtering, and modal interaction logic.
 * `serve.js` - Zero-dependency local development server (`node serve.js`).
 * `validate.js` - Automated schema, content quality, and placeholder guardrail auditor.
+* `scripts/get_remote_time.js` - Multi-server atomic NTP & HTTPS remote time synchronizer.
+* `UPDATE.md` - Operational runbook for on-demand site updates and `/updatesite` protocol.
+* `.agents/skills/updatesite/SKILL.md` - Repository-scoped Antigravity trigger skill for `/updatesite`.
 * `data/ai.json` - Artificial Intelligence & Foundations research entries.
 * `data/edge.json` - Edge Computing & Micro-Inference research entries.
 * `data/transport.json` - Intelligent Transportation & Autonomous Mobility entries.
@@ -71,9 +74,21 @@ node validate.js
 *Never commit or push if `validate.js` fails.*
 
 ### 5. Commit and Synchronize
+**Vendor-Neutral Commit Policy:** Strictly forbid highlighting or naming any company or university names in git commit messages.
 ```bash
-git add . && git commit -m "feat(data): add <topic-or-paper-name>" && git push origin main
+node validate.js --check-commit "feat(data): update research catalogue and synchronize publish timestamp"
+git add . && git commit -m "feat(data): update research catalogue and synchronize publish timestamp" && git push origin main
 ```
+
+---
+
+## On-Demand Trigger Command: `/updatesite`
+When `/updatesite` is mentioned in chat while operating in `nishanth-rd/research` (callable as-needed at any time: tomorrow, weeks, months, or years ahead):
+1. **Remote Atomic Time:** Run `node scripts/get_remote_time.js` to query `time.cloudflare.com`, `time.google.com`, `time.aws.com`, or `pool.ntp.org` and update `data-publish-utc` in `index.html`.
+2. **Audit Existing Records:** Verify data across all 4 domain collections (`data/*.json`).
+3. **Gap & Sourcing Analysis:** Incorporate newly recognized top-tier publications without unnecessary paraphrasing of existing content.
+4. **Guardrail Audit:** Execute `node validate.js --check-commit "<msg>"`.
+5. **Neutral Commit & Push:** Commit with vendor-neutral description and push to `origin main` to trigger GitHub Actions deployment.
 
 ---
 
@@ -81,3 +96,4 @@ git add . && git commit -m "feat(data): add <topic-or-paper-name>" && git push o
 * Always provide direct public URLs (such as arXiv or official open access portals).
 * All descriptions must be original technical synthesis. Do not reproduce verbatim abstract text.
 * Macro industry trends must highlight broad market movements without naming individual private commercial firms.
+* Commit messages must never highlight corporate or academic institution names. Consult [UPDATE.md](UPDATE.md) for full operational procedures.

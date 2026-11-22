@@ -55,7 +55,9 @@ This verification also runs automatically as a CI quality gate in GitHub Actions
 This repository utilizes a modular data architecture:
 * Static viewer shell (`index.html`, `css/style.css`, `js/app.js`)
 * Segmented data collections (`data/ai.json`, `data/edge.json`, `data/transport.json`, `data/enterprise.json`)
-* Master execution context and update protocol: refer to [GEMINI.md](file:///home/user/d/n/gitws/research/GEMINI.md)
+* Master execution context and update protocol: refer to [GEMINI.md](GEMINI.md)
+* Complete on-demand site update runbook: refer to [UPDATE.md](UPDATE.md)
+* Mention `/updatesite` in chat while operating in this repository to trigger on-demand updates.
 
 ---
 
@@ -64,4 +66,4 @@ This repository utilizes a modular data architecture:
 Deployments to GitHub Pages are managed automatically via GitHub Actions upon pushing to the `main` branch.
 
 ## License
-Code licensed under permissive terms; research notes licensed under Creative Commons Attribution 4.0 International. See [LICENSE](file:///home/user/d/n/gitws/research/LICENSE) for details.
+Code licensed under permissive terms; research notes licensed under Creative Commons Attribution 4.0 International. See [LICENSE](LICENSE) for details.
