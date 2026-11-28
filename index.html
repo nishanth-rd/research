@@ -14,12 +14,12 @@
   <main class="reading-container">
     <!-- Header Section -->
     <header class="header-section">
-      <div class="version-badge" data-publish-utc="2026-11-22T05:45:00Z">
-        Published: 2026-11-22T05:45:00Z
+      <div class="version-badge" data-publish-utc="2026-11-28T06:05:15Z">
+        Published: 2026-11-28T06:05:15Z
       </div>
       <h1 class="site-title">Tech & AI Research Hub</h1>
       <p class="site-subtitle">
-        Curated research milestones, hardware architectures, and AI-driven development paradigms for researchers and working professionals.
+        Curated research milestones, hardware architectures, AI-driven development paradigms, and actively maintained open-source ML tooling.
       </p>
     </header>
 
@@ -44,6 +44,11 @@
         <span class="tab-tile-title">AI-Driven Engineering & Applied R&D Paradigms</span>
         <span class="tab-tile-desc">Spec-Driven Development, Agentic Swarms, Evals, Trending Roles</span>
       </button>
+
+      <button class="tab-tile tab-tile-wide" data-tab="repos" type="button">
+        <span class="tab-tile-title">Popular Open-Source Repos & ML Tools (10-Year Index)</span>
+        <span class="tab-tile-desc">Actively Maintained GitHub Frameworks, LLM Serving, Kernels, MLOps & Agent Tooling (2016–2026)</span>
+      </button>
     </nav>
 
     <!-- Real-Time Search Bar -->
@@ -52,13 +57,23 @@
         type="search" 
         id="search-input" 
         class="search-input" 
-        placeholder="Filter by keyword, topic, author, tag (e.g. BitNet, MLA, Radar, Spec-Driven)..."
-        aria-label="Filter research papers"
+        placeholder="Filter by keyword, topic, author, repo, tag (e.g. BitNet, MLA, PyTorch, vLLM, Spec-Driven)..."
+        aria-label="Filter research papers and repositories"
       >
     </div>
 
     <!-- Year Quick-Jump Filter Bar -->
     <div class="year-filter-bar" id="year-filter-bar" aria-label="Filter by Year">
+      <!-- Injected dynamically by app.js -->
+    </div>
+
+    <!-- Signal / Highlight Tag Filter Bar -->
+    <div class="signal-filter-bar" id="signal-filter-bar" aria-label="Filter by Ecosystem Signal">
+      <!-- Injected dynamically by app.js -->
+    </div>
+
+    <!-- Category Filter Bar (Repos & ML Tools Tab) -->
+    <div class="category-filter-bar" id="category-filter-bar" aria-label="Filter by Tool Category" style="display: none;">
       <!-- Injected dynamically by app.js -->
     </div>
 

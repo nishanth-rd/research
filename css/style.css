@@ -131,6 +131,10 @@ body {
   overflow: hidden;
 }
 
+.tab-tile-wide {
+  grid-column: 1 / -1;
+}
+
 .tab-tile:hover {
   background: var(--bg-card);
   border-color: rgba(56, 189, 248, 0.45);
@@ -192,7 +196,7 @@ body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 0.85rem;
   overflow-x: auto;
   padding-bottom: 0.35rem;
   scrollbar-width: thin;
@@ -222,6 +226,166 @@ body {
   color: var(--accent-blue);
   border-color: var(--accent-blue);
   font-weight: 600;
+}
+
+/* Signal & Category Filter Bars */
+.signal-filter-bar,
+.category-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.signal-filter-bar {
+  margin-bottom: 1.5rem;
+}
+
+.filter-bar-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-right: 0.25rem;
+}
+
+.signal-pill,
+.category-pill {
+  background: rgba(15, 26, 46, 0.85);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.32rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.signal-pill:hover,
+.category-pill:hover {
+  background: var(--bg-card);
+  color: #ffffff;
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.signal-pill.active {
+  background: rgba(20, 184, 166, 0.16);
+  color: #2dd4bf;
+  border-color: rgba(20, 184, 166, 0.55);
+  font-weight: 600;
+}
+
+.signal-pill[data-signal="top-researchers"].active {
+  background: rgba(99, 102, 241, 0.18);
+  color: #a5b4fc;
+  border-color: rgba(129, 140, 248, 0.6);
+}
+
+.signal-pill[data-signal="industry-dev-attention"].active {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.signal-pill[data-signal="all"].active,
+.category-pill.active {
+  background: rgba(14, 165, 233, 0.18);
+  color: var(--accent-blue);
+  border-color: var(--accent-blue);
+  font-weight: 600;
+}
+
+/* Signal Badges inside Cards */
+.signal-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.signal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+}
+
+.signal-badge--opensource {
+  background: rgba(20, 184, 166, 0.12);
+  color: #2dd4bf;
+  border: 1px solid rgba(20, 184, 166, 0.3);
+}
+
+.signal-badge--researchers {
+  background: rgba(99, 102, 241, 0.14);
+  color: #a5b4fc;
+  border: 1px solid rgba(129, 140, 248, 0.35);
+}
+
+.signal-badge--attention {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.32);
+}
+
+/* Repos & Tools Grouped Layout */
+.repos-category-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: -0.75rem 0 1.15rem 0;
+}
+
+.repos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 720px) {
+  .repos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.2rem;
+}
+
+.repo-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
+}
+
+.repo-slug-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--accent-blue);
+  background: rgba(14, 165, 233, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 0.12rem 0.5rem;
+  border-radius: 5px;
+}
+
+.repo-status-badge {
+  font-size: 0.72rem;
+  color: #2dd4bf;
+  background: rgba(20, 184, 166, 0.12);
+  border: 1px solid rgba(20, 184, 166, 0.28);
+  padding: 0.12rem 0.48rem;
+  border-radius: 9999px;
 }
 
 /* Macro Trends Hero Card */
@@ -410,6 +574,15 @@ body {
   color: #cbd5e1;
   padding: 0.15rem 0.5rem;
   border-radius: 4px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.tag-pill:hover {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #ffffff;
 }
 
 .tile-link-out {

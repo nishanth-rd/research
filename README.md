@@ -12,6 +12,7 @@ A minimalist knowledge portal tracking advancements in Artificial Intelligence, 
 2. **Edge Computing & Micro-Inference:** Sub-1-bit quantization, on-die SRAM optimization, micro-NPUs, and KV cache pruning.
 3. **Intelligent Transportation & Autonomous Mobility:** End-to-end autonomous perception, 4D millimeter-wave radar fusion, and C-V2X vehicle systems.
 4. **AI-Driven Engineering & Applied R&D Paradigms:** Spec-Driven Development (SDD), agentic swarms, evaluation-driven benchmarking, and trending engineering specializations.
+5. **Popular Open-Source Repos & ML Tools (10-Year Index):** Actively maintained GitHub frameworks, LLM serving engines, GPU kernels, MLOps platforms, and agent tooling (2016–2026).
 
 ---
 
@@ -54,7 +55,7 @@ This verification also runs automatically as a CI quality gate in GitHub Actions
 
 This repository utilizes a modular data architecture:
 * Static viewer shell (`index.html`, `css/style.css`, `js/app.js`)
-* Segmented data collections (`data/ai.json`, `data/edge.json`, `data/transport.json`, `data/enterprise.json`)
+* Segmented data collections (`data/ai.json`, `data/edge.json`, `data/transport.json`, `data/enterprise.json`, `data/repos.json`)
 * Master execution context and update protocol: refer to [GEMINI.md](GEMINI.md)
 * Complete on-demand site update runbook: refer to [UPDATE.md](UPDATE.md)
 * Mention `/updatesite` in chat while operating in this repository to trigger on-demand updates.

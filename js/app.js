@@ -3,12 +3,16 @@ let currentTab = 'ai';
 const cache = {};
 let currentSearch = '';
 let selectedYear = 'all';
+let selectedSignal = 'all';
+let selectedCategory = 'all';
 
 // DOM Elements
 const contentContainer = document.getElementById('content-container');
 const tabButtons = document.querySelectorAll('.tab-tile');
 const searchInput = document.getElementById('search-input');
 const yearFilterBar = document.getElementById('year-filter-bar');
+const signalFilterBar = document.getElementById('signal-filter-bar');
+const categoryFilterBar = document.getElementById('category-filter-bar');
 const modalOverlay = document.getElementById('modal-overlay');
 const modalCloseBtn = document.getElementById('modal-close-btn');
 const modalTitle = document.getElementById('modal-title');
@@ -22,8 +26,17 @@ const TABS = {
   ai: { file: './data/ai.json' },
   edge: { file: './data/edge.json' },
   transport: { file: './data/transport.json' },
-  enterprise: { file: './data/enterprise.json' }
+  enterprise: { file: './data/enterprise.json' },
+  repos: { file: './data/repos.json' }
 };
+
+// Cross-Tab Signal Filter Definitions
+const SIGNAL_FILTERS = [
+  { id: 'all', label: 'All Highlights' },
+  { id: 'opensource-model', label: 'Open-Source Model' },
+  { id: 'top-researchers', label: "Top Researchers' Pick" },
+  { id: 'industry-dev-attention', label: 'Most Dev & Industry Attention' }
+];
 
 // Initialize App
 document.addEventListener('DOMContentLoaded', () => {
@@ -43,6 +56,8 @@ function setupEventListeners() {
 
       currentTab = tabId;
       currentSearch = '';
+      selectedSignal = 'all';
+      selectedCategory = 'all';
       if (searchInput) searchInput.value = '';
       loadTab(currentTab);
     });
@@ -52,6 +67,8 @@ function setupEventListeners() {
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
       currentSearch = e.target.value.toLowerCase().trim();
+      renderSignalPills();
+      if (currentTab === 'repos') renderCategoryPills();
       renderCurrentTab();
     });
   }
@@ -74,6 +91,37 @@ function setupEventListeners() {
   });
 }
 
+function getTabItems(data) {
+  if (!data) return [];
+  return (data.papers || []).concat(data.paradigms || []).concat(data.repos || []);
+}
+
+function matchesSearch(item) {
+  if (!currentSearch) return true;
+  const matchTitle = (item.title || '').toLowerCase().includes(currentSearch);
+  const matchTeaser = (item.teaser || '').toLowerCase().includes(currentSearch);
+  const matchTags = (item.tags || []).some(t => t.toLowerCase().includes(currentSearch));
+  const matchAuthors = (item.authors || '').toLowerCase().includes(currentSearch);
+  const matchSlug = (item.repoSlug || '').toLowerCase().includes(currentSearch);
+  const matchYear = String(item.year || '').includes(currentSearch);
+  return matchTitle || matchTeaser || matchTags || matchAuthors || matchSlug || matchYear;
+}
+
+function matchesSignal(item, signalId = selectedSignal) {
+  if (signalId === 'all') return true;
+  return Array.isArray(item.signals) && item.signals.includes(signalId);
+}
+
+function matchesYear(item) {
+  if (selectedYear === 'all') return true;
+  return String(item.year) === selectedYear;
+}
+
+function matchesCategory(item) {
+  if (selectedCategory === 'all') return true;
+  return item.category === selectedCategory;
+}
+
 // Fetch and Cache Tab Data
 async function loadTab(tabId) {
   contentContainer.innerHTML = '<div style="text-align:center; padding: 3rem; color: #94a3b8;">Loading research insights...</div>';
@@ -84,12 +132,16 @@ async function loadTab(tabId) {
       if (!response.ok) throw new Error(`HTTP error ${response.status}`);
       cache[tabId] = await response.json();
     }
-    const items = (cache[tabId].papers || []).concat(cache[tabId].paradigms || []);
+    const items = getTabItems(cache[tabId]);
     const availableYears = [...new Set(items.map(p => p.year))].sort((a, b) => b - a);
-    // Default to the latest year available in this tab
-    selectedYear = availableYears.length > 0 ? String(availableYears[0]) : 'all';
+    // Default to All Years on the 10-year Repos & Tools tab, or latest year on research tabs
+    selectedYear = tabId === 'repos'
+      ? 'all'
+      : (availableYears.length > 0 ? String(availableYears[0]) : 'all');
 
     renderYearPills();
+    renderSignalPills();
+    renderCategoryPills();
     renderCurrentTab();
   } catch (error) {
     console.error('Failed to load tab data:', error);
@@ -108,7 +160,7 @@ function renderYearPills() {
   const data = cache[currentTab];
   if (!data) return;
 
-  const items = (data.papers || []).concat(data.paradigms || []);
+  const items = getTabItems(data);
   const availableYears = [...new Set(items.map(p => p.year))].sort((a, b) => b - a);
 
   let pillsHtml = `
@@ -128,12 +180,91 @@ function renderYearPills() {
 
   yearFilterBar.innerHTML = pillsHtml;
 
-  // Add click listener to pills
   yearFilterBar.querySelectorAll('.year-pill').forEach(pill => {
     pill.addEventListener('click', () => {
       selectedYear = pill.getAttribute('data-year');
       yearFilterBar.querySelectorAll('.year-pill').forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
+      renderSignalPills();
+      if (currentTab === 'repos') renderCategoryPills();
+      renderCurrentTab();
+    });
+  });
+}
+
+// Render Cross-Tab Signal Filter Bar
+function renderSignalPills() {
+  if (!signalFilterBar) return;
+  const data = cache[currentTab];
+  if (!data) return;
+
+  const baseItems = getTabItems(data).filter(item =>
+    matchesYear(item) && matchesCategory(item) && matchesSearch(item)
+  );
+
+  let html = '<span class="filter-bar-label">Focus:</span>';
+  SIGNAL_FILTERS.forEach(sig => {
+    const count = sig.id === 'all'
+      ? baseItems.length
+      : baseItems.filter(item => matchesSignal(item, sig.id)).length;
+    html += `
+      <button class="signal-pill ${selectedSignal === sig.id ? 'active' : ''}" data-signal="${sig.id}" type="button">
+        ${escapeHtml(sig.label)} (${count})
+      </button>
+    `;
+  });
+
+  signalFilterBar.innerHTML = html;
+
+  signalFilterBar.querySelectorAll('.signal-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      selectedSignal = pill.getAttribute('data-signal');
+      signalFilterBar.querySelectorAll('.signal-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      if (currentTab === 'repos') renderCategoryPills();
+      renderCurrentTab();
+    });
+  });
+}
+
+// Render Category Filter Bar (Repos & ML Tools Tab)
+function renderCategoryPills() {
+  if (!categoryFilterBar) return;
+  const data = cache[currentTab];
+  if (!data || currentTab !== 'repos' || !Array.isArray(data.categories)) {
+    categoryFilterBar.style.display = 'none';
+    categoryFilterBar.innerHTML = '';
+    return;
+  }
+
+  categoryFilterBar.style.display = 'flex';
+  const baseItems = getTabItems(data).filter(item =>
+    matchesYear(item) && matchesSignal(item) && matchesSearch(item)
+  );
+
+  let html = `<span class="filter-bar-label">Group:</span>
+    <button class="category-pill ${selectedCategory === 'all' ? 'active' : ''}" data-category="all" type="button">
+      All Categories (${baseItems.length})
+    </button>
+  `;
+
+  data.categories.forEach(cat => {
+    const count = baseItems.filter(item => item.category === cat.id).length;
+    html += `
+      <button class="category-pill ${selectedCategory === cat.id ? 'active' : ''}" data-category="${escapeHtml(cat.id)}" type="button">
+        ${escapeHtml(cat.title)} (${count})
+      </button>
+    `;
+  });
+
+  categoryFilterBar.innerHTML = html;
+
+  categoryFilterBar.querySelectorAll('.category-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      selectedCategory = pill.getAttribute('data-category');
+      categoryFilterBar.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      renderSignalPills();
       renderCurrentTab();
     });
   });
@@ -146,6 +277,8 @@ function renderCurrentTab() {
 
   if (currentTab === 'enterprise') {
     renderEnterpriseTab(data);
+  } else if (currentTab === 'repos') {
+    renderReposTab(data);
   } else {
     renderStandardResearchTab(data);
   }
@@ -154,39 +287,30 @@ function renderCurrentTab() {
 // Render Standard Tabs (AI, Edge, Transport)
 function renderStandardResearchTab(data) {
   let html = '';
-  const items = (data.papers || []).concat(data.paradigms || []);
+  const items = getTabItems(data);
   const availableYears = [...new Set(items.map(p => p.year))].sort((a, b) => b - a);
   const latestYearStr = availableYears.length > 0 ? String(availableYears[0]) : '';
 
-  // 1. Render Macro Trends Card (if no search or search matches, and on 'all' or latest year)
-  if (data.macroTrends && (selectedYear === 'all' || selectedYear === latestYearStr) && (!currentSearch || 'macro trends industry capital investment'.includes(currentSearch))) {
+  if (
+    data.macroTrends &&
+    (selectedYear === 'all' || selectedYear === latestYearStr) &&
+    selectedSignal === 'all' &&
+    (!currentSearch || 'macro trends industry capital investment'.includes(currentSearch))
+  ) {
     html += renderMacroTrendsCard(data.macroTrends);
   }
 
-  // 2. Filter and Group Papers by Year & Search
-  const filteredPapers = (data.papers || []).filter(p => {
-    // Year filter
-    if (selectedYear !== 'all' && String(p.year) !== selectedYear) {
-      return false;
-    }
-    // Search query filter
-    if (!currentSearch) return true;
-    const matchTitle = p.title.toLowerCase().includes(currentSearch);
-    const matchTeaser = p.teaser.toLowerCase().includes(currentSearch);
-    const matchTags = p.tags.some(t => t.toLowerCase().includes(currentSearch));
-    const matchAuthors = p.authors.toLowerCase().includes(currentSearch);
-    const matchYear = String(p.year).includes(currentSearch);
-    return matchTitle || matchTeaser || matchTags || matchAuthors || matchYear;
-  });
+  const filteredPapers = (data.papers || []).filter(p =>
+    matchesYear(p) && matchesSignal(p) && matchesSearch(p)
+  );
 
   if (filteredPapers.length === 0) {
-    html += '<div style="text-align:center; padding: 3rem 1rem; color: #64748b;">No research articles match your search or year filter.</div>';
+    html += '<div style="text-align:center; padding: 3rem 1rem; color: #64748b;">No research articles match your active filters or search query.</div>';
     contentContainer.innerHTML = html;
     attachCardListeners(data);
     return;
   }
 
-  // Group papers by Year in descending order
   const years = [...new Set(filteredPapers.map(p => p.year))].sort((a, b) => b - a);
 
   years.forEach(year => {
@@ -211,17 +335,20 @@ function renderStandardResearchTab(data) {
 // Render Special Tab 4 (AI-Driven Engineering & Applied R&D)
 function renderEnterpriseTab(data) {
   let html = '';
-  const items = (data.papers || []).concat(data.paradigms || []);
+  const items = getTabItems(data);
   const availableYears = [...new Set(items.map(p => p.year))].sort((a, b) => b - a);
   const latestYearStr = availableYears.length > 0 ? String(availableYears[0]) : '';
 
-  // 1. Macro Trends Card
-  if (data.macroTrends && (selectedYear === 'all' || selectedYear === latestYearStr) && (!currentSearch || 'macro trends industry enterprise r&d'.includes(currentSearch))) {
+  if (
+    data.macroTrends &&
+    (selectedYear === 'all' || selectedYear === latestYearStr) &&
+    selectedSignal === 'all' &&
+    (!currentSearch || 'macro trends industry enterprise r&d'.includes(currentSearch))
+  ) {
     html += renderMacroTrendsCard(data.macroTrends);
   }
 
-  // 2. Textual Pipeline Diagram (show on 'all' or latest year, and no search query)
-  if (data.pipelineDiagram && (selectedYear === 'all' || selectedYear === latestYearStr) && !currentSearch) {
+  if (data.pipelineDiagram && (selectedYear === 'all' || selectedYear === latestYearStr) && selectedSignal === 'all' && !currentSearch) {
     html += `
       <div class="diagram-container">
         <div class="diagram-title">${escapeHtml(data.pipelineDiagram.title)}</div>
@@ -231,17 +358,9 @@ function renderEnterpriseTab(data) {
     `;
   }
 
-  // 3. Practitioner Paradigms
-  const filteredParadigms = (data.paradigms || []).filter(p => {
-    if (selectedYear !== 'all' && String(p.year) !== selectedYear) {
-      return false;
-    }
-    if (!currentSearch) return true;
-    const matchTitle = p.title.toLowerCase().includes(currentSearch);
-    const matchTeaser = p.teaser.toLowerCase().includes(currentSearch);
-    const matchTags = p.tags.some(t => t.toLowerCase().includes(currentSearch));
-    return matchTitle || matchTeaser || matchTags;
-  });
+  const filteredParadigms = (data.paradigms || []).filter(p =>
+    matchesYear(p) && matchesSignal(p) && matchesSearch(p)
+  );
 
   if (filteredParadigms.length > 0) {
     const years = [...new Set(filteredParadigms.map(p => p.year))].sort((a, b) => b - a);
@@ -259,10 +378,11 @@ function renderEnterpriseTab(data) {
         </section>
       `;
     });
+  } else {
+    html += '<div style="text-align:center; padding: 2.5rem 1rem; color: #64748b;">No engineering paradigms match your active filters or search query.</div>';
   }
 
-  // 4. Trending Roles in Enterprise R&D
-  if (data.trendingRoles && (selectedYear === 'all' || selectedYear === latestYearStr) && !currentSearch) {
+  if (data.trendingRoles && (selectedYear === 'all' || selectedYear === latestYearStr) && selectedSignal === 'all' && !currentSearch) {
     html += `
       <section class="year-section">
         <h3 class="year-heading">High-Impact Technical Roles in Industry R&D</h3>
@@ -281,8 +401,7 @@ function renderEnterpriseTab(data) {
     `;
   }
 
-  // 5. Emerging Industry Standards
-  if (data.emergingStandards && (selectedYear === 'all' || selectedYear === latestYearStr) && !currentSearch) {
+  if (data.emergingStandards && (selectedYear === 'all' || selectedYear === latestYearStr) && selectedSignal === 'all' && !currentSearch) {
     html += `
       <section class="year-section">
         <h3 class="year-heading">Emerging Open Standards Shaping the Next Era</h3>
@@ -298,6 +417,55 @@ function renderEnterpriseTab(data) {
       </section>
     `;
   }
+
+  contentContainer.innerHTML = html;
+  attachCardListeners(data);
+}
+
+// Render Tab 5: Popular Open-Source Repos & ML Tools (Grouped by Category)
+function renderReposTab(data) {
+  let html = '';
+
+  if (
+    data.macroTrends &&
+    selectedCategory === 'all' &&
+    selectedSignal === 'all' &&
+    (!currentSearch || 'macro trends open source github ecosystem'.includes(currentSearch))
+  ) {
+    html += renderMacroTrendsCard(data.macroTrends);
+  }
+
+  const filteredRepos = (data.repos || []).filter(r =>
+    matchesYear(r) && matchesSignal(r) && matchesCategory(r) && matchesSearch(r)
+  );
+
+  if (filteredRepos.length === 0) {
+    html += '<div style="text-align:center; padding: 3rem 1rem; color: #64748b;">No open-source repositories or ML tools match your active filters.</div>';
+    contentContainer.innerHTML = html;
+    attachCardListeners(data);
+    return;
+  }
+
+  const categories = Array.isArray(data.categories) ? data.categories : [];
+  categories.forEach(cat => {
+    const catRepos = filteredRepos
+      .filter(r => r.category === cat.id)
+      .sort((a, b) => (b.year - a.year));
+    if (catRepos.length === 0) return;
+
+    html += `
+      <section class="year-section" id="cat-${escapeHtml(cat.id)}">
+        <h3 class="year-heading">
+          <span>${escapeHtml(cat.title)}</span>
+          <span class="year-count-badge">${catRepos.length}</span>
+        </h3>
+        <p class="repos-category-desc">${escapeHtml(cat.description)}</p>
+        <div class="repos-grid">
+          ${catRepos.map(repo => renderRepoTile(repo)).join('')}
+        </div>
+      </section>
+    `;
+  });
 
   contentContainer.innerHTML = html;
   attachCardListeners(data);
@@ -320,10 +488,27 @@ function renderMacroTrendsCard(trends) {
   `;
 }
 
+function renderSignalBadges(item) {
+  if (!Array.isArray(item.signals) || item.signals.length === 0) return '';
+  const badges = item.signals.map(sig => {
+    if (sig === 'opensource-model') {
+      return '<span class="signal-badge signal-badge--opensource">Open-Source Model</span>';
+    }
+    if (sig === 'top-researchers') {
+      return '<span class="signal-badge signal-badge--researchers">Top Researchers\' Pick</span>';
+    }
+    if (sig === 'industry-dev-attention') {
+      return '<span class="signal-badge signal-badge--attention">Dev & Industry Attention</span>';
+    }
+    return '';
+  }).join('');
+  return `<div class="signal-badges-row">${badges}</div>`;
+}
+
 // Render Article / Paradigm Tile
 function renderArticleTile(item) {
-  const badgeHtml = item.isRecommended 
-    ? `<span class="badge-recommended">★ Recommended by AI</span>` 
+  const badgeHtml = item.isRecommended
+    ? `<span class="badge-recommended">★ Recommended by AI</span>`
     : '';
 
   return `
@@ -332,11 +517,12 @@ function renderArticleTile(item) {
         <h4 class="article-title">${escapeHtml(item.title)}</h4>
         ${badgeHtml}
       </div>
+      ${renderSignalBadges(item)}
       <div class="article-authors">${escapeHtml(item.authors || '')}</div>
       <p class="article-teaser">${escapeHtml(item.teaser)}</p>
       <div class="article-footer">
         <div class="tags-list">
-          ${item.tags.map(t => `<span class="tag-pill">${escapeHtml(t)}</span>`).join('')}
+          ${item.tags.map(t => `<span class="tag-pill" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</span>`).join('')}
         </div>
         <a href="${escapeHtml(item.paperUrl)}" class="tile-link-out" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">
           View Primary Paper &nearr;
@@ -346,9 +532,41 @@ function renderArticleTile(item) {
   `;
 }
 
-// Attach Event Listeners to Cards
+// Render Repository / Tool Tile
+function renderRepoTile(item) {
+  const badgeHtml = item.isRecommended
+    ? `<span class="badge-recommended">★ Core Essential</span>`
+    : '';
+
+  return `
+    <div class="article-tile repo-card" data-item-id="${escapeHtml(item.id)}">
+      <div>
+        <div class="article-tile-header">
+          <h4 class="article-title">${escapeHtml(item.title)}</h4>
+          ${badgeHtml}
+        </div>
+        <div class="repo-meta-row">
+          <span class="repo-slug-badge">${escapeHtml(item.repoSlug)}</span>
+          <span class="repo-status-badge">${escapeHtml(String(item.year))}–2026 • Active</span>
+        </div>
+        ${renderSignalBadges(item)}
+        <div class="article-authors">${escapeHtml(item.authors || '')}</div>
+        <p class="article-teaser">${escapeHtml(item.teaser)}</p>
+      </div>
+      <div class="article-footer">
+        <div class="tags-list">
+          ${item.tags.map(t => `<span class="tag-pill" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</span>`).join('')}
+        </div>
+        <a href="${escapeHtml(item.paperUrl)}" class="tile-link-out" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">
+          Open GitHub Repo &nearr;
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+// Attach Event Listeners to Cards & Clickable Tag Pills
 function attachCardListeners(data) {
-  // 1. Macro Trends Click
   const macroCard = contentContainer.querySelector('[data-action="macro-trends"]');
   if (macroCard && data.macroTrends) {
     macroCard.addEventListener('click', () => {
@@ -356,13 +574,26 @@ function attachCardListeners(data) {
     });
   }
 
-  // 2. Article Tiles Click
   const tiles = contentContainer.querySelectorAll('.article-tile');
   tiles.forEach(tile => {
     tile.addEventListener('click', () => {
       const id = tile.getAttribute('data-item-id');
-      const item = (data.papers || []).find(p => p.id === id) || (data.paradigms || []).find(p => p.id === id);
+      const item = getTabItems(data).find(p => p.id === id);
       if (item) openPaperModal(item);
+    });
+  });
+
+  contentContainer.querySelectorAll('.tag-pill[data-tag]').forEach(pill => {
+    pill.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const tag = pill.getAttribute('data-tag');
+      if (searchInput && tag) {
+        searchInput.value = tag;
+        currentSearch = tag.toLowerCase();
+        renderSignalPills();
+        if (currentTab === 'repos') renderCategoryPills();
+        renderCurrentTab();
+      }
     });
   });
 }
@@ -371,12 +602,10 @@ function attachCardListeners(data) {
 function openMacroTrendsModal(trends) {
   modalTitle.textContent = trends.title;
   modalMeta.textContent = `Capital Allocation Horizon: ${trends.timeframe}`;
-  
-  // Show Red Warning Box
+
   modalWarningBox.style.display = 'block';
   modalWarningBox.textContent = trends.disclaimer;
 
-  // Render Bullet Points
   modalPointsList.innerHTML = trends.points.map(pt => `
     <li class="modal-point-item">${escapeHtml(pt)}</li>
   `).join('');
@@ -385,17 +614,15 @@ function openMacroTrendsModal(trends) {
   modalOverlay.classList.add('active');
 }
 
-// Open Standard Paper Modal
+// Open Standard Paper or Repo Modal
 function openPaperModal(item) {
   modalTitle.textContent = item.title;
-  modalMeta.textContent = `${item.year} • ${item.authors || ''}`;
+  const metaSuffix = item.repoSlug ? ` • ${item.repoSlug}` : '';
+  modalMeta.textContent = `${item.year} • ${item.authors || ''}${metaSuffix}`;
 
-  // Hide Red Warning Box for standard papers
   modalWarningBox.style.display = 'none';
 
-  // Render Bullet Points
   modalPointsList.innerHTML = item.summaryPoints.map(pt => {
-    // Bold the label prefix if present (e.g. "Core Novelty:")
     const parts = pt.split(': ');
     if (parts.length > 1) {
       return `<li class="modal-point-item"><strong>${escapeHtml(parts[0])}:</strong> ${escapeHtml(parts.slice(1).join(': '))}</li>`;
@@ -403,11 +630,12 @@ function openPaperModal(item) {
     return `<li class="modal-point-item">${escapeHtml(pt)}</li>`;
   }).join('');
 
-  // Paper Link
   if (item.paperUrl) {
     modalPaperLink.style.display = 'inline-flex';
     modalPaperLink.href = item.paperUrl;
-    modalPaperLink.textContent = 'Read Original Paper / Documentation ↗';
+    modalPaperLink.textContent = item.repoSlug
+      ? 'Open Source Repository ↗'
+      : 'Read Original Paper / Documentation ↗';
   } else {
     modalPaperLink.style.display = 'none';
   }

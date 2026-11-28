@@ -1,0 +1,644 @@
+{
+  "tabId": "repos",
+  "tabTitle": "Popular Open-Source Repos & ML Tools (10-Year Index)",
+  "macroTrends": {
+    "title": "10-Year Open-Source ML Toolchain Evolution (2016–2026)",
+    "timeframe": "Actively Maintained Core Stack (2016–2026)",
+    "disclaimer": "⚠️ Notice: AI-Generated synthesis curating actively maintained open-source repositories regularly used by ML researchers, scientists, and engineers. Verify licensing and release compatibility independently.",
+    "points": [
+      "Durable Foundations (2016–2019): Core array and tensor frameworks such as PyTorch, JAX, Keras, scikit-learn, and Ray remain actively updated in 2026, serving as the bedrock for both research prototyping and large-scale distributed training.",
+      "Serving & Local Runtime Boom (2023–2026): Production inference engines (vLLM, SGLang, TensorRT-LLM) and local edge runtimes (llama.cpp, Ollama, MLX) became essential infrastructure for deploying frontier open-weight models efficiently.",
+      "Kernel & Fine-Tuning Acceleration: Systems tools like Triton, FlashAttention, PEFT, bitsandbytes, and Unsloth unlocked custom GPU performance and low-VRAM adaptation for researchers and individual engineers alike.",
+      "Agentic Orchestration & Eval Standardization: Modern ML engineering teams standardize on reproducible evaluation harnesses (lm-evaluation-harness), unified model proxies (LiteLLM), stateful agent graphs (LangGraph), and terminal coding tools (Aider, OpenHands).",
+      "Lifecycle & Observability: Experiment tracking and artifact pipelines (Weights & Biases, MLflow, DVC, Optuna) bridge rapid academic experimentation with auditable production governance."
+    ]
+  },
+  "categories": [
+    {
+      "id": "core-frameworks",
+      "title": "Core Deep Learning & Array Frameworks",
+      "description": "Foundational tensor engines, numerical autodiff libraries, and classical ML toolkits actively maintained across the 2016–2026 decade."
+    },
+    {
+      "id": "serving-inference",
+      "title": "High-Throughput LLM Serving & Local Inference",
+      "description": "Production serving engines and local C++/Apple Silicon runtimes used daily to deploy open-weight foundation models."
+    },
+    {
+      "id": "kernels-training",
+      "title": "GPU Kernels, Distributed Training & Fine-Tuning",
+      "description": "Low-level compilers, IO-aware attention, quantization libraries, and memory-efficient adaptation frameworks."
+    },
+    {
+      "id": "model-hubs-multimodal",
+      "title": "Model Hubs, Vision & Diffusion Ecosystems",
+      "description": "Unified model architecture libraries, dataset loaders, computer vision toolkits, and node-based generative pipelines."
+    },
+    {
+      "id": "agents-evals",
+      "title": "Agentic Frameworks, RAG & Evaluation Harnesses",
+      "description": "Stateful orchestration graphs, retrieval frameworks, unified API gateways, and standardized benchmark runners."
+    },
+    {
+      "id": "mlops-distributed",
+      "title": "Distributed Compute, Experiment Tracking & MLOps",
+      "description": "Cluster orchestration, hyperparameter tuning, experiment observability, and reproducible data/model versioning."
+    }
+  ],
+  "repos": [
+    {
+      "id": "repo-pytorch",
+      "year": 2016,
+      "category": "core-frameworks",
+      "repoSlug": "pytorch/pytorch",
+      "title": "PyTorch",
+      "authors": "PyTorch Foundation & Open-Source Contributors",
+      "tags": ["Deep Learning", "Tensors", "torch.compile", "Python/C++"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/pytorch/pytorch",
+      "isRecommended": true,
+      "teaser": "The universal dynamic-graph deep learning framework powering frontier AI research, torch.compile optimization, and large-scale training.",
+      "summaryPoints": [
+        "Plain-English Overview: PyTorch is the primary coding framework used by ML researchers and engineers worldwide to build, train, and deploy neural networks in Python.",
+        "Core Capabilities: Combines eager Pythonic execution with torch.compile graph capture, distributed FSDP2 training, and hardware backends across CUDA, ROCm, and MPS.",
+        "Why Researchers & Engineers Rely On It: Virtually every new frontier architecture paper releases reference implementations in PyTorch first, backed by continuous Linux Foundation governance."
+      ]
+    },
+    {
+      "id": "repo-scikit-learn",
+      "year": 2016,
+      "category": "core-frameworks",
+      "repoSlug": "scikit-learn/scikit-learn",
+      "title": "scikit-learn",
+      "authors": "scikit-learn Maintainers & Scientific Python Community",
+      "tags": ["Classical ML", "Tabular Data", "Preprocessing", "Python"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/scikit-learn/scikit-learn",
+      "isRecommended": true,
+      "teaser": "The enduring gold-standard Python library for tabular machine learning, statistical baselines, feature pipelines, and evaluation metrics.",
+      "summaryPoints": [
+        "Plain-English Overview: Before reaching for heavy neural networks, data scientists and engineers rely on scikit-learn for fast regression, classification, clustering, and preprocessing.",
+        "Core Capabilities: Offers consistent estimator APIs, cross-validation utilities, gradient-boosted trees, and Array API compatibility across CPU and GPU backends.",
+        "Why Researchers & Engineers Rely On It: Actively maintained for well over a decade with rigorous numerical stability, clean documentation, and zero-surprise production baselines."
+      ]
+    },
+    {
+      "id": "repo-keras",
+      "year": 2016,
+      "category": "core-frameworks",
+      "repoSlug": "keras-team/keras",
+      "title": "Keras 3 (Multi-Backend Deep Learning)",
+      "authors": "Keras Team & Contributors",
+      "tags": ["Multi-Backend", "JAX/PyTorch/TF", "KerasHub", "Python"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/keras-team/keras",
+      "isRecommended": false,
+      "teaser": "High-level neural network API supporting seamless execution across JAX, TensorFlow, and PyTorch backends.",
+      "summaryPoints": [
+        "Plain-English Overview: Lets ML engineers write a model definition once and run it interchangeably on JAX, PyTorch, or TensorFlow depending on hardware needs.",
+        "Core Capabilities: Provides ergonomic layer abstractions, KerasHub pretrained models, LoRA fine-tuning workflows, and distributed model parallelism.",
+        "Why Researchers & Engineers Rely On It: Regularly updated for multi-backend portability, allowing teams to switch accelerators without rewriting model code."
+      ]
+    },
+    {
+      "id": "repo-jax",
+      "year": 2018,
+      "category": "core-frameworks",
+      "repoSlug": "jax-ml/jax",
+      "title": "JAX",
+      "authors": "JAX Contributors",
+      "tags": ["Autodiff", "XLA", "TPU/GPU", "Functional ML"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/jax-ml/jax",
+      "isRecommended": true,
+      "teaser": "Composable NumPy-style function transformations (grad, jit, vmap, shard_map) compiled via XLA for frontier research on GPUs and TPUs.",
+      "summaryPoints": [
+        "Plain-English Overview: JAX turns pure Python and NumPy math into ultra-fast compiled accelerator kernels with automatic differentiation and effortless multi-chip sharding.",
+        "Core Capabilities: Supports composable grad, jit, and vmap transforms alongside native SPMD tensor sharding for massive foundation model training and scientific computing.",
+        "Why Researchers & Engineers Rely On It: Heavily favored by reinforcement learning, physics-informed ML, and frontier scaling labs pushing TPU and multi-GPU clusters."
+      ]
+    },
+    {
+      "id": "repo-pytorch-lightning",
+      "year": 2019,
+      "category": "core-frameworks",
+      "repoSlug": "Lightning-AI/pytorch-lightning",
+      "title": "PyTorch Lightning",
+      "authors": "Lightning AI & Contributors",
+      "tags": ["Training Loop", "Distributed", "Mixed Precision", "PyTorch"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/Lightning-AI/pytorch-lightning",
+      "isRecommended": false,
+      "teaser": "Structured PyTorch training framework eliminating boilerplate for multi-GPU DDP/FSDP, precision scaling, and reproducible research.",
+      "summaryPoints": [
+        "Plain-English Overview: Separates scientific model logic from distributed systems plumbing so researchers don't rewrite checkpointing, logging, and multi-GPU loops.",
+        "Core Capabilities: Integrates Fabric and LightningModule abstractions with native FSDP, DeepSpeed, mixed precision, and automated callback hooks.",
+        "Why Researchers & Engineers Rely On It: Continuously maintained across major PyTorch releases for reproducible multi-node academic and enterprise training."
+      ]
+    },
+    {
+      "id": "repo-mlx",
+      "year": 2023,
+      "category": "core-frameworks",
+      "repoSlug": "ml-explore/mlx",
+      "title": "MLX",
+      "authors": "Apple Machine Learning Research",
+      "tags": ["Apple Silicon", "Unified Memory", "Local Training", "Array Framework"],
+      "signals": ["opensource-model", "industry-dev-attention"],
+      "paperUrl": "https://github.com/ml-explore/mlx",
+      "isRecommended": true,
+      "teaser": "Array framework purpose-built for Apple Silicon unified memory, enabling fast local LLM inference and LoRA fine-tuning on Macs.",
+      "summaryPoints": [
+        "Plain-English Overview: Designed specifically for M-series unified memory so CPU and GPU share tensors without expensive data copies.",
+        "Core Capabilities: Features lazy evaluation, dynamic graph construction, Python/C++/Swift APIs, and the mlx-lm ecosystem for quantized local models.",
+        "Why Researchers & Engineers Rely On It: Became the go-to local experimentation stack for engineers running and fine-tuning multi-billion parameter models on laptops."
+      ]
+    },
+    {
+      "id": "repo-vllm",
+      "year": 2023,
+      "category": "serving-inference",
+      "repoSlug": "vllm-project/vllm",
+      "title": "vLLM",
+      "authors": "vLLM Team & Sky Computing Contributors",
+      "tags": ["PagedAttention", "LLM Serving", "Continuous Batching", "OpenAI API"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/vllm-project/vllm",
+      "isRecommended": true,
+      "teaser": "High-throughput, memory-efficient LLM serving engine powered by PagedAttention, continuous batching, and OpenAI-compatible APIs.",
+      "summaryPoints": [
+        "Plain-English Overview: vLLM lets teams serve open-weight LLMs to thousands of concurrent users by eliminating wasted GPU KV-cache memory.",
+        "Core Capabilities: Supports PagedAttention, speculative decoding, FP8/AWQ/GPTQ quantization, tensor/pipeline parallelism, and multimodal model serving.",
+        "Why Researchers & Engineers Rely On It: The de facto open-source standard for production inference clusters and reproducible high-speed research evaluations."
+      ]
+    },
+    {
+      "id": "repo-llamacpp",
+      "year": 2023,
+      "category": "serving-inference",
+      "repoSlug": "ggml-org/llama.cpp",
+      "title": "llama.cpp",
+      "authors": "Georgi Gerganov & GGML Contributors",
+      "tags": ["GGUF", "C/C++", "Local Inference", "Quantization"],
+      "signals": ["opensource-model", "industry-dev-attention"],
+      "paperUrl": "https://github.com/ggml-org/llama.cpp",
+      "isRecommended": true,
+      "teaser": "Dependency-free C/C++ inference engine powering GGUF quantization and local LLM execution across CPUs, Metal, CUDA, and Vulkan.",
+      "summaryPoints": [
+        "Plain-English Overview: Brought frontier open-weight models to consumer laptops, desktops, and edge boards using compact 1.5-bit to 8-bit GGUF quantization.",
+        "Core Capabilities: Pure C/C++ runtime with hand-tuned SIMD, Metal, CUDA, and Vulkan kernels, hybrid CPU/GPU layer offloading, and built-in HTTP server.",
+        "Why Researchers & Engineers Rely On It: Receives daily commits supporting new model architectures on release day and underpins most local-first AI tools."
+      ]
+    },
+    {
+      "id": "repo-sglang",
+      "year": 2024,
+      "category": "serving-inference",
+      "repoSlug": "sgl-project/sglang",
+      "title": "SGLang",
+      "authors": "LMSYS & SGLang Contributors",
+      "tags": ["RadixAttention", "Structured Outputs", "LLM Serving", "Multi-Node"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/sgl-project/sglang",
+      "isRecommended": true,
+      "teaser": "Ultra-fast serving runtime for LLMs and VLMs featuring RadixAttention prefix caching and zero-overhead constrained decoding.",
+      "summaryPoints": [
+        "Plain-English Overview: Accelerates multi-turn agents, system prompts, and JSON-constrained outputs by reusing shared KV-cache prefixes automatically across requests.",
+        "Core Capabilities: Implements RadixAttention prefix trees, disaggregated prefill/decode, jump-forward constrained decoding, and DeepSeek MLA/FP8 kernel optimizations.",
+        "Why Researchers & Engineers Rely On It: Widely adopted alongside vLLM in high-throughput production deployments and agentic RL rollout infrastructure."
+      ]
+    },
+    {
+      "id": "repo-ollama",
+      "year": 2023,
+      "category": "serving-inference",
+      "repoSlug": "ollama/ollama",
+      "title": "Ollama",
+      "authors": "Ollama Maintainers & Contributors",
+      "tags": ["Local LLM", "CLI/API", "Model Runner", "Edge Dev"],
+      "signals": ["opensource-model", "industry-dev-attention"],
+      "paperUrl": "https://github.com/ollama/ollama",
+      "isRecommended": false,
+      "teaser": "Developer-friendly local model runner packaging weights, Modelfiles, and an OpenAI-compatible REST API into one command.",
+      "summaryPoints": [
+        "Plain-English Overview: Makes pulling and running open-weight models locally as simple as running a container command in your terminal.",
+        "Core Capabilities: Wraps optimized C/C++ inference backends with automatic GPU detection, structured JSON outputs, tool calling, and multimodal vision support.",
+        "Why Researchers & Engineers Rely On It: Essential daily driver for rapid local prototyping, privacy-sensitive dev workflows, and offline CI testing."
+      ]
+    },
+    {
+      "id": "repo-tensorrt-llm",
+      "year": 2023,
+      "category": "serving-inference",
+      "repoSlug": "NVIDIA/TensorRT-LLM",
+      "title": "TensorRT-LLM",
+      "authors": "NVIDIA TensorRT-LLM Engineering Team",
+      "tags": ["TensorRT", "FP8/FP4", "In-Flight Batching", "CUDA"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/NVIDIA/TensorRT-LLM",
+      "isRecommended": false,
+      "teaser": "Compiled GPU inference library squeezing maximum throughput and minimum tail latency out of NVIDIA Hopper and Blackwell clusters.",
+      "summaryPoints": [
+        "Plain-English Overview: Compiles transformer graphs into fused TensorRT engines tailored directly to modern NVIDIA GPU tensor cores.",
+        "Core Capabilities: Supports in-flight batching, paged KV caching, FP8/NVFP4 quantization, speculative decoding, and multi-node tensor/pipeline parallelism.",
+        "Why Researchers & Engineers Rely On It: Core production backend for latency-critical enterprise serving where hardware utilization per dollar is paramount."
+      ]
+    },
+    {
+      "id": "repo-open-webui",
+      "year": 2023,
+      "category": "serving-inference",
+      "repoSlug": "open-webui/open-webui",
+      "title": "Open WebUI",
+      "authors": "Open WebUI Community",
+      "tags": ["Self-Hosted UI", "RAG", "Ollama/vLLM", "Team Workspace"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/open-webui/open-webui",
+      "isRecommended": false,
+      "teaser": "Extensible self-hosted AI interface connecting seamlessly to Ollama, vLLM, and OpenAI-compatible servers with built-in RAG and tools.",
+      "summaryPoints": [
+        "Plain-English Overview: Provides a polished private workspace for teams and labs to chat with local or self-hosted models, upload documents, and compare outputs side-by-side.",
+        "Core Capabilities: Supports multi-model routing, document RAG pipelines, Python tool plugins, role-based access control, and offline air-gapped operation.",
+        "Why Researchers & Engineers Rely On It: Rapidly adopted by engineering organizations wanting an auditable, self-hosted alternative to commercial chat portals."
+      ]
+    },
+    {
+      "id": "repo-triton",
+      "year": 2021,
+      "category": "kernels-training",
+      "repoSlug": "triton-lang/triton",
+      "title": "Triton",
+      "authors": "OpenAI & Triton Open-Source Contributors",
+      "tags": ["GPU Compiler", "Custom Kernels", "Python DSL", "MLIR"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/triton-lang/triton",
+      "isRecommended": true,
+      "teaser": "Python-embedded GPU programming language and MLIR compiler enabling researchers to write near-CUDA-speed kernels without writing CUDA C++.",
+      "summaryPoints": [
+        "Plain-English Overview: Allows ML engineers to write custom fused GPU operations in clean Python syntax while automatically handling shared memory tiling and coalescing.",
+        "Core Capabilities: Compiles block-level Python kernels through MLIR to PTX and AMD GCN, serving as the primary codegen backend for PyTorch torch.compile.",
+        "Why Researchers & Engineers Rely On It: Indispensable for implementing novel attention variants, quantization kernels, and hardware-efficient layers."
+      ]
+    },
+    {
+      "id": "repo-flash-attention",
+      "year": 2022,
+      "category": "kernels-training",
+      "repoSlug": "Dao-AILab/flash-attention",
+      "title": "FlashAttention",
+      "authors": "Tri Dao & Dao-AILab Contributors",
+      "tags": ["IO-Aware Attention", "CUDA", "Linear Memory", "Transformer Speedup"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/Dao-AILab/flash-attention",
+      "isRecommended": true,
+      "teaser": "IO-aware exact attention CUDA kernels slashing Transformer memory from quadratic to linear while accelerating training and long-context inference.",
+      "summaryPoints": [
+        "Plain-English Overview: Reorders GPU memory reads and writes between HBM and fast on-chip SRAM so attention computes exact outputs several times faster with minimal memory.",
+        "Core Capabilities: Ships FlashAttention-2 and Hopper-optimized FlashAttention-3 kernels with variable-length packing, sliding windows, and FP8 support.",
+        "Why Researchers & Engineers Rely On It: Embedded inside PyTorch, vLLM, Transformers, and virtually every serious open-weight training stack."
+      ]
+    },
+    {
+      "id": "repo-deepspeed",
+      "year": 2020,
+      "category": "kernels-training",
+      "repoSlug": "microsoft/DeepSpeed",
+      "title": "DeepSpeed",
+      "authors": "DeepSpeed Team & Open-Source Contributors",
+      "tags": ["ZeRO", "Distributed Training", "CPU/NVMe Offload", "Large Scale"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/microsoft/DeepSpeed",
+      "isRecommended": false,
+      "teaser": "Distributed training optimization suite pioneering ZeRO memory sharding, NVMe offloading, and multi-node parallelism for giant models.",
+      "summaryPoints": [
+        "Plain-English Overview: Eliminates duplicate optimizer, gradient, and parameter copies across GPUs so clusters can train vastly larger models without running out of VRAM.",
+        "Core Capabilities: Features ZeRO-1/2/3 partitioning, ZeRO-Offload to CPU/NVMe, Ulysses sequence parallelism for ultra-long contexts, and pipeline engines.",
+        "Why Researchers & Engineers Rely On It: Remains a cornerstone of multi-node pre-training and full-parameter fine-tuning pipelines worldwide."
+      ]
+    },
+    {
+      "id": "repo-peft",
+      "year": 2022,
+      "category": "kernels-training",
+      "repoSlug": "huggingface/peft",
+      "title": "PEFT (Parameter-Efficient Fine-Tuning)",
+      "authors": "Hugging Face PEFT Contributors",
+      "tags": ["LoRA", "QLoRA", "DoRA", "Adapters"],
+      "signals": ["opensource-model", "industry-dev-attention"],
+      "paperUrl": "https://github.com/huggingface/peft",
+      "isRecommended": true,
+      "teaser": "Standard library for adapting massive pretrained foundation models via LoRA, QLoRA, DoRA, and composable lightweight adapters.",
+      "summaryPoints": [
+        "Plain-English Overview: Instead of updating billions of weights, PEFT freezes the base model and trains tiny adapter matrices—cutting fine-tuning hardware needs dramatically.",
+        "Core Capabilities: Implements LoRA, QLoRA, DoRA, AdaLoRA, and multi-adapter hot-swapping across language, vision, audio, and diffusion models.",
+        "Why Researchers & Engineers Rely On It: Standard adapter interface integrated across Transformers, Diffusers, TRL, and production serving engines."
+      ]
+    },
+    {
+      "id": "repo-bitsandbytes",
+      "year": 2021,
+      "category": "kernels-training",
+      "repoSlug": "bitsandbytes-foundation/bitsandbytes",
+      "title": "bitsandbytes",
+      "authors": "Tim Dettmers & bitsandbytes Foundation",
+      "tags": ["4-Bit NF4", "8-Bit Optimizers", "QLoRA", "Quantization"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/bitsandbytes-foundation/bitsandbytes",
+      "isRecommended": false,
+      "teaser": "Lightweight 8-bit and 4-bit NormalFloat quantization library enabling QLoRA fine-tuning of 70B-class models on single workstation GPUs.",
+      "summaryPoints": [
+        "Plain-English Overview: Shrinks neural weights and optimizer states into 4-bit and 8-bit formats on the fly so large models fit onto affordable GPUs.",
+        "Core Capabilities: Provides 8-bit AdamW paged optimizers, LLM.int8() mixed-precision decomposition, and 4-bit NF4 double-quantization kernels.",
+        "Why Researchers & Engineers Rely On It: Actively maintained across CUDA and multi-vendor backends as the backbone of accessible QLoRA fine-tuning."
+      ]
+    },
+    {
+      "id": "repo-unsloth",
+      "year": 2023,
+      "category": "kernels-training",
+      "repoSlug": "unslothai/unsloth",
+      "title": "Unsloth",
+      "authors": "Daniel Han, Michael Han & Unsloth Contributors",
+      "tags": ["Fast Fine-Tuning", "GRPO/RL", "Triton Kernels", "Low VRAM"],
+      "signals": ["opensource-model", "industry-dev-attention"],
+      "paperUrl": "https://github.com/unslothai/unsloth",
+      "isRecommended": true,
+      "teaser": "Hand-tuned Triton kernel engine delivering 2x–5x faster LLM fine-tuning and GRPO reinforcement learning with up to 80% lower VRAM.",
+      "summaryPoints": [
+        "Plain-English Overview: Rewrites manual backward passes and RoPE/RMSNorm/Cross-Entropy operations in Triton so developers fine-tune open models rapidly on modest GPUs.",
+        "Core Capabilities: Supports SFT, DPO, and GRPO reasoning RL for Llama, Qwen, DeepSeek, and Gemma models with direct GGUF and vLLM export.",
+        "Why Researchers & Engineers Rely On It: Hugely popular among applied ML engineers and practitioners training custom reasoning and domain models."
+      ]
+    },
+    {
+      "id": "repo-transformers",
+      "year": 2018,
+      "category": "model-hubs-multimodal",
+      "repoSlug": "huggingface/transformers",
+      "title": "Hugging Face Transformers",
+      "authors": "Hugging Face & Open-Source Community",
+      "tags": ["Foundation Models", "Multimodal", "Tokenizers", "Model Hub"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/huggingface/transformers",
+      "isRecommended": true,
+      "teaser": "The universal model definition library hosting hundreds of thousands of open-weight text, vision, audio, and multimodal architectures.",
+      "summaryPoints": [
+        "Plain-English Overview: Gives researchers and engineers one consistent Python interface to load, inspect, train, and run nearly every major open-weight model released.",
+        "Core Capabilities: Standardizes model weights, tokenizers, generation APIs, quantization integrations, and multimodal processors across PyTorch and JAX.",
+        "Why Researchers & Engineers Rely On It: Day-zero destination where research labs publish weights and reference implementations for community adoption."
+      ]
+    },
+    {
+      "id": "repo-datasets",
+      "year": 2020,
+      "category": "model-hubs-multimodal",
+      "repoSlug": "huggingface/datasets",
+      "title": "Hugging Face Datasets",
+      "authors": "Hugging Face Data Team & Contributors",
+      "tags": ["Arrow", "Data Streaming", "Benchmarks", "Pretraining"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/huggingface/datasets",
+      "isRecommended": false,
+      "teaser": "Zero-copy Apache Arrow dataset engine enabling fast memory-mapped loading and streaming of terabyte-scale ML corpora.",
+      "summaryPoints": [
+        "Plain-English Overview: Eliminates custom data loader headaches by letting teams stream or memory-map massive text, image, and audio datasets in one line of code.",
+        "Core Capabilities: Uses memory-mapped Arrow tables for minimal RAM overhead, multiprocess tokenization mapping, and Parquet/WebDataset interoperability.",
+        "Why Researchers & Engineers Rely On It: Standard data backbone for academic benchmarks, SFT alignment mixes, and reproducible evaluation suites."
+      ]
+    },
+    {
+      "id": "repo-diffusers",
+      "year": 2022,
+      "category": "model-hubs-multimodal",
+      "repoSlug": "huggingface/diffusers",
+      "title": "Hugging Face Diffusers",
+      "authors": "Hugging Face Diffusers Team",
+      "tags": ["Diffusion", "DiT", "Image & Video Gen", "Flow Matching"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/huggingface/diffusers",
+      "isRecommended": true,
+      "teaser": "Modular library for state-of-the-art image, video, and 3D diffusion transformers, flow-matching schedulers, and LoRA training.",
+      "summaryPoints": [
+        "Plain-English Overview: Provides clean, composable building blocks for running and customizing open-weight image and video generation models.",
+        "Core Capabilities: Unifies UNet and Diffusion Transformer (DiT) backbones, noise/flow schedulers, ControlNet conditioning, and FP8 offloading.",
+        "Why Researchers & Engineers Rely On It: Primary reference ecosystem for generative media researchers and multimodal product teams."
+      ]
+    },
+    {
+      "id": "repo-comfyui",
+      "year": 2023,
+      "category": "model-hubs-multimodal",
+      "repoSlug": "Comfy-Org/ComfyUI",
+      "title": "ComfyUI",
+      "authors": "Comfy-Org & Contributors",
+      "tags": ["Node Graph", "Diffusion Workflow", "Video Gen", "Local Studio"],
+      "signals": ["opensource-model", "industry-dev-attention"],
+      "paperUrl": "https://github.com/Comfy-Org/ComfyUI",
+      "isRecommended": false,
+      "teaser": "Node-based execution engine and visual graph interface for reproducible, multi-stage image, video, and multimodal diffusion pipelines.",
+      "summaryPoints": [
+        "Plain-English Overview: Turns complex generative media pipelines into shareable visual node graphs where every sampler, LoRA, and ControlNet step is transparent.",
+        "Core Capabilities: Executes only changed graph nodes with smart VRAM management, custom node extensions, and headless API execution for production backends.",
+        "Why Researchers & Engineers Rely On It: Widely used by both creative engineers and generative video researchers to prototype and deploy reproducible workflows."
+      ]
+    },
+    {
+      "id": "repo-ultralytics",
+      "year": 2023,
+      "category": "model-hubs-multimodal",
+      "repoSlug": "ultralytics/ultralytics",
+      "title": "Ultralytics YOLO",
+      "authors": "Ultralytics Engineering Team",
+      "tags": ["Object Detection", "Segmentation", "Edge Vision", "TensorRT/ONNX"],
+      "signals": ["opensource-model", "industry-dev-attention"],
+      "paperUrl": "https://github.com/ultralytics/ultralytics",
+      "isRecommended": false,
+      "teaser": "Real-time computer vision framework supporting detection, segmentation, pose estimation, and one-click ONNX/TensorRT/NPU export.",
+      "summaryPoints": [
+        "Plain-English Overview: Remains one of the fastest ways for robotics, transportation, and edge engineers to train and deploy real-time visual detectors.",
+        "Core Capabilities: Unified CLI and Python API for training, tracking, and exporting models to ONNX, OpenVINO, CoreML, and TensorRT.",
+        "Why Researchers & Engineers Rely On It: Heavily maintained and widely deployed across industrial inspection, drones, and autonomous perception prototypes."
+      ]
+    },
+    {
+      "id": "repo-langgraph",
+      "year": 2024,
+      "category": "agents-evals",
+      "repoSlug": "langchain-ai/langgraph",
+      "title": "LangGraph",
+      "authors": "LangChain Engineering Team",
+      "tags": ["Agent Orchestration", "State Graphs", "Checkpointing", "Human-in-Loop"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/langchain-ai/langgraph",
+      "isRecommended": true,
+      "teaser": "Stateful cyclic graph runtime for building durable, resumable multi-agent workflows with human-in-the-loop checkpoints.",
+      "summaryPoints": [
+        "Plain-English Overview: Replaces brittle linear prompt chains with explicit state machines where AI agents can loop, branch, pause for approval, and recover from crashes.",
+        "Core Capabilities: Supports durable execution checkpointing, streaming token/state updates, sub-graph composition, and multi-agent supervisor patterns.",
+        "Why Researchers & Engineers Rely On It: One of the most widely adopted production orchestration runtimes for enterprise agentic systems."
+      ]
+    },
+    {
+      "id": "repo-llamaindex",
+      "year": 2022,
+      "category": "agents-evals",
+      "repoSlug": "run-llama/llama_index",
+      "title": "LlamaIndex",
+      "authors": "LlamaIndex Maintainers & Community",
+      "tags": ["RAG", "Document Parsing", "Data Agents", "Vector Indexing"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/run-llama/llama_index",
+      "isRecommended": false,
+      "teaser": "Data framework connecting private documents, SQL databases, and enterprise APIs to LLM retrieval and agentic workflows.",
+      "summaryPoints": [
+        "Plain-English Overview: Helps engineers ingest messy PDFs, tables, and knowledge bases, index them cleanly, and wire reliable retrieval into LLM agents.",
+        "Core Capabilities: Offers hybrid vector/keyword retrievers, structured extraction workflows, event-driven agent orchestration, and evaluation primitives.",
+        "Why Researchers & Engineers Rely On It: Continuously updated backbone for enterprise RAG and knowledge-grounded agent applications."
+      ]
+    },
+    {
+      "id": "repo-lm-eval",
+      "year": 2020,
+      "category": "agents-evals",
+      "repoSlug": "EleutherAI/lm-evaluation-harness",
+      "title": "LM Evaluation Harness",
+      "authors": "EleutherAI & Open-Source Contributors",
+      "tags": ["LLM Benchmarks", "Reproducible Evals", "MMLU/GSM8K", "vLLM/HF"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/EleutherAI/lm-evaluation-harness",
+      "isRecommended": true,
+      "teaser": "The canonical open evaluation suite for standardized zero-shot and few-shot testing across hundreds of academic LLM benchmarks.",
+      "summaryPoints": [
+        "Plain-English Overview: Ensures that when labs report model accuracy on benchmarks like MMLU or GSM8K, everyone uses identical prompts and scoring rules.",
+        "Core Capabilities: Supports hundreds of tasks out of the box with native backends for Hugging Face, vLLM, SGLang, llama.cpp, and remote APIs.",
+        "Why Researchers & Engineers Rely On It: Powers major open leaderboards and serves as the gold-standard scientific yardstick in LLM papers."
+      ]
+    },
+    {
+      "id": "repo-litellm",
+      "year": 2023,
+      "category": "agents-evals",
+      "repoSlug": "BerriAI/litellm",
+      "title": "LiteLLM",
+      "authors": "BerriAI & Open-Source Contributors",
+      "tags": ["LLM Gateway", "Unified API", "Fallbacks", "Cost Tracking"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/BerriAI/litellm",
+      "isRecommended": false,
+      "teaser": "Unified Python SDK and proxy gateway routing OpenAI-format requests across 100+ cloud APIs, vLLM, and Ollama with budget guardrails.",
+      "summaryPoints": [
+        "Plain-English Overview: Lets engineering teams swap between commercial APIs and self-hosted open models without changing application code.",
+        "Core Capabilities: Provides automated model fallbacks, load balancing, token spend tracking, virtual API keys, and OpenTelemetry logging.",
+        "Why Researchers & Engineers Rely On It: Widely deployed in production AI stacks and eval harnesses as a vendor-neutral routing layer."
+      ]
+    },
+    {
+      "id": "repo-aider",
+      "year": 2023,
+      "category": "agents-evals",
+      "repoSlug": "Aider-AI/aider",
+      "title": "Aider",
+      "authors": "Paul Gauthier & Aider Contributors",
+      "tags": ["Coding Agent", "Terminal CLI", "Git-Native", "Repo Map"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/Aider-AI/aider",
+      "isRecommended": false,
+      "teaser": "Terminal-native AI pair programming agent featuring tree-sitter repository maps, multi-file diffs, and automatic git commits.",
+      "summaryPoints": [
+        "Plain-English Overview: Works directly inside your local git repository to edit multiple files, run linters/tests, and commit clean diffs from the command line.",
+        "Core Capabilities: Builds AST-based repo maps using tree-sitter, supports edit-format benchmarks, and connects to any cloud or local LLM.",
+        "Why Researchers & Engineers Rely On It: Pioneered public coding-agent polyglot benchmarks and remains a favorite among terminal-first developers."
+      ]
+    },
+    {
+      "id": "repo-ray",
+      "year": 2017,
+      "category": "mlops-distributed",
+      "repoSlug": "ray-project/ray",
+      "title": "Ray",
+      "authors": "Anyscale & Ray Open-Source Community",
+      "tags": ["Distributed Compute", "Ray Train", "Ray Serve", "RLlib"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/ray-project/ray",
+      "isRecommended": true,
+      "teaser": "Unified distributed Python framework scaling data processing, multi-node LLM training, RL rollouts, and vLLM serving across clusters.",
+      "summaryPoints": [
+        "Plain-English Overview: Turns ordinary Python functions and classes into distributed cluster tasks so teams scale from one laptop to thousands of GPUs.",
+        "Core Capabilities: Bundles Ray Data for multimodal ETL, Ray Train for fault-tolerant training, Ray Tune, RLlib, and Ray Serve for autoscaling inference.",
+        "Why Researchers & Engineers Rely On It: Foundational distributed systems layer behind large-scale RL post-training and production AI platforms."
+      ]
+    },
+    {
+      "id": "repo-mlflow",
+      "year": 2018,
+      "category": "mlops-distributed",
+      "repoSlug": "mlflow/mlflow",
+      "title": "MLflow",
+      "authors": "LF AI & Data / MLflow Contributors",
+      "tags": ["MLOps", "Model Registry", "LLM Tracing", "Experiment Tracking"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/mlflow/mlflow",
+      "isRecommended": false,
+      "teaser": "Linux Foundation open-source platform for ML experiment tracking, model registries, prompt/trace observability, and deployment governance.",
+      "summaryPoints": [
+        "Plain-English Overview: Gives teams one central place to log training metrics, version model artifacts, trace agent calls, and promote models safely to production.",
+        "Core Capabilities: Includes experiment tracking, Unity/Model Registry, GenAI OpenTelemetry tracing, and standardized eval comparison UIs.",
+        "Why Researchers & Engineers Rely On It: Deeply embedded in enterprise MLOps and regulated engineering environments for end-to-end auditability."
+      ]
+    },
+    {
+      "id": "repo-wandb",
+      "year": 2018,
+      "category": "mlops-distributed",
+      "repoSlug": "wandb/wandb",
+      "title": "Weights & Biases (wandb)",
+      "authors": "Weights & Biases Engineering & Community",
+      "tags": ["Experiment Tracking", "Loss Curves", "Sweeps", "Weave"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/wandb/wandb",
+      "isRecommended": true,
+      "teaser": "Developer-first SDK for logging live training curves, GPU telemetry, dataset artifacts, and hyperparameter sweeps in ML research.",
+      "summaryPoints": [
+        "Plain-English Overview: Turns noisy training scripts into live visual dashboards so researchers instantly spot loss spikes, gradient norms, and hardware bottlenecks.",
+        "Core Capabilities: Tracks real-time system/GPU telemetry, artifacts, hyperparameter sweeps, and agent evaluation traces via companion tooling.",
+        "Why Researchers & Engineers Rely On It: Standard daily observability tool across frontier AI labs, university groups, and fast-moving ML teams."
+      ]
+    },
+    {
+      "id": "repo-dvc",
+      "year": 2017,
+      "category": "mlops-distributed",
+      "repoSlug": "iterative/dvc",
+      "title": "DVC (Data Version Control)",
+      "authors": "Iterative & DVC Community",
+      "tags": ["Data Versioning", "Reproducible Pipelines", "Git-for-Data", "MLOps"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/iterative/dvc",
+      "isRecommended": false,
+      "teaser": "Git-native versioning for large datasets, model checkpoints, and reproducible DAG pipelines stored in S3, GCS, or local remotes.",
+      "summaryPoints": [
+        "Plain-English Overview: Keeps multi-gigabyte datasets and model weights out of git while letting engineers switch dataset versions with standard git checkout.",
+        "Core Capabilities: Tracks data hashes via lightweight pointer files, executes cached pipeline DAGs, and integrates seamlessly with CI/CD.",
+        "Why Researchers & Engineers Rely On It: Trusted open-source standard for reproducible scientific datasets and disciplined ML pipeline versioning."
+      ]
+    },
+    {
+      "id": "repo-optuna",
+      "year": 2018,
+      "category": "mlops-distributed",
+      "repoSlug": "optuna/optuna",
+      "title": "Optuna",
+      "authors": "Preferred Networks & Optuna Contributors",
+      "tags": ["Hyperparameter Search", "Bayesian Optimization", "Pruning", "AutoML"],
+      "signals": ["top-researchers"],
+      "paperUrl": "https://github.com/optuna/optuna",
+      "isRecommended": false,
+      "teaser": "Define-by-run hyperparameter optimization framework featuring TPE samplers, early-stopping pruners, and distributed multi-worker studies.",
+      "summaryPoints": [
+        "Plain-English Overview: Automatically finds optimal learning rates, architectures, and regularization parameters without hardcoding rigid search grids.",
+        "Core Capabilities: Supports conditional Pythonic search spaces, Tree-structured Parzen Estimators (TPE), multi-objective optimization, and trial pruning.",
+        "Why Researchers & Engineers Rely On It: Widely used by ML scientists and Kaggle/tabular practitioners for fast, reproducible hyperparameter tuning."
+      ]
+    }
+  ]
+}

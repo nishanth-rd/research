@@ -21,7 +21,7 @@ Use this procedure whenever the user mentions `/updatesite` in chat while operat
    Extract the verified atomic UTC date/time and update `data-publish-utc` in `index.html`.
 
 2. **Integrity Audit (Step 1):**
-   Verify the 200 records across `ai.json`, `edge.json`, `transport.json`, and `enterprise.json`.
+   Verify all records across `ai.json`, `edge.json`, `transport.json`, `enterprise.json`, and `repos.json` (no artificial per-tab item limit).
 
 3. **Gap & Sourcing Analysis (Steps 2 & 3):**
    If top researchers recently published a widely recognized breakthrough paper in one of the 4 domains, update or append to the relevant year record. Strictly avoid arbitrary paraphrasing of already valid content.

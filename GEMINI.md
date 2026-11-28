@@ -21,6 +21,7 @@ The application separates the static user interface from content data to optimiz
 * `data/edge.json` - Edge Computing & Micro-Inference research entries.
 * `data/transport.json` - Intelligent Transportation & Autonomous Mobility entries.
 * `data/enterprise.json` - AI-driven engineering practices, SDD paradigms, and roles.
+* `data/repos.json` - 10-year index of actively maintained open-source repositories & ML tools.
 * `.github/workflows/deploy.yml` - Automated GitHub Pages deployment pipeline with CI test gate.
 
 ---

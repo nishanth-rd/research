@@ -10,7 +10,12 @@ const path = require('path');
 
 const ROOT_DIR = __dirname;
 const DATA_DIR = path.join(ROOT_DIR, 'data');
-const EXPECTED_TABS = ['ai', 'edge', 'transport', 'enterprise'];
+const EXPECTED_TABS = ['ai', 'edge', 'transport', 'enterprise', 'repos'];
+const ALLOWED_SIGNALS = new Set([
+  'opensource-model',
+  'top-researchers',
+  'industry-dev-attention'
+]);
 
 console.log('🔍 Running Pre-Commit & CI Content Guardrails...\n');
 
@@ -169,21 +174,16 @@ EXPECTED_TABS.forEach(tabId => {
     }
   }
 
-  // Item checks
-  const items = (data.papers || []).concat(data.paradigms || []);
+  // Item checks (no fixed upper cap per tab)
+  const items = (data.papers || []).concat(data.paradigms || []).concat(data.repos || []);
   if (items.length === 0) {
     error(`data/${fileName} contains zero content records`);
   }
-  if (items.length !== 50) {
-    error(`data/${fileName} expected 50 items (10 per year for 2022-2026), found ${items.length}`);
-  }
-  [2026, 2025, 2024, 2023, 2022].forEach(y => {
-    const count = items.filter(it => it.year === y).length;
-    if (count !== 10) {
-      error(`data/${fileName} year ${y} expected exactly 10 items, found ${count}`);
-    }
-  });
   totalRecordCount += items.length;
+
+  const validCategoryIds = new Set(
+    Array.isArray(data.categories) ? data.categories.map(c => c.id).filter(Boolean) : []
+  );
 
   items.forEach((item, idx) => {
     const prefix = `data/${fileName} item #${idx + 1} (${item.id || 'unknown'})`;
@@ -197,12 +197,33 @@ EXPECTED_TABS.forEach(tabId => {
       globalIds.add(item.id);
     }
 
-    if (!item.title || item.title.trim().length < 5) error(`${prefix}: title too short or missing`);
+    if (!item.title || item.title.trim().length < 3) error(`${prefix}: title too short or missing`);
     const currentMaxYear = Math.max(2030, new Date().getUTCFullYear() + 1);
-    if (typeof item.year !== 'number' || item.year < 2020 || item.year > currentMaxYear) {
-      error(`${prefix}: invalid year "${item.year}". Must be between 2020 and ${currentMaxYear}.`);
+    if (typeof item.year !== 'number' || item.year < 2015 || item.year > currentMaxYear) {
+      error(`${prefix}: invalid year "${item.year}". Must be between 2015 and ${currentMaxYear}.`);
     }
     if (!Array.isArray(item.tags) || item.tags.length === 0) error(`${prefix}: missing tags array`);
+
+    if (item.signals !== undefined) {
+      if (!Array.isArray(item.signals)) {
+        error(`${prefix}: signals must be an array`);
+      } else {
+        item.signals.forEach(sig => {
+          if (!ALLOWED_SIGNALS.has(sig)) {
+            error(`${prefix}: unknown signal "${sig}"`);
+          }
+        });
+      }
+    }
+
+    if (tabId === 'repos') {
+      if (!item.category || !validCategoryIds.has(item.category)) {
+        error(`${prefix}: repos item missing valid category matching data.categories`);
+      }
+      if (!item.repoSlug || typeof item.repoSlug !== 'string') {
+        error(`${prefix}: repos item missing repoSlug`);
+      }
+    }
     
     if (!item.paperUrl || !item.paperUrl.startsWith('https://')) {
       error(`${prefix}: paperUrl must be a secure https:// link, found: "${item.paperUrl}"`);
@@ -231,13 +252,20 @@ EXPECTED_TABS.forEach(tabId => {
     }
   }
 
+  // Special checks for Tab 5 (Popular Open-Source Repos & ML Tools)
+  if (tabId === 'repos') {
+    if (!Array.isArray(data.categories) || data.categories.length === 0) {
+      error('data/repos.json missing categories array');
+    }
+  }
+
   success(`data/${fileName} passed all validations (${items.length} records).`);
 });
 
 console.log(`\n📊 Total verified catalogue entries across all tabs: ${totalRecordCount}`);
 
-if (totalRecordCount !== 200) {
-  error(`Expected exactly 200 total records across 4 tabs, found ${totalRecordCount}`);
+if (totalRecordCount === 0) {
+  error('Expected at least 1 verified record across tabs');
 }
 
 if (hasErrors) {

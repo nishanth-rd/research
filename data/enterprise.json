@@ -39,6 +39,10 @@
         "Methodology: Breaks development into three deterministic phases: 1. Propose (draft proposal, spec, and tasks) -> 2. Apply (step-by-step task execution) -> 3. Archive (merge delta specs into the living system blueprint).",
         "Practitioner Value: Cuts hallucinations, eliminates architectural drift across multi-file codebases, and allows multiple engineers and autonomous agents to work asynchronously without conflicting.",
         "Real-World Impact: Adopted widely across high-assurance engineering teams building enterprise infrastructure and mission-critical software."
+      ],
+      "signals": [
+        "top-researchers",
+        "industry-dev-attention"
       ]
     },
     {
@@ -59,6 +63,9 @@
         "Plain-English Overview: Running dozens of autonomous coding agents on the same repository leads to merge collisions and context overwrites. This paradigm isolates each worker agent in its own git worktree, coordinated via a pub/sub message board.",
         "Core Novelty: Introduces decentralized supervisor-worker state synchronization with lease-based file locks and automated pull-request reconciliation.",
         "Empirical Results & Impact: Demonstrated a 4.8x increase in feature delivery velocity across complex monorepos while maintaining zero unhandled merge conflicts in production pipelines."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -79,6 +86,9 @@
         "Plain-English Overview: Neural models can write fast code but cannot guarantee that it won't crash or violate security policies. Clover feeds LLM-generated code into formal verification engines to mathematically prove safety.",
         "Core Novelty: Combines code generation, docstring generation, and formal specification synthesis in a closed-loop consistency-checking triangle with Dafny.",
         "Empirical Results & Impact: Achieved zero runtime out-of-bounds and functional regression faults across verified Dafny program benchmarks."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -99,26 +109,58 @@
         "Plain-English Overview: Real software engineering requires inspecting browser UI layouts, responsive breakpoints, and visual styling bugs. SWE-bench Multimodal evaluates agents on visual and interactive full-stack issues.",
         "Core Novelty: Integrates headless browser screenshot diffing, accessibility tree inspection, and DOM state inspection into the benchmark verification harness.",
         "Empirical Results & Impact: Highlights that multi-modal models achieve 32.4% pass rates on complex full-stack web issues, providing the blueprint for next-generation frontend agents."
+      ],
+      "signals": [
+        "top-researchers",
+        "industry-dev-attention"
       ]
     },
     {
-      "id": "auto-doc-delta-engine-2026",
+      "id": "harness-engineering-agents-2026",
       "year": 2026,
-      "title": "Continuous Delta Documentation: Living System Contracts Synchronized with Git Commits",
-      "authors": "Open Engineering Alliance",
+      "title": "Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents",
+      "authors": "Paul Barbaste, Tristan Darrigol, Germain Vu, Tom Wiltberger",
       "tags": [
-        "Living Docs",
-        "OpenSpec",
-        "GitOps",
-        "API Contracts"
+        "Harness Engineering",
+        "Coding Agents",
+        "Context Management",
+        "Tool Execution"
       ],
-      "paperUrl": "https://openspec.dev",
-      "isRecommended": false,
-      "teaser": "Automated AST delta analysis that updates system architectural documentation and OpenAPI contracts synchronously with every pull request.",
+      "paperUrl": "https://arxiv.org/abs/2609.00006",
+      "isRecommended": true,
+      "teaser": "A source-code study of eleven production coding agent harnesses showing how runtime scaffolding and policy artifacts drive agent reliability.",
       "summaryPoints": [
-        "Plain-English Overview: Software documentation is notoriously out of date the day after it is written. Delta engines analyze abstract syntax tree changes on every commit and automatically propose synchronized documentation updates.",
-        "Core Novelty: Treats documentation as an AST-bound semantic artifact rather than arbitrary markdown prose, ensuring bidirectional consistency between code and specs.",
-        "Empirical Results & Impact: Reduced developer onboarding time by 44% and eliminated API contract drift across 240 microservices in large enterprise deployments."
+        "Plain-English Overview: Coding agents are not just raw language models—they rely on surrounding software harnesses that manage context windows, tool calls, and safety checks. This study dissects eleven production harnesses at the source-code level.",
+        "Core Novelty: Maps canonical runtime subsystems—context compaction, execution loops, verification hooks, and versioned behavioral policy files—across leading CLI and IDE coding agents.",
+        "Empirical Results & Impact: Establishes harness engineering as a first-class software architecture discipline, showing how structured runtime controls govern real-world agent reliability."
+      ],
+      "signals": [
+        "top-researchers",
+        "industry-dev-attention"
+      ]
+    },
+    {
+      "id": "meta-harness-optimization-2026",
+      "year": 2026,
+      "title": "Meta-Harness: End-to-End Optimization of Model Harnesses",
+      "authors": "Yoonho Lee, Roshen Sanjay Nair, Qizheng Zhang, Kangwook Lee, Omar Khattab, Chelsea Finn",
+      "tags": [
+        "Meta-Harness",
+        "Agentic Optimization",
+        "Context Scaffolding",
+        "Automated Design"
+      ],
+      "signals": [
+        "top-researchers",
+        "industry-dev-attention"
+      ],
+      "paperUrl": "https://arxiv.org/abs/2603.28052",
+      "isRecommended": true,
+      "teaser": "Uses an outer-loop coding agent to search and optimize the wrapper code, memory management, and tool harnesses around foundation models.",
+      "summaryPoints": [
+        "Plain-English Overview: Hand-tuning agent prompts and wrapper code is slow and brittle; Meta-Harness lets an optimization agent inspect past traces, scores, and source code to automatically evolve better agent harnesses.",
+        "Core Novelty: Treats the entire application scaffolding—retrieval logic, context pruning, and tool control flow—as a searchable code artifact refined via trace-grounded outer-loop iteration.",
+        "Empirical Results & Impact: Outperforms hand-engineered context managers and prompt-only optimizers across coding and mathematical reasoning benchmarks."
       ]
     },
     {
@@ -139,6 +181,10 @@
         "Plain-English Overview: Software engineering agents fail when forced to interact with terminals like humans. SWE-agent introduces a tailored Agent-Computer Interface (ACI) making file navigation, viewing, and editing reliable for autonomous systems.",
         "Core Novelty: Employs a custom LM-centric shell interface providing deterministic linting commands, concise search results, and safety-guarded file-patching primitives.",
         "Empirical Results & Impact: Resolved 12.5% on full SWE-bench (nearly tripling previous agent baselines), pioneering modern agent-computer interaction standards."
+      ],
+      "signals": [
+        "top-researchers",
+        "industry-dev-attention"
       ]
     },
     {
@@ -159,6 +205,9 @@
         "Plain-English Overview: Writing custom GPU and NPU compute kernels requires elite performance engineers. Automated co-generation models generate Triton code and optimize block layout parameters automatically.",
         "Core Novelty: Bridges polyhedral loop analysis with automated meta-heuristic search across GPU block sizes, warp allocations, and memory tiling layouts.",
         "Empirical Results & Impact: Matched or exceeded hand-optimized cuDNN and TensorRT kernel performance across 91% of novel attention and convolution architectures."
+      ],
+      "signals": [
+        "industry-dev-attention"
       ]
     },
     {
@@ -179,6 +228,9 @@
         "Plain-English Overview: Formally proving that code contains no bugs requires writing difficult mathematical invariants. LLMs fine-tuned on verification proofs generate these invariants automatically.",
         "Core Novelty: Formulates loop invariant generation as prompt-guided inductive synthesis, evaluating candidate invariants through automated SMT solver verifiers.",
         "Empirical Results & Impact: Automated full functional verification for 68% of standard algorithm benchmarks without manual human invariant annotations."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -199,6 +251,9 @@
         "Plain-English Overview: When an exception fires in production, automated repair captures the stack trace, local repository context, and recent commits to draft an emergency patch immediately.",
         "Core Novelty: Systematic analysis of zero-shot and few-shot LLM program repair across multi-lingual benchmarks, showing prompt-guided repair outperforms decades of heuristic search.",
         "Empirical Results & Impact: Successfully fixed 254 real-world bugs in Defects4J, establishing modern automated patch generation workflows in enterprise DevOps."
+      ],
+      "signals": [
+        "industry-dev-attention"
       ]
     },
     {
@@ -219,6 +274,10 @@
         "Plain-English Overview: Changing a prompt or upgrading a model backend often silently breaks subtle customer use cases. Continuous Evals execute statistical benchmarks on every commit.",
         "Core Novelty: Formalized automated LLM-as-a-Judge evaluation protocols, quantifying agreement rates with human experts and establishing statistical drift bounds.",
         "Empirical Results & Impact: Demonstrated over 80% agreement with human expert consensus, becoming the universal foundation for continuous evaluation in CI/CD pipelines."
+      ],
+      "signals": [
+        "top-researchers",
+        "industry-dev-attention"
       ]
     },
     {
@@ -239,6 +298,10 @@
         "Plain-English Overview: Coding benchmarks used to test simple high-school coding puzzles. SWE-bench Verified tests AI models on real, messy bugs pulled from large real-world Python libraries like Django, SymPy, and scikit-learn.",
         "Core Novelty: Curated human-verified unit test harnesses and environment setups, preventing false positives and ensuring true bug resolution.",
         "Empirical Results & Impact: The defining industry benchmark driving the evolution of production-grade AI software engineering tools, raising resolution rates from 4% to over 40%."
+      ],
+      "signals": [
+        "top-researchers",
+        "industry-dev-attention"
       ]
     },
     {
@@ -259,6 +322,10 @@
         "Plain-English Overview: Traditional software tests check for exact outputs (e.g. 2 + 2 = 4). But AI models give slightly different answers every time. Eval-Driven Development measures accuracy, latency, and safety over thousands of test cases before code is allowed into production.",
         "Core Novelty: Replaces binary pass/fail unit assertions with statistical confidence intervals, deterministic scoring harnesses, and synthetic edge-case generation.",
         "Empirical Results & Impact: Now considered mandatory practice across Fortune 500 engineering teams deploying customer-facing AI agents, slashing production regressions by 67%."
+      ],
+      "signals": [
+        "top-researchers",
+        "industry-dev-attention"
       ]
     },
     {
@@ -279,6 +346,10 @@
         "Plain-English Overview: Modern AI IDEs go beyond simple code completions by integrating file watchers, terminal sandboxes, and proactive background agents that run tests and fix errors as you type.",
         "Core Novelty: Implements repo-map AST compression, feeding the entire repository's structure into prompt contexts to coordinate multi-file edits with git commits.",
         "Empirical Results & Impact: Consistently achieved top scores on SWE-bench and revolutionized command-line developer workflows."
+      ],
+      "signals": [
+        "top-researchers",
+        "industry-dev-attention"
       ]
     },
     {
@@ -299,6 +370,9 @@
         "Plain-English Overview: Human code reviewers often miss deep logical race conditions or improper credential handshakes in large pull requests. Autonomous reviewer agents inspect AST diffs and flag vulnerabilities.",
         "Core Novelty: Combines cross-file call-graph slicing with pre-trained code models to generate actionable inline code suggestions on pull requests.",
         "Empirical Results & Impact: Evaluated across thousands of enterprise pull requests, achieving over 70% developer acceptance rate on recommended review changes."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -319,6 +393,9 @@
         "Plain-English Overview: Linear chain prompts fail when agents hit unexpected errors or need retry loops. Graph-based state machines allow agents to loop back, reflect, and recover from failures deterministically.",
         "Core Novelty: Introduces state checkpoint persistence, time-travel debugging, and explicit conditional edges for reliable agentic workflow orchestration.",
         "Empirical Results & Impact: Decreased catastrophic agent workflow termination rates from 28% to under 1.5% in multi-hour enterprise data processing tasks."
+      ],
+      "signals": [
+        "industry-dev-attention"
       ]
     },
     {
@@ -339,6 +416,9 @@
         "Plain-English Overview: As multi-agent systems grow, synchronous turn-taking causes severe latency bottlenecks. Applying communicative agents allows systems to solve complex tasks cooperatively.",
         "Core Novelty: Generic multi-agent conversation framework where customizable, conversable agents combine LLMs, human inputs, and tools to automate complex tasks.",
         "Empirical Results & Impact: Adopted globally as one of the most widely used frameworks for multi-agent software engineering and tool orchestration."
+      ],
+      "signals": [
+        "industry-dev-attention"
       ]
     },
     {
@@ -359,6 +439,9 @@
         "Plain-English Overview: Instead of picking the first code an AI writes, the system explores dozens of algorithmic possibilities, runs unit test verifiers, and iteratively refines the best approach.",
         "Core Novelty: Applies reward models trained on execution traces to guide search trees toward mathematically sound algorithmic implementations.",
         "Empirical Results & Impact: Boosted competitive programming problem resolution from 38% to 74% on complex Olympiad-level benchmark sets without changing model parameters."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -379,6 +462,9 @@
         "Plain-English Overview: Mimics human software development teams by assigning specific agents strict standard operating procedures: the Product Manager writes PRDs, the Architect outputs system designs, and the Engineer writes code.",
         "Core Novelty: Uses structured documents (diagrams, user stories, interface definitions) as the communication protocol between agents to avoid conversational rambling.",
         "Empirical Results & Impact: Achieved 100% executable software outputs on medium-complexity tasks with an order of magnitude lower hallucination rate than unstructured chat swarms."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -399,6 +485,9 @@
         "Plain-English Overview: When an agent's code fails a test, instead of trying blind random changes, it writes down an explicit reflection analyzing why it failed and how to avoid the trap on the next try.",
         "Core Novelty: Replaces weight updates with linguistic self-reflection stored in episodic memory, enabling agents to learn from test errors in-context.",
         "Empirical Results & Impact: Improved pass@1 accuracy on HumanEval from 68% to 91% by allowing up to three iterative self-reflective refinement turns."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -419,6 +508,9 @@
         "Plain-English Overview: Changing an API in a large codebase breaks callers across dozens of files. CodePlan builds an architectural dependency graph and formulates a step-by-step migration plan.",
         "Core Novelty: Combines search-based planning with static dependency graphs to orchestrate an ordered chain of contextual prompt invocations.",
         "Empirical Results & Impact: Successfully solved multi-file package migrations with 5x higher consistency than baseline single-file or greedy context generation techniques."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -439,6 +531,10 @@
         "Plain-English Overview: Designing computer chips involves millions of lines of hardware code (Verilog) and complex scripts. ChipNeMo showed that specialized AI models trained on internal chip blueprints can dramatically speed up hardware engineering.",
         "Core Novelty: Combines domain-adaptive pre-training on proprietary chip design data with retrieval-augmented generation (RAG) and domain-specific fine-tuning.",
         "Empirical Results & Impact: Enabled senior hardware engineers to answer complex architecture questions in seconds and automated repetitive hardware verification scripting across semiconductor R&D teams."
+      ],
+      "signals": [
+        "top-researchers",
+        "industry-dev-attention"
       ]
     },
     {
@@ -459,6 +555,9 @@
         "Plain-English Overview: Rather than asking one AI assistant to do everything, enterprise systems use specialized digital teams: one agent investigates the bug, another writes the fix, a third runs security audits, and a fourth reviews the pull request.",
         "Core Novelty: Employs decoupled shared message boards, branched workspace worktrees, and asynchronous heartbeat monitors to prevent deadlocks and context-window degradation.",
         "Empirical Results & Impact: Increases engineering throughput by up to 5x on maintenance, dependency migration, and regression hunting in enterprise codebases."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -479,6 +578,9 @@
         "Plain-English Overview: Developers often write unit tests that only verify obvious happy paths. Generative models analyze function signatures and synthesize edge-case assertions to fuzz corner cases.",
         "Core Novelty: Demonstrates that few-shot prompt conditioning on project conventions produces readable, idiomatic unit tests with high branch coverage.",
         "Empirical Results & Impact: Achieved significantly higher test readability and code coverage compared to legacy search-based test generation tools like EvoSuite."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -499,6 +601,9 @@
         "Plain-English Overview: Standard code fine-tuning datasets are often too simple. WizardCoder uses AI to evolve simple coding prompts into complex, multi-step engineering challenges.",
         "Core Novelty: Introduces Code Evol-Instruct, systematically adding constraints, deepening logic, and complicating control flows in training prompts.",
         "Empirical Results & Impact: Outperformed all open-source code models of its era, scoring 57.3% on HumanEval pass@1 with a 15B parameter footprint."
+      ],
+      "signals": [
+        "opensource-model"
       ]
     },
     {
@@ -519,6 +624,9 @@
         "Plain-English Overview: Creates an end-to-end virtual software company where digital employees (designers, coders, testers) converse in multi-turn chat to produce executable applications.",
         "Core Novelty: Establishes a conversational waterfall model where each software engineering phase is mediated through peer-agent dialogue and verification.",
         "Empirical Results & Impact: Demonstrated complete software generation (code, graphics, documentation) in under 7 minutes for less than $1 in API compute."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -539,6 +647,9 @@
         "Plain-English Overview: Instead of training AI only on static code files, OctoPack trains models on real Git commit messages and code diffs, teaching the AI how humans modify software.",
         "Core Novelty: Curated CommitPack, a 4TB dataset of git commits across 350 programming languages, turning diffs into natural instruction-tuning pairs.",
         "Empirical Results & Impact: Established OctoCoder, which surpassed existing open models on HumanEvalPack across Python, JavaScript, Java, C++, and Rust."
+      ],
+      "signals": [
+        "opensource-model"
       ]
     },
     {
@@ -559,6 +670,10 @@
         "Plain-English Overview: Built by a transparent global research consortium, StarCoder 2 provides open-weights foundation models for code, trained with opt-out mechanisms for software authors.",
         "Core Novelty: Introduced The Stack v2, expanding source code diversity with pull requests, documentation, Kaggle notebooks, and low-resource languages.",
         "Empirical Results & Impact: Set the new open gold-standard for 3B, 7B, and 15B parameter code models, matching models more than three times its size."
+      ],
+      "signals": [
+        "opensource-model",
+        "top-researchers"
       ]
     },
     {
@@ -579,6 +694,9 @@
         "Plain-English Overview: Deploying deep learning models onto new chip architectures requires building complex compiler passes. MLIR introduces reusable dialects to automate hardware lowering.",
         "Core Novelty: Multi-level intermediate representation allowing custom hardware dialects, progressive lowering, and automated affine loop transformations.",
         "Empirical Results & Impact: Became the industry standard foundation for AI hardware acceleration across major semiconductor and compiler ecosystems."
+      ],
+      "signals": [
+        "industry-dev-attention"
       ]
     },
     {
@@ -599,6 +717,9 @@
         "Plain-English Overview: Large enterprises run mission-critical legacy code that needs modernization. TransCoder proved that neural translation can convert code between C++, Java, and Python without parallel training data.",
         "Core Novelty: Employs unsupervised machine translation, cross-lingual masked language modeling, and automated unit-test back-translation.",
         "Empirical Results & Impact: Outperformed rule-based commercial translation tools with over 85% computational accuracy on unit test benchmarks."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -619,6 +740,11 @@
         "Plain-English Overview: Enterprises cannot send proprietary internal code to external APIs, but full model fine-tuning requires prohibitive GPU clusters. QLoRA enables fine-tuning on a single commodity GPU.",
         "Core Novelty: Introduces 4-bit NormalFloat (NF4) quantization, Double Quantization, and Paged Optimizers to fine-tune 65B models on 48GB VRAM.",
         "Empirical Results & Impact: Democratized enterprise model specialization, matching 16-bit full fine-tuning performance across code and reasoning tasks."
+      ],
+      "signals": [
+        "opensource-model",
+        "top-researchers",
+        "industry-dev-attention"
       ]
     },
     {
@@ -639,6 +765,10 @@
         "Plain-English Overview: Conducted a strict controlled scientific study where developers completed an identical web server task with or without AI coding assistance. Developers with AI completed the task 55.8% faster.",
         "Core Novelty: Rigorous randomized trial isolating developer experience levels, task completion rates, and cognitive friction metrics in software development.",
         "Empirical Results & Impact: Convinced enterprise engineering leadership globally to authorize widespread corporate deployment of AI coding assistants, proving substantial economic ROI."
+      ],
+      "signals": [
+        "top-researchers",
+        "industry-dev-attention"
       ]
     },
     {
@@ -659,6 +789,9 @@
         "Plain-English Overview: AutoGPT and BabyAGI captured global attention in 2023 by autonomously generating tasks, running them, and creating new tasks in an open-ended loop.",
         "Core Novelty: Documented critical loop termination failures, context drift, and ungrounded execution traps, defining the failure modes that later production systems resolved.",
         "Empirical Results & Impact: Paved the way for modern sandboxed, deterministic agent architectures with human-in-the-loop checkpoints."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -679,6 +812,9 @@
         "Plain-English Overview: Traditional document retrieval cuts text at arbitrary word limits, which breaks code functions in half. AST-aware chunking indexes full classes, functions, and docstrings as coherent units.",
         "Core Novelty: Introduces syntax-guided embedding indexers that preserve parent class definitions and interface types in retrieval headers.",
         "Empirical Results & Impact: Doubled retrieval precision and eliminated 80% of hallucinated API method calls in code completion prompts across monorepos."
+      ],
+      "signals": [
+        "industry-dev-attention"
       ]
     },
     {
@@ -699,6 +835,10 @@
         "Plain-English Overview: Meta released open-weights models trained specifically for code, offering specialized versions for Python and conversational coding with long context support.",
         "Core Novelty: Native support for fill-in-the-middle (FIM) training, allowing the model to complete code right in the center of an existing file by looking at both preceding and succeeding lines.",
         "Empirical Results & Impact: Established the backbone for self-hosted developer assistants across privacy-sensitive enterprise enterprises, achieving up to 53% pass@1 on HumanEval."
+      ],
+      "signals": [
+        "opensource-model",
+        "top-researchers"
       ]
     },
     {
@@ -719,6 +859,10 @@
         "Plain-English Overview: Challenged the industry narrative that AI had already solved software engineering, demonstrating that real-world bugs spanning multiple files stumped frontier models.",
         "Core Novelty: Created an automated dockerized evaluation environment comprising 2,294 real-world Python GitHub pull requests with unit test verification.",
         "Empirical Results & Impact: Proved that state-of-the-art models solved only 4.8% of issues in 2023, initiating intense industry R&D into agentic loops and planning architectures."
+      ],
+      "signals": [
+        "top-researchers",
+        "industry-dev-attention"
       ]
     },
     {
@@ -739,6 +883,9 @@
         "Plain-English Overview: Humans rarely write perfect code on the first draft; they write, review, and polish. Self-Refine instructs the model to inspect its own code, point out errors, and rewrite it.",
         "Core Novelty: Demonstrates that self-critique prompting consistently improves task performance across code generation, math reasoning, and readability tasks.",
         "Empirical Results & Impact: Boosted task performance by an average of 20% across multiple coding and algorithmic benchmarks without requiring any gradient fine-tuning."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -759,6 +906,9 @@
         "Plain-English Overview: When an enterprise releases a new internal framework, public AI models know nothing about it. This paper showed how to construct dynamic few-shot examples so models instantly learn the new syntax.",
         "Core Novelty: Discovered that including minimal synthetic type stubs and expected call sequences within context prompts achieved near fine-tuning accuracy.",
         "Empirical Results & Impact: Slashed internal developer error rates by 42% when adopting newly launched internal microservice SDKs."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -779,6 +929,9 @@
         "Plain-English Overview: Traditional metrics (like lines of code or commit counts) fail to measure true engineering effectiveness. DevEx introduces an empirical framework focusing on developer feedback loops and cognitive friction.",
         "Core Novelty: Formulates the three core dimensions of Developer Experience: Feedback Loops (speed of iteration), Cognitive Load (complexity of mental models), and Flow State (uninterrupted focus).",
         "Empirical Results & Impact: Adopted universally across engineering organizations to justify cloud development environments, automated CI test harnesses, and cognitive flow tooling."
+      ],
+      "signals": [
+        "industry-dev-attention"
       ]
     },
     {
@@ -799,6 +952,9 @@
         "Plain-English Overview: Standard AI models frequently invent fake function names or invalid arguments when calling external APIs. Gorilla was specifically trained to read API documentation and call APIs accurately.",
         "Core Novelty: Introduces retriever-aware training on TorchHub, HuggingFace, and TensorHub API collections, evaluating accuracy with AST sub-tree matching.",
         "Empirical Results & Impact: Dramatically outperformed GPT-4 in API calling accuracy while virtually eliminating hallucinated API parameters across enterprise cloud toolchains."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -819,6 +975,9 @@
         "Plain-English Overview: Taught language models to alternate between thinking out loud (Thought:) and taking actions (Action: Search, Bash, View) before observing results (Observation:).",
         "Core Novelty: Synergizes reasoning and acting in a unified conversational trace, allowing models to maintain state, track goals, and recover from unexpected environment errors.",
         "Empirical Results & Impact: The structural foundation upon which virtually all modern autonomous coding and research agents are architected."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -839,6 +998,9 @@
         "Plain-English Overview: Proved that AI models can solve new, unpublished algorithm problems involving complex math and logic that were never present in their training data.",
         "Core Novelty: Employs massive candidate generation (generating thousands of potential code samples) followed by automated clustering based on execution outputs.",
         "Empirical Results & Impact: Achieved an estimated top 54% ranking across simulated competitive programming contests with over 5,000 human participants."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -859,6 +1021,10 @@
         "Plain-English Overview: The landmark scientific paper that introduced the AI engine behind the original GitHub Copilot and defined how the world tests AI coding abilities.",
         "Core Novelty: Formulated the pass@k metric for code functional correctness, replacing traditional text similarity metrics (like BLEU) with real program execution.",
         "Empirical Results & Impact: The founding scientific document that launched the entire modern AI developer tools industry."
+      ],
+      "signals": [
+        "top-researchers",
+        "industry-dev-attention"
       ]
     },
     {
@@ -879,6 +1045,9 @@
         "Plain-English Overview: Traditional code models generate code purely by predicting the next word. CodeRL treats unit test pass/fail results as reinforcement rewards to guide the model.",
         "Core Novelty: Employs an actor network for program generation and a critic network to predict functional correctness before execution.",
         "Empirical Results & Impact: Achieved new state-of-the-art results on APPS benchmark, demonstrating that execution feedback is far superior to next-token prediction alone."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -899,6 +1068,9 @@
         "Plain-English Overview: Normal code models only generate code going downwards from top to bottom. InCoder could insert missing code into the middle of a file while reading both above and below it.",
         "Core Novelty: Applied causal masking training where random spans of code are replaced with sentinel tokens and generated at the end of the sequence.",
         "Empirical Results & Impact: Enabled modern IDE features like inline refactoring, automated type annotation, and missing docstring synthesis."
+      ],
+      "signals": [
+        "opensource-model"
       ]
     },
     {
@@ -919,6 +1091,9 @@
         "Plain-English Overview: Evaluated how well code models understand languages beyond Python, training an open model on 249 GB of code across 12 languages.",
         "Core Novelty: First systematic cross-linguistic study highlighting that models specialized in systems languages (like C) can outperform larger generalist models on low-level tasks.",
         "Empirical Results & Impact: Showed that PolyCoder surpassed OpenAI Codex in C language perplexity, emphasizing the importance of diverse open code training data."
+      ],
+      "signals": [
+        "opensource-model"
       ]
     },
     {
@@ -939,6 +1114,9 @@
         "Plain-English Overview: Demonstrated that a small, highly curated 1-billion parameter model trained on clean, permissively licensed code could beat models three times its size.",
         "Core Novelty: Enforced rigorous deduplication, Personally Identifiable Information (PII) redaction, and strict open-license filtering.",
         "Empirical Results & Impact: Proved that data quality and deduplication matter more than raw parameter count in code synthesis models."
+      ],
+      "signals": [
+        "opensource-model"
       ]
     },
     {
@@ -959,6 +1137,9 @@
         "Plain-English Overview: The first major academic study evaluating whether AI coding assistants accidentally write security vulnerabilities (like SQL injections and buffer overflows).",
         "Core Novelty: Formulated 89 cybersecurity evaluation scenarios across 1,689 generated programs to classify CWE security vulnerabilities.",
         "Empirical Results & Impact: Found that approximately 40% of generated programs contained security flaws, alerting the industry to create automated security guardrails in IDEs."
+      ],
+      "signals": [
+        "industry-dev-attention"
       ]
     },
     {
@@ -979,6 +1160,9 @@
         "Plain-English Overview: Google researchers created MBPP, a suite of 974 short crowd-sourced Python programming problems, to evaluate how code generation improves with model size.",
         "Core Novelty: Explored dialogue-based specification, scratchpad execution tracing, and few-shot program synthesis scaling laws.",
         "Empirical Results & Impact: Showed that model scale and few-shot prompting predict code synthesis performance following clean power laws, establishing MBPP as an industry-standard benchmark."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -999,6 +1183,9 @@
         "Plain-English Overview: Code generation isn't just writing code; it requires translating human intent into code and vice-versa. CodeXGLUE defined how the world benchmarks code understanding and generation.",
         "Core Novelty: Formulated 14 sub-tasks across 10 programming languages, standardizing benchmarks for code completion, translation, summarization, and defect detection.",
         "Empirical Results & Impact: The definitive benchmark that established standard evaluation protocols for modern code LLMs."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     },
     {
@@ -1019,6 +1206,9 @@
         "Plain-English Overview: Code is not just a sequence of words like a book; it has execution flow and variable dependencies. GraphCodeBERT taught models to understand data flow graphs directly.",
         "Core Novelty: Leverages data flow graph structures in the transformer pre-training objective, mapping how variables pass values between statements.",
         "Empirical Results & Impact: Achieved major improvements in code clone detection, code search, and automated vulnerability detection, foundational to modern semantic code navigation."
+      ],
+      "signals": [
+        "top-researchers"
       ]
     }
   ],
