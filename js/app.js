@@ -149,7 +149,8 @@ async function loadTab(tabId) {
 
   try {
     if (!cache[tabId]) {
-      const response = await fetch(TABS[tabId].file);
+      const tabConfig = TABS[tabId] || { file: `./data/${tabId}.json` };
+      const response = await fetch(tabConfig.file);
       if (!response.ok) throw new Error(`HTTP error ${response.status}`);
       cache[tabId] = await response.json();
     }
