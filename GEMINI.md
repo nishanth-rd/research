@@ -22,6 +22,7 @@ The application separates the static user interface from content data to optimiz
 * `data/transport.json` - Intelligent Transportation & Autonomous Mobility entries.
 * `data/enterprise.json` - AI-driven engineering practices, SDD paradigms, and roles.
 * `data/repos.json` - 10-year index of actively maintained open-source repositories & ML tools.
+* `data/usecases.json` - Active ML & EdgeAI industry use cases by sector and area.
 * `.github/workflows/deploy.yml` - Automated GitHub Pages deployment pipeline with CI test gate.
 
 ---

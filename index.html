@@ -45,9 +45,14 @@
         <span class="tab-tile-desc">Spec-Driven Development, Agentic Swarms, Evals, Trending Roles</span>
       </button>
 
-      <button class="tab-tile tab-tile-wide" data-tab="repos" type="button">
+      <button class="tab-tile" data-tab="repos" type="button">
         <span class="tab-tile-title">Popular Open-Source Repos & ML Tools (10-Year Index)</span>
-        <span class="tab-tile-desc">Actively Maintained GitHub Frameworks, LLM Serving, Kernels, MLOps & Agent Tooling (2016–2026)</span>
+        <span class="tab-tile-desc">Actively Maintained GitHub Frameworks, Serving, Kernels & MLOps (2016–2026)</span>
+      </button>
+
+      <button class="tab-tile" data-tab="usecases" type="button">
+        <span class="tab-tile-title">Top ML & EdgeAI Use Cases</span>
+        <span class="tab-tile-desc">Active Production Deployments by Industry Sector & ML/EdgeAI Area</span>
       </button>
     </nav>
 
@@ -57,8 +62,8 @@
         type="search" 
         id="search-input" 
         class="search-input" 
-        placeholder="Filter by keyword, topic, author, repo, tag (e.g. BitNet, MLA, PyTorch, vLLM, Spec-Driven)..."
-        aria-label="Filter research papers and repositories"
+        placeholder="Filter by keyword, topic, author, repo, sector, tag (e.g. BitNet, MLA, PyTorch, TinyML, WebGPU)..."
+        aria-label="Filter research papers, repositories, and use cases"
       >
     </div>
 
@@ -72,8 +77,13 @@
       <!-- Injected dynamically by app.js -->
     </div>
 
-    <!-- Category Filter Bar (Repos & ML Tools Tab) -->
-    <div class="category-filter-bar" id="category-filter-bar" aria-label="Filter by Tool Category" style="display: none;">
+    <!-- Category / Industry Sector Filter Bar (Repos & Use Cases Tabs) -->
+    <div class="category-filter-bar" id="category-filter-bar" aria-label="Filter by Group or Industry Sector" style="display: none;">
+      <!-- Injected dynamically by app.js -->
+    </div>
+
+    <!-- ML / EdgeAI Area Filter Bar (Use Cases Tab) -->
+    <div class="category-filter-bar" id="area-filter-bar" aria-label="Filter by ML or EdgeAI Area" style="display: none;">
       <!-- Injected dynamically by app.js -->
     </div>
 

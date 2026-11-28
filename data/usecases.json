@@ -1,0 +1,476 @@
+{
+  "tabId": "usecases",
+  "tabTitle": "Top ML & EdgeAI Use Cases (Active Adoption)",
+  "macroTrends": {
+    "title": "Active ML & EdgeAI Production Use Cases (Zero Legacy Hype)",
+    "timeframe": "Current Production Adoption (2025–2026)",
+    "disclaimer": "⚠️ Notice: AI-Generated synthesis curating actively deployed ML and EdgeAI use cases based on developer adoption, industry deployments, and systems research. Deprecated or expired patterns are excluded.",
+    "points": [
+      "On-Device & Browser Inference Replacing Cloud Round-Trips: Developers and device OEMs increasingly run quantized 1B–8B models locally via Apple Silicon, mobile NPUs (ExecuTorch, LiteRT), and browser WebGPU (WebLLM) to eliminate API latency and keep sensitive context private.",
+      "Hybrid Edge-Cloud Routing in Enterprise Software: Engineering teams combine fast local edge models for autocomplete, classification, and PII redaction with frontier cloud reasoning agents orchestrated via deterministic harnesses.",
+      "Sensor-Fused Edge AI at the Physical Frontier: Manufacturing, healthcare, and mobility sectors deploy real-time computer vision, 4D radar/LiDAR fusion, and TinyML vibration models on micro-NPUs and industrial gateways where connectivity drops are unacceptable.",
+      "Verifiable & Continuous Telemetry Loops: Organizations pair edge inference with federated/continuous evaluation pipelines so deployed models adapt safely without leaking raw clinical, financial, or factory-floor data."
+    ]
+  },
+  "categories": [
+    {
+      "id": "software-devtools",
+      "title": "Software & Developer Tools",
+      "description": "High-adoption ML and local EdgeAI workflows embedded directly into IDEs, terminals, CI/CD pipelines, and local developer workstations."
+    },
+    {
+      "id": "consumer-mobile",
+      "title": "Consumer Devices & Mobile EdgeAI",
+      "description": "Zero-cloud-latency on-device intelligence running on smartphone NPUs, laptops, wearables, and browser WebGPU runtimes."
+    },
+    {
+      "id": "automotive-mobility",
+      "title": "Automotive & Autonomous Mobility",
+      "description": "Safety-critical vehicle perception, all-weather sensor fusion, in-cabin monitoring, and cooperative V2X edge intelligence."
+    },
+    {
+      "id": "manufacturing-robotics",
+      "title": "Manufacturing & Physical Robotics",
+      "description": "Factory-floor TinyML predictive maintenance, automated optical inspection, and real-time Vision-Language-Action robotic manipulation."
+    },
+    {
+      "id": "healthcare-medtech",
+      "title": "Healthcare & Clinical MedTech",
+      "description": "Privacy-preserving medical imaging, continuous wearable biosignal monitoring, and localized clinical edge inference."
+    },
+    {
+      "id": "retail-finance-security",
+      "title": "Retail, Finance & Cybersecurity",
+      "description": "Store-edge vision analytics, real-time streaming fraud scoring, and autonomous endpoint/network anomaly defense."
+    },
+    {
+      "id": "telecom-energy-infra",
+      "title": "Telecom, Energy & Smart Infrastructure",
+      "description": "Grid demand forecasting, 5G edge network slicing, and municipal traffic optimization running on distributed roadside nodes."
+    }
+  ],
+  "areas": [
+    {
+      "id": "edge-on-device",
+      "title": "EdgeAI & On-Device Inference"
+    },
+    {
+      "id": "agentic-code-ml",
+      "title": "Agentic & Code ML"
+    },
+    {
+      "id": "vision-multimodal",
+      "title": "Edge Vision & Multimodal"
+    },
+    {
+      "id": "predictive-timeseries",
+      "title": "Predictive & Time-Series ML"
+    },
+    {
+      "id": "physical-robotics",
+      "title": "Physical AI & Robotics"
+    }
+  ],
+  "usecases": [
+    {
+      "id": "uc-local-coding-copilot-edge",
+      "year": 2026,
+      "category": "software-devtools",
+      "area": "agentic-code-ml",
+      "areaLabel": "Agentic & Code ML",
+      "deploymentMode": "Local Workstation / Laptop NPU",
+      "title": "Local-First Coding Agents & Sub-50ms Tab Autocomplete",
+      "authors": "Adopted by: Software Engineers, Security-Sensitive Enterprises",
+      "tags": ["Local LLM", "llama.cpp", "MLX", "Code Completion"],
+      "signals": ["opensource-model", "industry-dev-attention"],
+      "paperUrl": "https://github.com/ggml-org/llama.cpp",
+      "isRecommended": true,
+      "teaser": "Developers run quantized 3B–14B open code models locally for instant inline completion and private repo editing without sending proprietary source code to external clouds.",
+      "summaryPoints": [
+        "Plain-English Overview: Instead of paying per-token cloud latency for every keystroke, engineering teams run quantized code models directly on developer laptops via llama.cpp, Ollama, or MLX.",
+        "ML & EdgeAI Architecture: Combines Fill-in-the-Middle (FIM) quantized weights (Q4_K_M / 4-bit MLX) with speculative decoding and local tree-sitter repository context.",
+        "Active Adoption & Impact: Delivers sub-50ms keystroke suggestions offline on flights or air-gapped networks while satisfying strict enterprise IP compliance."
+      ]
+    },
+    {
+      "id": "uc-multi-file-swe-harness",
+      "year": 2026,
+      "category": "software-devtools",
+      "area": "agentic-code-ml",
+      "areaLabel": "Agentic & Code ML",
+      "deploymentMode": "Hybrid Local Harness + Cloud/Local LLM",
+      "title": "Autonomous Multi-File Issue Resolution & Automated PR Verification",
+      "authors": "Adopted by: Platform Teams, OSS Maintainers, AI Systems Researchers",
+      "tags": ["Coding Harnesses", "SWE-bench", "Test Verification", "Git Worktrees"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://arxiv.org/abs/2609.00006",
+      "isRecommended": true,
+      "teaser": "Production engineering teams deploy sandboxed coding harnesses that reproduce bugs, patch multiple files, run test suites, and verify diffs before human review.",
+      "summaryPoints": [
+        "Plain-English Overview: Single-turn chat snippets are obsolete for real repos; modern coding agents operate inside deterministic harnesses with shell, linter, and test-runner feedback loops.",
+        "ML & EdgeAI Architecture: Pairs reasoning-tuned LLMs with local AST search, isolated git worktrees, and edge/local verifier models to prune failing edits early.",
+        "Active Adoption & Impact: Standard workflow across high-velocity engineering orgs for backlog triage, dependency migrations, and automated regression test generation."
+      ]
+    },
+    {
+      "id": "uc-edge-eval-ci-gate",
+      "year": 2026,
+      "category": "software-devtools",
+      "area": "predictive-timeseries",
+      "areaLabel": "Predictive & Time-Series ML",
+      "deploymentMode": "Hybrid CI Runner / Local Quantized Judge",
+      "title": "Continuous Eval Gates & On-Premise Guardrail Classification",
+      "authors": "Adopted by: MLOps Engineers, AI Product Teams",
+      "tags": ["Eval Harness", "Guardrails", "CI/CD", "Small Classifier"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/EleutherAI/lm-evaluation-harness",
+      "isRecommended": false,
+      "teaser": "Teams run fast compact safety/hallucination classifiers at the edge of API gateways alongside automated eval gates on every model or prompt change.",
+      "summaryPoints": [
+        "Plain-English Overview: Before prompts or model weights reach production, CI pipelines run statistical eval suites and deploy lightweight local guardrail models in front of user traffic.",
+        "ML & EdgeAI Architecture: Uses distilled encoder classifiers and quantized judge models running on gateway CPUs/NPUs with sub-15ms overhead alongside lm-evaluation-harness.",
+        "Active Adoption & Impact: Prevents silent accuracy regressions and blocks prompt-injection or PII leaks without adding heavy cloud inference bills."
+      ]
+    },
+    {
+      "id": "uc-mobile-npu-assistant",
+      "year": 2026,
+      "category": "consumer-mobile",
+      "area": "edge-on-device",
+      "areaLabel": "EdgeAI & On-Device Inference",
+      "deploymentMode": "Smartphone NPU / ExecuTorch",
+      "title": "On-Device Smartphone Summarization, Rewriting & Private Memory",
+      "authors": "Adopted by: Mobile OS Teams, App Developers, Device OEMs",
+      "tags": ["Mobile NPU", "ExecuTorch", "4-Bit Quantization", "Offline AI"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://arxiv.org/abs/2603.15954",
+      "isRecommended": true,
+      "teaser": "Billions of consumer devices now execute 0.5B–3B instruction models directly on mobile NPUs and CPUs for private notification triage and offline writing.",
+      "summaryPoints": [
+        "Plain-English Overview: Summarizing messages, drafting replies, and searching personal notes happens directly on the phone chip without uploading private user data to cloud servers.",
+        "ML & EdgeAI Architecture: Leverages latency-guided architectures (such as MobileLLM-Flash), 4-bit/sub-byte weight packing, and ExecuTorch/XNNPACK NPU delegates.",
+        "Active Adoption & Impact: Cuts cloud inference expenses for high-frequency mobile features while delivering instant zero-connectivity responsiveness."
+      ]
+    },
+    {
+      "id": "uc-webgpu-browser-edgeai",
+      "year": 2026,
+      "category": "consumer-mobile",
+      "area": "edge-on-device",
+      "areaLabel": "EdgeAI & On-Device Inference",
+      "deploymentMode": "Client Browser WebGPU (Zero Server)",
+      "title": "Zero-Server Browser EdgeAI via WebGPU (WebLLM & ONNX Web)",
+      "authors": "Adopted by: Web App Builders, Privacy-First SaaS Teams",
+      "tags": ["WebGPU", "WebLLM", "Zero-Backend", "Client-Side ML"],
+      "signals": ["opensource-model", "industry-dev-attention"],
+      "paperUrl": "https://github.com/mlc-ai/web-llm",
+      "isRecommended": false,
+      "teaser": "Web applications compile quantized LLMs, embeddings, and Whisper transcription directly into browser WebGPU shaders so user documents never leave the tab.",
+      "summaryPoints": [
+        "Plain-English Overview: Users open a web app and run local document Q&A, translation, or audio transcription using their own laptop GPU inside the browser.",
+        "ML & EdgeAI Architecture: Compiles 4-bit quantized models into WebAssembly + WebGPU compute kernels via MLC WebLLM and ONNX Runtime Web.",
+        "Active Adoption & Impact: Eliminates per-user GPU server bills for developer tools, note apps, and client-side privacy workflows."
+      ]
+    },
+    {
+      "id": "uc-edge-hearing-speech-dsp",
+      "year": 2026,
+      "category": "consumer-mobile",
+      "area": "edge-on-device",
+      "areaLabel": "EdgeAI & On-Device Inference",
+      "deploymentMode": "Ultra-Low-Power Wearable DSP / MCU",
+      "title": "Real-Time Neural Speech Enhancement & Live Translation on Wearables",
+      "authors": "Adopted by: Audio Hardware Engineers, Hearables & AR Teams",
+      "tags": ["Audio EdgeAI", "Wearables", "Sub-10ms DSP", "Whisper"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/pytorch/executorch",
+      "isRecommended": false,
+      "teaser": "Earbuds, hearing aids, and smart glasses execute tiny neural denoising and streaming speech models locally in under 10 milliseconds.",
+      "summaryPoints": [
+        "Plain-English Overview: Isolating a single speaker's voice in a loud restaurant cannot wait for cloud round-trips; tiny neural audio models run continuously on milli-watt wearable DSPs.",
+        "ML & EdgeAI Architecture: Quantized streaming conv-recurrent networks and compact speech encoders deployed via ExecuTorch and microcontroller NPU toolchains.",
+        "Active Adoption & Impact: Powers mainstream active voice isolation, clinical hearing assistance, and offline live captions across consumer audio devices."
+      ]
+    },
+    {
+      "id": "uc-adas-perception-vla",
+      "year": 2026,
+      "category": "automotive-mobility",
+      "area": "vision-multimodal",
+      "areaLabel": "Edge Vision & Multimodal",
+      "deploymentMode": "In-Vehicle Zonal Edge Compute SoC",
+      "title": "End-to-End ADAS Perception & Multimodal Trajectory Planning",
+      "authors": "Adopted by: Automotive OEMs, Autonomous Fleet Engineers",
+      "tags": ["ADAS", "End-to-End AV", "Automotive Edge", "Zonal Compute"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://arxiv.org/abs/2410.23262",
+      "isRecommended": true,
+      "teaser": "Vehicles run unified multi-camera perception and planning models directly on automotive-grade edge SoCs for deterministic sub-50ms hazard avoidance.",
+      "summaryPoints": [
+        "Plain-English Overview: Modern driver-assistance stacks replace brittle hand-coded rules with unified neural networks processing surround cameras and depth sensors locally in the vehicle.",
+        "ML & EdgeAI Architecture: Quantized INT8/FP8 vision-action transformers and latent world models compiled for safety-certified automotive NPUs.",
+        "Active Adoption & Impact: Improves lane-keeping, unprotected turn handling, and rare road-hazard generalization with zero cellular dependency."
+      ]
+    },
+    {
+      "id": "uc-all-weather-4d-radar",
+      "year": 2026,
+      "category": "automotive-mobility",
+      "area": "vision-multimodal",
+      "areaLabel": "Edge Vision & Multimodal",
+      "deploymentMode": "Vehicle Edge Sensor-Fusion Pipeline",
+      "title": "All-Weather 4D Imaging Radar & LiDAR Fusion for Fleet Safety",
+      "authors": "Adopted by: Trucking Autonomy Teams, Tier-1 Sensor Suppliers",
+      "tags": ["4D Radar", "LiDAR Fusion", "Adverse Weather", "Edge Perception"],
+      "signals": ["opensource-model", "top-researchers"],
+      "paperUrl": "https://arxiv.org/abs/2408.03677",
+      "isRecommended": false,
+      "teaser": "Autonomous trucks and robotaxis fuse Doppler 4D millimeter-wave radar with LiDAR at the vehicle edge to maintain detection through dense fog, rain, and snow.",
+      "summaryPoints": [
+        "Plain-English Overview: When snow or heavy rain blinds optical cameras, 4D radar penetrates weather particles and supplies exact radial velocity to keep vehicles safe.",
+        "ML & EdgeAI Architecture: Reliability-gated cross-modal fusion models (such as L4DR) running in real time on embedded vehicle accelerators.",
+        "Active Adoption & Impact: Unlocks reliable all-weather logistics corridors and commercial robotaxi uptime during severe meteorological events."
+      ]
+    },
+    {
+      "id": "uc-in-cabin-driver-monitoring",
+      "year": 2026,
+      "category": "automotive-mobility",
+      "area": "edge-on-device",
+      "areaLabel": "EdgeAI & On-Device Inference",
+      "deploymentMode": "In-Cabin Edge Camera NPU",
+      "title": "Privacy-Preserving In-Cabin Driver Gaze, Fatigue & Occupant Monitoring",
+      "authors": "Adopted by: Automotive Safety Teams, Regulatory Compliance Engineers",
+      "tags": ["Driver Monitoring", "Edge Vision", "Automotive Safety", "Privacy"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/openvinotoolkit/openvino",
+      "isRecommended": false,
+      "teaser": "Lightweight infrared vision models run strictly inside the cockpit SoC to detect drowsiness and distraction in real time without recording or transmitting cabin video.",
+      "summaryPoints": [
+        "Plain-English Overview: Mandated across modern vehicle safety ratings, cabin cameras detect micro-sleeps, gaze drift, and child presence entirely inside local vehicle memory.",
+        "ML & EdgeAI Architecture: Ultra-compact INT8 facial-landmark and head-pose CNNs/ViTs running on dedicated cockpit NPUs under strict thermal limits.",
+        "Active Adoption & Impact: Meets Euro NCAP safety standards with zero cloud bandwidth and complete occupant privacy."
+      ]
+    },
+    {
+      "id": "uc-tinyml-predictive-maintenance",
+      "year": 2026,
+      "category": "manufacturing-robotics",
+      "area": "predictive-timeseries",
+      "areaLabel": "Predictive & Time-Series ML",
+      "deploymentMode": "Industrial MCU / Sensor Node (<5mW)",
+      "title": "TinyML Vibration, Acoustic & Thermal Predictive Maintenance",
+      "authors": "Adopted by: Factory Automation Engineers, Industrial IoT Teams",
+      "tags": ["TinyML", "Predictive Maintenance", "Anomaly Detection", "IIoT"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/mlcommons/tiny",
+      "isRecommended": true,
+      "teaser": "Sub-megabyte neural anomaly detectors embedded directly inside motor and turbine sensors flag bearing wear weeks before failure without streaming raw telemetry.",
+      "summaryPoints": [
+        "Plain-English Overview: Factories attach smart vibration and acoustic sensors to motors and pumps that learn normal operating signatures and emit alerts only when wear begins.",
+        "ML & EdgeAI Architecture: Compact autoencoders and quantized 1D-CNNs benchmarked via MLPerf Tiny running on ARM Cortex-M and RISC-V microcontrollers.",
+        "Active Adoption & Impact: Cuts unplanned assembly-line downtime dramatically while extending sensor battery life to years."
+      ]
+    },
+    {
+      "id": "uc-edge-aoi-defect-inspection",
+      "year": 2026,
+      "category": "manufacturing-robotics",
+      "area": "vision-multimodal",
+      "areaLabel": "Edge Vision & Multimodal",
+      "deploymentMode": "Factory-Floor Industrial Edge NPU / GPU",
+      "title": "High-Speed Automated Optical Defect Inspection on Production Lines",
+      "authors": "Adopted by: Semiconductor Fabs, Electronics & Packaging Plants",
+      "tags": ["Defect Detection", "Edge Vision", "YOLO/ONNX", "Quality Control"],
+      "signals": ["opensource-model", "industry-dev-attention"],
+      "paperUrl": "https://github.com/ultralytics/ultralytics",
+      "isRecommended": false,
+      "teaser": "High-frame-rate edge cameras run quantized detection and segmentation models right above conveyor belts to catch micro-defects at line speed.",
+      "summaryPoints": [
+        "Plain-English Overview: Inspecting PCBs, welds, and pharmaceutical vials at hundreds of units per minute requires instant on-line vision decisions with zero network jitter.",
+        "ML & EdgeAI Architecture: Open-source detectors (YOLO/segmentation models) exported to ONNX/TensorRT/OpenVINO running on ruggedized factory edge boxes.",
+        "Active Adoption & Impact: Replaces error-prone manual sampling with 100% continuous inline quality inspection."
+      ]
+    },
+    {
+      "id": "uc-vla-robotic-manipulation",
+      "year": 2026,
+      "category": "manufacturing-robotics",
+      "area": "physical-robotics",
+      "areaLabel": "Physical AI & Robotics",
+      "deploymentMode": "On-Robot Embedded Compute Module",
+      "title": "Compact Vision-Language-Action (VLA) Control for Warehouse & Assembly Robots",
+      "authors": "Adopted by: Robotics Engineers, Logistics Automation Researchers",
+      "tags": ["TinyVLA", "Physical AI", "Robotic Manipulation", "Edge Control"],
+      "signals": ["opensource-model", "top-researchers"],
+      "paperUrl": "https://arxiv.org/abs/2409.12514",
+      "isRecommended": true,
+      "teaser": "Mobile manipulators and cobots run distilled VLA + diffusion policies locally at 30–50Hz to grasp varied objects without hard-coded pick trajectories.",
+      "summaryPoints": [
+        "Plain-English Overview: Warehouse and factory arms previously broke whenever parts shifted orientation; compact VLA models let robots adapt visually in real time on onboard chips.",
+        "ML & EdgeAI Architecture: Lightweight multimodal backbones paired with diffusion action heads (such as TinyVLA) quantized onto robot edge modules.",
+        "Active Adoption & Impact: Slashes deployment reprogramming time for bin picking, kitting, and unstructured logistics sorting."
+      ]
+    },
+    {
+      "id": "uc-clinical-edge-radiology-monai",
+      "year": 2026,
+      "category": "healthcare-medtech",
+      "area": "vision-multimodal",
+      "areaLabel": "Edge Vision & Multimodal",
+      "deploymentMode": "On-Premise Hospital / Scanner Edge Server",
+      "title": "On-Premise Medical Imaging Triage & Portable Ultrasound Guidance",
+      "authors": "Adopted by: Clinical AI Researchers, MedTech Imaging Engineers",
+      "tags": ["MONAI", "Medical Imaging", "On-Premise AI", "HIPAA Privacy"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/Project-MONAI/MONAI",
+      "isRecommended": true,
+      "teaser": "Hospitals and portable diagnostic scanners run PyTorch/MONAI segmentation and triage models inside local clinical hardware so patient scans never exit hospital walls.",
+      "summaryPoints": [
+        "Plain-English Overview: Radiology departments and point-of-care ultrasound devices flag critical strokes, nodules, and scan anomalies immediately inside local hospital infrastructure.",
+        "ML & EdgeAI Architecture: 3D U-Net and vision-transformer pipelines built with Project MONAI and compiled with TensorRT/ONNX Runtime for scanner-adjacent edge GPUs.",
+        "Active Adoption & Impact: Cuts critical diagnostic triage time from hours to seconds while maintaining strict HIPAA and GDPR data residency."
+      ]
+    },
+    {
+      "id": "uc-wearable-ecg-biosignal-edge",
+      "year": 2026,
+      "category": "healthcare-medtech",
+      "area": "predictive-timeseries",
+      "areaLabel": "Predictive & Time-Series ML",
+      "deploymentMode": "Medical Patch / Smartwatch Edge MCU",
+      "title": "Continuous Wearable ECG Arrhythmia & Glucose Trend Edge Inference",
+      "authors": "Adopted by: Digital Health Engineers, Biosensor Teams",
+      "tags": ["Biosignals", "Wearable EdgeAI", "ECG", "Federated Learning"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/microsoft/onnxruntime",
+      "isRecommended": false,
+      "teaser": "Medical wearables detect atrial fibrillation and metabolic spikes locally on ultra-low-power sensor chips, syncing only compressed clinical events.",
+      "summaryPoints": [
+        "Plain-English Overview: Continuous health patches cannot stream raw 24/7 waveforms over Bluetooth without draining batteries; on-device models filter noise and catch events immediately.",
+        "ML & EdgeAI Architecture: Quantized 1D temporal CNNs and state-space time-series models deployed with ONNX Runtime Mobile and federated weight updates.",
+        "Active Adoption & Impact: Enables multi-day continuous clinical monitoring outside hospitals with immediate patient and physician alerting."
+      ]
+    },
+    {
+      "id": "uc-smart-retail-shelf-checkout",
+      "year": 2026,
+      "category": "retail-finance-security",
+      "area": "vision-multimodal",
+      "areaLabel": "Edge Vision & Multimodal",
+      "deploymentMode": "In-Store Edge NPU Appliance",
+      "title": "In-Store Edge Vision for Real-Time Inventory, Queue & Loss Prevention",
+      "authors": "Adopted by: Retail Tech Teams, Store Operations Engineers",
+      "tags": ["Smart Retail", "Edge NPU", "Shelf Analytics", "Multi-Stream Vision"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://arxiv.org/abs/2609.13166",
+      "isRecommended": false,
+      "teaser": "Retail stores process dozens of shelf and checkout camera feeds locally on compact NPU appliances to spot stockouts and scan anomalies without cloud video egress.",
+      "summaryPoints": [
+        "Plain-English Overview: Streaming raw HD video from thousands of retail aisles to the cloud is cost-prohibitive; store-level edge NPU boxes analyze streams locally in real time.",
+        "ML & EdgeAI Architecture: Multi-stream INT8 vision detectors running on discrete ASIC NPUs (evaluated in modern NPU benchmarks) emitting lightweight JSON inventory events.",
+        "Active Adoption & Impact: Reduces out-of-stock shelf hours and checkout shrinkage while keeping customer imagery inside local store appliances."
+      ]
+    },
+    {
+      "id": "uc-realtime-fraud-edge-scoring",
+      "year": 2026,
+      "category": "retail-finance-security",
+      "area": "predictive-timeseries",
+      "areaLabel": "Predictive & Time-Series ML",
+      "deploymentMode": "Low-Latency Payment Gateway Edge (<5ms)",
+      "title": "Sub-5ms Real-Time Payment Fraud & Graph Anomaly Scoring",
+      "authors": "Adopted by: FinTech ML Teams, Risk & Fraud Engineers",
+      "tags": ["Fraud Detection", "Sub-5ms Inference", "Tabular + Graph ML", "ONNX"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/scikit-learn/scikit-learn",
+      "isRecommended": true,
+      "teaser": "Payment processors evaluate gradient-boosted ensembles and compact neural graph embeddings inline at regional edge POPs before authorizing card transactions.",
+      "summaryPoints": [
+        "Plain-English Overview: Every card swipe or instant transfer passes through inline ML risk models that must score fraud likelihood in single-digit milliseconds.",
+        "ML & EdgeAI Architecture: Tree ensembles (XGBoost/LightGBM/scikit-learn) and compact sequence encoders compiled via ONNX Runtime at regional payment gateways.",
+        "Active Adoption & Impact: Blocks account-takeover and synthetic payment bursts instantly while keeping false declines minimal."
+      ]
+    },
+    {
+      "id": "uc-endpoint-cyber-anomaly-edge",
+      "year": 2026,
+      "category": "retail-finance-security",
+      "area": "edge-on-device",
+      "areaLabel": "EdgeAI & On-Device Inference",
+      "deploymentMode": "Endpoint Agent / Network Edge Appliance",
+      "title": "On-Device Endpoint Threat Detection & Zero-Trust Network Anomaly ML",
+      "authors": "Adopted by: SecOps Engineers, Cloud & IoT Security Teams",
+      "tags": ["Cybersecurity ML", "Endpoint Edge", "Anomaly Detection", "Zero-Trust"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/microsoft/onnxruntime",
+      "isRecommended": false,
+      "teaser": "Lightweight sequence and behavioral ML models run inside endpoint security agents and edge routers to quarantine ransomware and lateral movement offline.",
+      "summaryPoints": [
+        "Plain-English Overview: Modern ransomware encrypts local disks faster than cloud SOC alerts return; endpoint agents evaluate syscall and packet anomalies directly on the host.",
+        "ML & EdgeAI Architecture: Sub-10MB quantized behavioral classifiers and flow-anomaly models embedded into C++/Rust endpoint daemons via ONNX Runtime.",
+        "Active Adoption & Impact: Halts zero-day payload execution and anomalous IoT beaconing even when endpoints are disconnected from central telemetry."
+      ]
+    },
+    {
+      "id": "uc-smart-grid-edge-forecasting",
+      "year": 2026,
+      "category": "telecom-energy-infra",
+      "area": "predictive-timeseries",
+      "areaLabel": "Predictive & Time-Series ML",
+      "deploymentMode": "Substation & Microgrid Edge Controller",
+      "title": "Distributed Smart-Grid Load Balancing & Solar/Battery Edge Forecasting",
+      "authors": "Adopted by: Energy Systems Engineers, Grid Operators",
+      "tags": ["Smart Grid", "Energy Forecasting", "Edge Telemetry", "Microgrids"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/IBM/AssetOpsBench",
+      "isRecommended": false,
+      "teaser": "Substation edge gateways forecast hyper-local EV charging spikes and solar fluctuations to dispatch battery storage autonomously within seconds.",
+      "summaryPoints": [
+        "Plain-English Overview: Rapid swings from rooftop solar and EV fast-chargers require millisecond local grid balancing at neighborhood substations.",
+        "ML & EdgeAI Architecture: Lightweight probabilistic time-series forecasters and reinforcement-learning dispatch policies deployed on ruggedized substation edge nodes.",
+        "Active Adoption & Impact: Stabilizes grid frequency, defers costly transformer upgrades, and optimizes distributed renewable integration."
+      ]
+    },
+    {
+      "id": "uc-5g-v2x-roadside-edge",
+      "year": 2026,
+      "category": "telecom-energy-infra",
+      "area": "vision-multimodal",
+      "areaLabel": "Edge Vision & Multimodal",
+      "deploymentMode": "Roadside Edge Unit (RSU) + 5G MEC",
+      "title": "Roadside 5G-V2X Intersection Blind-Spot & Traffic Signal Optimization",
+      "authors": "Adopted by: Telecom MEC Architects, Smart City Mobility Teams",
+      "tags": ["C-V2X", "Roadside Edge", "Traffic AI", "Multi-Access Edge"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://arxiv.org/abs/2605.24098",
+      "isRecommended": false,
+      "teaser": "Intersection roadside units fuse pole-mounted camera/LiDAR streams at the 5G edge to warn approaching vehicles of occluded pedestrians and adapt signal timing.",
+      "summaryPoints": [
+        "Plain-English Overview: Smart intersections see around blind corners for connected vehicles and adjust traffic light phases dynamically based on real-time multimodal flow.",
+        "ML & EdgeAI Architecture: Multi-access edge computing (MEC) nodes running cooperative perception and depth-driven V2X reasoning (such as D2-V2X) over URLLC links.",
+        "Active Adoption & Impact: Cuts urban intersection wait times and prevents occluded vulnerable-road-user collisions."
+      ]
+    },
+    {
+      "id": "uc-telecom-ran-edge-optimization",
+      "year": 2026,
+      "category": "telecom-energy-infra",
+      "area": "predictive-timeseries",
+      "areaLabel": "Predictive & Time-Series ML",
+      "deploymentMode": "Base-Station RAN Intelligent Controller (RIC)",
+      "title": "AI-Native 5G/6G RAN Energy Saving & Predictive Traffic Slicing",
+      "authors": "Adopted by: Telecom Network Engineers, Edge Infrastructure Teams",
+      "tags": ["AI-RAN", "5G Edge", "Network Slicing", "Power Optimization"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/ray-project/ray",
+      "isRecommended": false,
+      "teaser": "Cell-site edge controllers run real-time ML traffic predictors to put idle radio bands to sleep and allocate ultra-low-latency slices for industrial traffic.",
+      "summaryPoints": [
+        "Plain-English Overview: Radio access networks consume huge energy during quiet hours; edge ML models predict cell-tower traffic minute by minute to throttle power safely.",
+        "ML & EdgeAI Architecture: Distributed RL and time-series forecasting pipelines trained on Ray clusters and deployed inside near-RT RAN Intelligent Controllers.",
+        "Active Adoption & Impact: Delivers double-digit tower energy savings while guaranteeing SLA latency for mission-critical edge IoT slices."
+      ]
+    }
+  ]
+}

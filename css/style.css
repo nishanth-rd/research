@@ -388,6 +388,15 @@ body {
   border-radius: 9999px;
 }
 
+.area-badge {
+  font-size: 0.72rem;
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(129, 140, 248, 0.32);
+  padding: 0.12rem 0.5rem;
+  border-radius: 5px;
+}
+
 /* Macro Trends Hero Card */
 .macro-trends-card {
   background: linear-gradient(135deg, rgba(21, 36, 62, 0.95) 0%, rgba(15, 26, 46, 0.95) 100%);

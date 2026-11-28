@@ -10,7 +10,7 @@ const path = require('path');
 
 const ROOT_DIR = __dirname;
 const DATA_DIR = path.join(ROOT_DIR, 'data');
-const EXPECTED_TABS = ['ai', 'edge', 'transport', 'enterprise', 'repos'];
+const EXPECTED_TABS = ['ai', 'edge', 'transport', 'enterprise', 'repos', 'usecases'];
 const ALLOWED_SIGNALS = new Set([
   'opensource-model',
   'top-researchers',
@@ -175,7 +175,10 @@ EXPECTED_TABS.forEach(tabId => {
   }
 
   // Item checks (no fixed upper cap per tab)
-  const items = (data.papers || []).concat(data.paradigms || []).concat(data.repos || []);
+  const items = (data.papers || [])
+    .concat(data.paradigms || [])
+    .concat(data.repos || [])
+    .concat(data.usecases || []);
   if (items.length === 0) {
     error(`data/${fileName} contains zero content records`);
   }
@@ -183,6 +186,9 @@ EXPECTED_TABS.forEach(tabId => {
 
   const validCategoryIds = new Set(
     Array.isArray(data.categories) ? data.categories.map(c => c.id).filter(Boolean) : []
+  );
+  const validAreaIds = new Set(
+    Array.isArray(data.areas) ? data.areas.map(a => a.id).filter(Boolean) : []
   );
 
   items.forEach((item, idx) => {
@@ -224,6 +230,18 @@ EXPECTED_TABS.forEach(tabId => {
         error(`${prefix}: repos item missing repoSlug`);
       }
     }
+
+    if (tabId === 'usecases') {
+      if (!item.category || !validCategoryIds.has(item.category)) {
+        error(`${prefix}: usecases item missing valid category (industry sector) matching data.categories`);
+      }
+      if (!item.area || !validAreaIds.has(item.area)) {
+        error(`${prefix}: usecases item missing valid area matching data.areas`);
+      }
+      if (!item.deploymentMode || typeof item.deploymentMode !== 'string') {
+        error(`${prefix}: usecases item missing deploymentMode`);
+      }
+    }
     
     if (!item.paperUrl || !item.paperUrl.startsWith('https://')) {
       error(`${prefix}: paperUrl must be a secure https:// link, found: "${item.paperUrl}"`);
@@ -256,6 +274,16 @@ EXPECTED_TABS.forEach(tabId => {
   if (tabId === 'repos') {
     if (!Array.isArray(data.categories) || data.categories.length === 0) {
       error('data/repos.json missing categories array');
+    }
+  }
+
+  // Special checks for Tab 6 (Top ML & EdgeAI Use Cases)
+  if (tabId === 'usecases') {
+    if (!Array.isArray(data.categories) || data.categories.length === 0) {
+      error('data/usecases.json missing categories (industry sectors) array');
+    }
+    if (!Array.isArray(data.areas) || data.areas.length === 0) {
+      error('data/usecases.json missing areas array');
     }
   }
 

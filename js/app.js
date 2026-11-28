@@ -5,6 +5,7 @@ let currentSearch = '';
 let selectedYear = 'all';
 let selectedSignal = 'all';
 let selectedCategory = 'all';
+let selectedArea = 'all';
 
 // DOM Elements
 const contentContainer = document.getElementById('content-container');
@@ -13,6 +14,7 @@ const searchInput = document.getElementById('search-input');
 const yearFilterBar = document.getElementById('year-filter-bar');
 const signalFilterBar = document.getElementById('signal-filter-bar');
 const categoryFilterBar = document.getElementById('category-filter-bar');
+const areaFilterBar = document.getElementById('area-filter-bar');
 const modalOverlay = document.getElementById('modal-overlay');
 const modalCloseBtn = document.getElementById('modal-close-btn');
 const modalTitle = document.getElementById('modal-title');
@@ -27,7 +29,8 @@ const TABS = {
   edge: { file: './data/edge.json' },
   transport: { file: './data/transport.json' },
   enterprise: { file: './data/enterprise.json' },
-  repos: { file: './data/repos.json' }
+  repos: { file: './data/repos.json' },
+  usecases: { file: './data/usecases.json' }
 };
 
 // Cross-Tab Signal Filter Definitions
@@ -58,6 +61,7 @@ function setupEventListeners() {
       currentSearch = '';
       selectedSignal = 'all';
       selectedCategory = 'all';
+      selectedArea = 'all';
       if (searchInput) searchInput.value = '';
       loadTab(currentTab);
     });
@@ -67,8 +71,7 @@ function setupEventListeners() {
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
       currentSearch = e.target.value.toLowerCase().trim();
-      renderSignalPills();
-      if (currentTab === 'repos') renderCategoryPills();
+      refreshFilterBars();
       renderCurrentTab();
     });
   }
@@ -93,7 +96,10 @@ function setupEventListeners() {
 
 function getTabItems(data) {
   if (!data) return [];
-  return (data.papers || []).concat(data.paradigms || []).concat(data.repos || []);
+  return (data.papers || [])
+    .concat(data.paradigms || [])
+    .concat(data.repos || [])
+    .concat(data.usecases || []);
 }
 
 function matchesSearch(item) {
@@ -103,8 +109,10 @@ function matchesSearch(item) {
   const matchTags = (item.tags || []).some(t => t.toLowerCase().includes(currentSearch));
   const matchAuthors = (item.authors || '').toLowerCase().includes(currentSearch);
   const matchSlug = (item.repoSlug || '').toLowerCase().includes(currentSearch);
+  const matchArea = (item.areaLabel || '').toLowerCase().includes(currentSearch);
+  const matchDeploy = (item.deploymentMode || '').toLowerCase().includes(currentSearch);
   const matchYear = String(item.year || '').includes(currentSearch);
-  return matchTitle || matchTeaser || matchTags || matchAuthors || matchSlug || matchYear;
+  return matchTitle || matchTeaser || matchTags || matchAuthors || matchSlug || matchArea || matchDeploy || matchYear;
 }
 
 function matchesSignal(item, signalId = selectedSignal) {
@@ -117,9 +125,20 @@ function matchesYear(item) {
   return String(item.year) === selectedYear;
 }
 
-function matchesCategory(item) {
-  if (selectedCategory === 'all') return true;
-  return item.category === selectedCategory;
+function matchesCategory(item, categoryId = selectedCategory) {
+  if (categoryId === 'all') return true;
+  return item.category === categoryId;
+}
+
+function matchesArea(item, areaId = selectedArea) {
+  if (areaId === 'all') return true;
+  return item.area === areaId;
+}
+
+function refreshFilterBars() {
+  renderSignalPills();
+  renderCategoryPills();
+  renderAreaPills();
 }
 
 // Fetch and Cache Tab Data
@@ -134,14 +153,13 @@ async function loadTab(tabId) {
     }
     const items = getTabItems(cache[tabId]);
     const availableYears = [...new Set(items.map(p => p.year))].sort((a, b) => b - a);
-    // Default to All Years on the 10-year Repos & Tools tab, or latest year on research tabs
-    selectedYear = tabId === 'repos'
+    // Default to All Years on Repos and Use Cases tabs, or latest year on research tabs
+    selectedYear = (tabId === 'repos' || tabId === 'usecases')
       ? 'all'
       : (availableYears.length > 0 ? String(availableYears[0]) : 'all');
 
     renderYearPills();
-    renderSignalPills();
-    renderCategoryPills();
+    refreshFilterBars();
     renderCurrentTab();
   } catch (error) {
     console.error('Failed to load tab data:', error);
@@ -185,8 +203,7 @@ function renderYearPills() {
       selectedYear = pill.getAttribute('data-year');
       yearFilterBar.querySelectorAll('.year-pill').forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
-      renderSignalPills();
-      if (currentTab === 'repos') renderCategoryPills();
+      refreshFilterBars();
       renderCurrentTab();
     });
   });
@@ -199,7 +216,7 @@ function renderSignalPills() {
   if (!data) return;
 
   const baseItems = getTabItems(data).filter(item =>
-    matchesYear(item) && matchesCategory(item) && matchesSearch(item)
+    matchesYear(item) && matchesCategory(item) && matchesArea(item) && matchesSearch(item)
   );
 
   let html = '<span class="filter-bar-label">Focus:</span>';
@@ -221,17 +238,18 @@ function renderSignalPills() {
       selectedSignal = pill.getAttribute('data-signal');
       signalFilterBar.querySelectorAll('.signal-pill').forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
-      if (currentTab === 'repos') renderCategoryPills();
+      renderCategoryPills();
+      renderAreaPills();
       renderCurrentTab();
     });
   });
 }
 
-// Render Category Filter Bar (Repos & ML Tools Tab)
+// Render Category / Industry Sector Filter Bar (Repos & Use Cases Tabs)
 function renderCategoryPills() {
   if (!categoryFilterBar) return;
   const data = cache[currentTab];
-  if (!data || currentTab !== 'repos' || !Array.isArray(data.categories)) {
+  if (!data || (currentTab !== 'repos' && currentTab !== 'usecases') || !Array.isArray(data.categories)) {
     categoryFilterBar.style.display = 'none';
     categoryFilterBar.innerHTML = '';
     return;
@@ -239,12 +257,15 @@ function renderCategoryPills() {
 
   categoryFilterBar.style.display = 'flex';
   const baseItems = getTabItems(data).filter(item =>
-    matchesYear(item) && matchesSignal(item) && matchesSearch(item)
+    matchesYear(item) && matchesSignal(item) && matchesArea(item) && matchesSearch(item)
   );
 
-  let html = `<span class="filter-bar-label">Group:</span>
+  const label = currentTab === 'usecases' ? 'Sector:' : 'Group:';
+  const allLabel = currentTab === 'usecases' ? 'All Sectors' : 'All Categories';
+
+  let html = `<span class="filter-bar-label">${label}</span>
     <button class="category-pill ${selectedCategory === 'all' ? 'active' : ''}" data-category="all" type="button">
-      All Categories (${baseItems.length})
+      ${allLabel} (${baseItems.length})
     </button>
   `;
 
@@ -265,6 +286,51 @@ function renderCategoryPills() {
       categoryFilterBar.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
       renderSignalPills();
+      renderAreaPills();
+      renderCurrentTab();
+    });
+  });
+}
+
+// Render ML / EdgeAI Area Filter Bar (Use Cases Tab)
+function renderAreaPills() {
+  if (!areaFilterBar) return;
+  const data = cache[currentTab];
+  if (!data || currentTab !== 'usecases' || !Array.isArray(data.areas)) {
+    areaFilterBar.style.display = 'none';
+    areaFilterBar.innerHTML = '';
+    return;
+  }
+
+  areaFilterBar.style.display = 'flex';
+  const baseItems = getTabItems(data).filter(item =>
+    matchesYear(item) && matchesSignal(item) && matchesCategory(item) && matchesSearch(item)
+  );
+
+  let html = `<span class="filter-bar-label">Area:</span>
+    <button class="category-pill ${selectedArea === 'all' ? 'active' : ''}" data-area="all" type="button">
+      All Areas (${baseItems.length})
+    </button>
+  `;
+
+  data.areas.forEach(area => {
+    const count = baseItems.filter(item => item.area === area.id).length;
+    html += `
+      <button class="category-pill ${selectedArea === area.id ? 'active' : ''}" data-area="${escapeHtml(area.id)}" type="button">
+        ${escapeHtml(area.title)} (${count})
+      </button>
+    `;
+  });
+
+  areaFilterBar.innerHTML = html;
+
+  areaFilterBar.querySelectorAll('.category-pill[data-area]').forEach(pill => {
+    pill.addEventListener('click', () => {
+      selectedArea = pill.getAttribute('data-area');
+      areaFilterBar.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      renderSignalPills();
+      renderCategoryPills();
       renderCurrentTab();
     });
   });
@@ -279,6 +345,8 @@ function renderCurrentTab() {
     renderEnterpriseTab(data);
   } else if (currentTab === 'repos') {
     renderReposTab(data);
+  } else if (currentTab === 'usecases') {
+    renderUseCasesTab(data);
   } else {
     renderStandardResearchTab(data);
   }
@@ -471,6 +539,56 @@ function renderReposTab(data) {
   attachCardListeners(data);
 }
 
+// Render Tab 6: Top ML & EdgeAI Use Cases (Grouped by Industry Sector)
+function renderUseCasesTab(data) {
+  let html = '';
+
+  if (
+    data.macroTrends &&
+    selectedCategory === 'all' &&
+    selectedArea === 'all' &&
+    selectedSignal === 'all' &&
+    (!currentSearch || 'macro trends edgeai ml use cases industry'.includes(currentSearch))
+  ) {
+    html += renderMacroTrendsCard(data.macroTrends);
+  }
+
+  const filteredUseCases = (data.usecases || []).filter(uc =>
+    matchesYear(uc) && matchesSignal(uc) && matchesCategory(uc) && matchesArea(uc) && matchesSearch(uc)
+  );
+
+  if (filteredUseCases.length === 0) {
+    html += '<div style="text-align:center; padding: 3rem 1rem; color: #64748b;">No active ML / EdgeAI use cases match your selected sector, area, or search filters.</div>';
+    contentContainer.innerHTML = html;
+    attachCardListeners(data);
+    return;
+  }
+
+  const sectors = Array.isArray(data.categories) ? data.categories : [];
+  sectors.forEach(sector => {
+    const sectorItems = filteredUseCases
+      .filter(uc => uc.category === sector.id)
+      .sort((a, b) => Number(b.isRecommended) - Number(a.isRecommended));
+    if (sectorItems.length === 0) return;
+
+    html += `
+      <section class="year-section" id="sector-${escapeHtml(sector.id)}">
+        <h3 class="year-heading">
+          <span>${escapeHtml(sector.title)}</span>
+          <span class="year-count-badge">${sectorItems.length}</span>
+        </h3>
+        <p class="repos-category-desc">${escapeHtml(sector.description)}</p>
+        <div class="repos-grid">
+          ${sectorItems.map(uc => renderUseCaseTile(uc)).join('')}
+        </div>
+      </section>
+    `;
+  });
+
+  contentContainer.innerHTML = html;
+  attachCardListeners(data);
+}
+
 // Render Macro Trends Hero Card
 function renderMacroTrendsCard(trends) {
   return `
@@ -565,6 +683,40 @@ function renderRepoTile(item) {
   `;
 }
 
+// Render ML / EdgeAI Use Case Tile
+function renderUseCaseTile(item) {
+  const badgeHtml = item.isRecommended
+    ? `<span class="badge-recommended">★ High Adoption</span>`
+    : '';
+
+  return `
+    <div class="article-tile repo-card" data-item-id="${escapeHtml(item.id)}">
+      <div>
+        <div class="article-tile-header">
+          <h4 class="article-title">${escapeHtml(item.title)}</h4>
+          ${badgeHtml}
+        </div>
+        <div class="repo-meta-row">
+          <span class="area-badge">${escapeHtml(item.areaLabel || item.area)}</span>
+          <span class="repo-slug-badge">${escapeHtml(item.deploymentMode)}</span>
+          <span class="repo-status-badge">Active • ${escapeHtml(String(item.year))}</span>
+        </div>
+        ${renderSignalBadges(item)}
+        <div class="article-authors">${escapeHtml(item.authors || '')}</div>
+        <p class="article-teaser">${escapeHtml(item.teaser)}</p>
+      </div>
+      <div class="article-footer">
+        <div class="tags-list">
+          ${item.tags.map(t => `<span class="tag-pill" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</span>`).join('')}
+        </div>
+        <a href="${escapeHtml(item.paperUrl)}" class="tile-link-out" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">
+          Explore Reference &nearr;
+        </a>
+      </div>
+    </div>
+  `;
+}
+
 // Attach Event Listeners to Cards & Clickable Tag Pills
 function attachCardListeners(data) {
   const macroCard = contentContainer.querySelector('[data-action="macro-trends"]');
@@ -590,8 +742,7 @@ function attachCardListeners(data) {
       if (searchInput && tag) {
         searchInput.value = tag;
         currentSearch = tag.toLowerCase();
-        renderSignalPills();
-        if (currentTab === 'repos') renderCategoryPills();
+        refreshFilterBars();
         renderCurrentTab();
       }
     });
@@ -614,10 +765,12 @@ function openMacroTrendsModal(trends) {
   modalOverlay.classList.add('active');
 }
 
-// Open Standard Paper or Repo Modal
+// Open Standard Paper, Repo, or Use Case Modal
 function openPaperModal(item) {
   modalTitle.textContent = item.title;
-  const metaSuffix = item.repoSlug ? ` • ${item.repoSlug}` : '';
+  const metaSuffix = item.repoSlug
+    ? ` • ${item.repoSlug}`
+    : (item.deploymentMode ? ` • ${item.deploymentMode}` : '');
   modalMeta.textContent = `${item.year} • ${item.authors || ''}${metaSuffix}`;
 
   modalWarningBox.style.display = 'none';
@@ -633,9 +786,13 @@ function openPaperModal(item) {
   if (item.paperUrl) {
     modalPaperLink.style.display = 'inline-flex';
     modalPaperLink.href = item.paperUrl;
-    modalPaperLink.textContent = item.repoSlug
-      ? 'Open Source Repository ↗'
-      : 'Read Original Paper / Documentation ↗';
+    if (item.repoSlug) {
+      modalPaperLink.textContent = 'Open Source Repository ↗';
+    } else if (item.deploymentMode) {
+      modalPaperLink.textContent = 'Open Primary Reference / Repo ↗';
+    } else {
+      modalPaperLink.textContent = 'Read Original Paper / Documentation ↗';
+    }
   } else {
     modalPaperLink.style.display = 'none';
   }
