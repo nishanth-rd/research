@@ -19,8 +19,10 @@ The application separates the static user interface from content data to optimiz
 * `.agents/skills/updatesite/SKILL.md` - Repository-scoped Antigravity trigger skill for `/updatesite`.
 * `data/ai.json` - Artificial Intelligence & Foundations research entries.
 * `data/edge.json` - Edge Computing & Micro-Inference research entries.
-* `data/transport.json` - Intelligent Transportation & Autonomous Mobility entries.
+* `data/transport.json` - Autonomous Mobility & Physical Robotics entries.
 * `data/enterprise.json` - AI-driven engineering practices, SDD paradigms, and roles.
+* `data/security.json` - AI security, prompt-injection defense, interpretability, and confidential compute.
+* `data/science.json` - AI for science, structural biology, weather, materials, and Lean 4 formal math.
 * `data/repos.json` - 10-year index of actively maintained open-source repositories & ML tools.
 * `data/usecases.json` - Active ML & EdgeAI industry use cases by sector and area.
 * `.github/workflows/deploy.yml` - Automated GitHub Pages deployment pipeline with CI test gate.

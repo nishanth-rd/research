@@ -47,6 +47,11 @@
       "id": "telecom-energy-infra",
       "title": "Telecom, Energy & Smart Infrastructure",
       "description": "Grid demand forecasting, 5G edge network slicing, and municipal traffic optimization running on distributed roadside nodes."
+    },
+    {
+      "id": "biotech-science",
+      "title": "Science, Biotech & Climate Systems",
+      "description": "Biomolecular structure prediction, protein design, materials discovery, and high-speed neural weather forecasting."
     }
   ],
   "areas": [
@@ -69,6 +74,14 @@
     {
       "id": "physical-robotics",
       "title": "Physical AI & Robotics"
+    },
+    {
+      "id": "security-safety",
+      "title": "AI Security & Confidential Compute"
+    },
+    {
+      "id": "science-bio-math",
+      "title": "AI for Science & Formal Math"
     }
   ],
   "usecases": [
@@ -470,6 +483,106 @@
         "Plain-English Overview: Radio access networks consume huge energy during quiet hours; edge ML models predict cell-tower traffic minute by minute to throttle power safely.",
         "ML & EdgeAI Architecture: Distributed RL and time-series forecasting pipelines trained on Ray clusters and deployed inside near-RT RAN Intelligent Controllers.",
         "Active Adoption & Impact: Delivers double-digit tower energy savings while guaranteeing SLA latency for mission-critical edge IoT slices."
+      ]
+    },
+    {
+      "id": "uc-agent-prompt-injection-guardrails",
+      "year": 2026,
+      "category": "retail-finance-security",
+      "area": "security-safety",
+      "areaLabel": "AI Security & Confidential Compute",
+      "deploymentMode": "Agent Runtime / Tool-Use Sandbox",
+      "title": "Prompt-Injection Hardening & Sandboxed Tool Execution for Production Agents",
+      "authors": "Adopted by: Enterprise Security Engineers, Agent Platform Teams",
+      "tags": ["Prompt Injection", "AgentDojo", "Meta-SecAlign", "Tool Sandboxing"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://arxiv.org/abs/2507.02735",
+      "isRecommended": true,
+      "teaser": "Production agent platforms enforce instruction-hierarchy tuning, least-privilege tool scopes, and AgentDojo red-team gates before connecting LLMs to email or internal APIs.",
+      "summaryPoints": [
+        "Plain-English Overview: When agents browse external docs or tickets, hidden instructions can hijack tool calls; modern deployments harden both model weights and sandbox permissions.",
+        "ML & EdgeAI Architecture: Combines preference-tuned injection resistance (Meta-SecAlign) with local lightweight classifier guards and strict tool-capability scoping.",
+        "Active Adoption & Impact: Enables safe enterprise automation across CRM, finance, and developer support without exposing sensitive APIs to untrusted text."
+      ]
+    },
+    {
+      "id": "uc-confidential-gpu-tee-inference",
+      "year": 2026,
+      "category": "retail-finance-security",
+      "area": "security-safety",
+      "areaLabel": "AI Security & Confidential Compute",
+      "deploymentMode": "Hardware CPU/GPU Trusted Execution Environment",
+      "title": "Hardware-Encrypted Confidential LLM Inference in Regulated Cloud Clusters",
+      "authors": "Adopted by: Banking, Defense, Healthcare & Sovereign Cloud Teams",
+      "tags": ["Confidential AI", "GPU TEE", "Hardware Attestation", "Zero-Trust Cloud"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://arxiv.org/abs/2509.18886",
+      "isRecommended": false,
+      "teaser": "Regulated enterprises run frontier models inside hardware-encrypted Hopper/Blackwell GPU TEEs so cloud providers cannot inspect prompts, KV caches, or weights.",
+      "summaryPoints": [
+        "Plain-English Overview: Bridges cloud GPU elasticity with strict data privacy by encrypting model memory directly inside CPU and GPU silicon.",
+        "ML & EdgeAI Architecture: Combines cryptographic remote attestation with optimized encrypted PCIe transfers and TEE-aware serving engines.",
+        "Active Adoption & Impact: Unlocks cloud AI adoption for sensitive clinical, legal, and proprietary financial workflows previously blocked by compliance."
+      ]
+    },
+    {
+      "id": "uc-multimodal-rag-docling-vector",
+      "year": 2026,
+      "category": "software-devtools",
+      "area": "agentic-code-ml",
+      "areaLabel": "Agentic & Code ML",
+      "deploymentMode": "Local / On-Premise Ingestion + Hybrid Vector DB",
+      "title": "Multimodal Document Parsing & Quantized Hybrid Vector Retrieval",
+      "authors": "Adopted by: Data Platform Engineers, Enterprise Knowledge Teams",
+      "tags": ["Docling", "Qdrant", "LanceDB", "Hybrid RAG"],
+      "signals": ["opensource-model", "industry-dev-attention"],
+      "paperUrl": "https://github.com/docling-project/docling",
+      "isRecommended": true,
+      "teaser": "Teams parse complex PDFs, engineering tables, and diagrams locally with Docling and index dense + sparse embeddings into Rust/columnar vector engines.",
+      "summaryPoints": [
+        "Plain-English Overview: Naive text chunking destroys tables and schemas; modern retrieval stacks parse layout-aware structure locally before hybrid vector indexing.",
+        "ML & EdgeAI Architecture: Runs local document-layout vision models (Docling) feeding binary/scalar-quantized HNSW or Lance indexes (Qdrant, LanceDB, pgvector).",
+        "Active Adoption & Impact: Dramatically cuts retrieval hallucinations on technical manuals, financial filings, and compliance archives."
+      ]
+    },
+    {
+      "id": "uc-humanoid-sim-to-real-robotics",
+      "year": 2026,
+      "category": "manufacturing-robotics",
+      "area": "physical-robotics",
+      "areaLabel": "Physical AI & Robotics",
+      "deploymentMode": "GPU Sim Cluster -> On-Robot Edge Compute",
+      "title": "GPU Sim-to-Real Locomotion & Bimanual Policy Transfer for Humanoids",
+      "authors": "Adopted by: Humanoid Robotics Teams, Industrial Automation Labs",
+      "tags": ["Isaac Lab", "MuJoCo", "GR00T N1", "Sim-to-Real"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/isaac-sim/IsaacLab",
+      "isRecommended": true,
+      "teaser": "Robotics engineers train locomotion and dexterous manipulation policies across thousands of parallel GPU physics instances before flashing them onto onboard robot compute.",
+      "summaryPoints": [
+        "Plain-English Overview: Training robots purely in the real world is too slow and breaks hardware; teams train robust policies across domain-randomized GPU physics simulations first.",
+        "ML & EdgeAI Architecture: Combines GPU-parallel simulators (Isaac Lab, MuJoCo MJX, Genesis) with Vision-Language-Action control (GR00T N1, π0) deployed on edge robot SoCs.",
+        "Active Adoption & Impact: Compresses robot skill bring-up from months of physical trials to hours of simulated RL plus minimal real-world fine-tuning."
+      ]
+    },
+    {
+      "id": "uc-biomolecular-drug-weather-ai",
+      "year": 2026,
+      "category": "biotech-science",
+      "area": "science-bio-math",
+      "areaLabel": "AI for Science & Formal Math",
+      "deploymentMode": "Lab Compute / Regional Edge Forecast Node",
+      "title": "In-Silico Biomolecular Binding, Protein Design & High-Speed Weather Modeling",
+      "authors": "Adopted by: Computational Biologists, Pharma R&D, Climate Scientists",
+      "tags": ["AlphaFold 3", "ESM3", "Aurora", "Scientific ML"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://doi.org/10.1038/s41586-024-07487-w",
+      "isRecommended": true,
+      "teaser": "Biotech and climate teams deploy structure-diffusion and Earth-system foundation models to screen drug targets and regional weather risks in seconds.",
+      "summaryPoints": [
+        "Plain-English Overview: Replaces weeks of wet-lab structural trial-and-error and supercomputer weather simulations with fast, accurate scientific foundation models.",
+        "ML & EdgeAI Architecture: Combines biomolecular diffusion/protein language models (AlphaFold 3, ESM3) and 3D Swin Earth-system transformers (Aurora, GenCast).",
+        "Active Adoption & Impact: Accelerates candidate antibody screening, enzyme engineering, and hyper-local renewable/disaster forecasting."
       ]
     }
   ]

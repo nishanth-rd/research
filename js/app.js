@@ -29,6 +29,8 @@ const TABS = {
   edge: { file: './data/edge.json' },
   transport: { file: './data/transport.json' },
   enterprise: { file: './data/enterprise.json' },
+  security: { file: './data/security.json' },
+  science: { file: './data/science.json' },
   repos: { file: './data/repos.json' },
   usecases: { file: './data/usecases.json' }
 };

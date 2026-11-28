@@ -10,7 +10,7 @@ const path = require('path');
 
 const ROOT_DIR = __dirname;
 const DATA_DIR = path.join(ROOT_DIR, 'data');
-const EXPECTED_TABS = ['ai', 'edge', 'transport', 'enterprise', 'repos', 'usecases'];
+const EXPECTED_TABS = ['ai', 'edge', 'transport', 'enterprise', 'security', 'science', 'repos', 'usecases'];
 const ALLOWED_SIGNALS = new Set([
   'opensource-model',
   'top-researchers',

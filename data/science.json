@@ -1,0 +1,177 @@
+{
+  "tabId": "science",
+  "tabTitle": "AI for Science, Bio & Formal Math",
+  "macroTrends": {
+    "title": "Macro Trends: Scientific Foundation Models & Formal Verification",
+    "timeframe": "Breakthrough Research & Lab Adoption (2024–2026)",
+    "disclaimer": "⚠️ Notice: AI-Generated synthesis covering peer-reviewed scientific models, formal theorem proving, and computational biology/climate milestones. Verify independently.",
+    "points": [
+      "Biomolecular Interaction & Programmable Protein Design: Frontier diffusion and multimodal models (AlphaFold 3, ESM3) have moved beyond single protein folding to predicting protein-DNA-ligand complexes and designing functional proteins from scratch.",
+      "Neural Earth-System & Weather Forecasting: Probabilistic diffusion and foundation weather models (GraphCast, GenCast, Aurora) match or surpass traditional numerical weather prediction at orders of magnitude lower compute.",
+      "Automated Theorem Proving in Lean 4: Verifiable formal math models (DeepSeek-Prover-V2, Goedel-Prover, Formal Conjectures) pair test-time RL with machine-checked Lean 4 proof kernels to eliminate hallucinated proofs.",
+      "Generative Inorganic Materials Discovery: Graph and diffusion generative models (GNoME, MatterGen) accelerate discovery of stable crystal structures, solid-state electrolytes, and catalysts."
+    ]
+  },
+  "papers": [
+    {
+      "id": "formal-conjectures-lean4-2026",
+      "year": 2026,
+      "title": "Formal Conjectures: Scaling AI-Driven Formal Proof Search and Open Mathematical Benchmarks",
+      "authors": "Formal Mathematics & Automated Proof Research Teams",
+      "tags": ["Lean 4", "Formal Proof Search", "Benchmarks", "Automated Math"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://arxiv.org/abs/2605.13171",
+      "isRecommended": true,
+      "teaser": "Open repository and formal benchmark standardizing Lean 4 mathematical conjectures to evaluate agentic prove-verify search systems.",
+      "summaryPoints": [
+        "Plain-English Overview: Unlike informal math problems where models can bluff, Lean 4 mathematically verifies every line of a proof; this benchmark provides open formal conjectures for evaluating AI theorem provers.",
+        "Core Novelty & Architecture: Structures open-problem conjectures in machine-checked Lean 4 alongside automated proof-search evaluation harnesses.",
+        "Empirical Results & Impact: Accelerates reproducible comparison of neuro-symbolic theorem provers across number theory, combinatorics, and analysis."
+      ]
+    },
+    {
+      "id": "deepseek-prover-v2-2025",
+      "year": 2025,
+      "title": "DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via RL for Subgoal Decomposition",
+      "authors": "Z. Z. Ren, Zhihong Shao, Junxiao Song, Daya Guo, Chong Ruan, et al.",
+      "tags": ["DeepSeek-Prover", "Lean 4", "Subgoal Decomposition", "Formal Math RL"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://arxiv.org/abs/2504.21801",
+      "isRecommended": true,
+      "teaser": "Bridges informal chain-of-thought reasoning with formal Lean 4 subgoal decomposition trained via large-scale reinforcement learning.",
+      "summaryPoints": [
+        "Plain-English Overview: Teaches open-weight models to sketch a high-level mathematical proof plan in plain reasoning and then verify every subgoal formally inside Lean 4.",
+        "Core Novelty & Architecture: Synthesizes cold-start Lean proofs from subgoal decomposition and scales reinforcement learning directly against formal compiler feedback.",
+        "Empirical Results & Impact: Achieved an 88.9% pass rate on MiniF2F-test and solved 49 problems in PutnamBench with open-weight 671B and 7B releases."
+      ]
+    },
+    {
+      "id": "goedel-prover-2025",
+      "year": 2025,
+      "title": "Goedel-Prover: A Frontier Model for Open-Source Automated Theorem Proving",
+      "authors": "Yong Lin, Shange Tang, Kaiyu Yang, Danqi Chen, Sanjeev Arora, Chi Jin, et al.",
+      "tags": ["Goedel-Prover", "Lean 4", "Theorem Proving", "Open Weights"],
+      "signals": ["opensource-model", "top-researchers"],
+      "paperUrl": "https://arxiv.org/abs/2502.07640",
+      "isRecommended": false,
+      "teaser": "Open-source automated theorem prover trained by formalizing over a million mathematical statements and iterative expert-iteration proof synthesis.",
+      "summaryPoints": [
+        "Plain-English Overview: Expands open-source automated math by translating vast libraries of natural-language math problems into machine-checkable Lean 4 training tasks.",
+        "Core Novelty & Architecture: Combines large-scale statement formalization with iterative proof generation and Lean compiler verification.",
+        "Empirical Results & Impact: Surpassed prior open-source provers on MiniF2F and PutnamBench while releasing models, code, and formalized datasets."
+      ]
+    },
+    {
+      "id": "aurora-earth-system-2025",
+      "year": 2025,
+      "title": "Aurora: A Foundation Model for the Earth System",
+      "authors": "Cristian Bodnar, Wessel P. Bruinsma, Ana Lucic, Paris Perdikaris, Richard E. Turner, et al.",
+      "tags": ["Earth System", "Weather AI", "Air Quality", "Foundation Model"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://arxiv.org/abs/2405.13063",
+      "isRecommended": true,
+      "teaser": "1.3B-parameter 3D Swin Transformer trained on over a million hours of geophysical data to forecast weather, ocean waves, tropical cyclones, and air quality.",
+      "summaryPoints": [
+        "Plain-English Overview: Goes beyond single-purpose weather models by training one unified foundation model that predicts atmospheric storms, ocean waves, and global air pollution in seconds.",
+        "Core Novelty & Architecture: Uses a flexible Perceiver-style 3D encoder/decoder paired with a 3D Swin Transformer backbone adaptable across heterogeneous resolutions and physical variables.",
+        "Empirical Results & Impact: Outperformed operational numerical systems across 10-day forecasts, cyclone track predictions, and air-quality modeling at thousands of times lower compute."
+      ]
+    },
+    {
+      "id": "esm3-protein-evolution-2025",
+      "year": 2025,
+      "title": "ESM3: Simulating 500 Million Years of Evolution with a Multimodal Protein Language Model",
+      "authors": "Thomas Hayes, Roshan Rao, Halil Akin, Alexander Rives, et al.",
+      "tags": ["ESM3", "Protein Design", "Multimodal Bio", "Generative Biology"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://doi.org/10.1126/science.ads0018",
+      "isRecommended": true,
+      "teaser": "Frontier generative protein model simultaneously reasoning over sequence, 3D atomic structure, and molecular function to design novel fluorescent proteins.",
+      "summaryPoints": [
+        "Plain-English Overview: Treats protein sequence, 3D shape, and biological function as unified tokens so scientists can prompt AI to design brand-new functional proteins.",
+        "Core Novelty & Architecture: Masked generative transformer trained across billions of protein tokens and hundreds of millions of predicted 3D structures.",
+        "Empirical Results & Impact: Synthesized a novel green fluorescent protein (esmGFP) sharing only 58% sequence identity with known natural proteins."
+      ]
+    },
+    {
+      "id": "alphafold-3-biomolecular-2024",
+      "year": 2024,
+      "title": "AlphaFold 3: Accurate Structure Prediction of Biomolecular Interactions",
+      "authors": "Josh Abramson, Jonas Adler, John Jumper, Demis Hassabis, et al.",
+      "tags": ["AlphaFold 3", "Diffusion", "Drug Discovery", "Structural Biology"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://doi.org/10.1038/s41586-024-07487-w",
+      "isRecommended": true,
+      "teaser": "Unified diffusion-based architecture predicting 3D joint structures of proteins, nucleic acids, small-molecule ligands, ions, and modifications.",
+      "summaryPoints": [
+        "Plain-English Overview: Moves beyond predicting single proteins in isolation to modeling how drugs, DNA, RNA, and antibodies physically bind inside living cells.",
+        "Core Novelty & Architecture: Replaces AlphaFold 2's Evoformer/structure module with a Pairformer and a direct atomic-coordinate diffusion model.",
+        "Empirical Results & Impact: Achieved dramatic accuracy gains on protein-ligand and antibody-antigen docking over classical physics-based docking tools."
+      ]
+    },
+    {
+      "id": "gencast-diffusion-weather-2024",
+      "year": 2024,
+      "title": "GenCast: Diffusion-Based Ensemble Forecasting for Medium-Range Weather",
+      "authors": "Ilan Price, Alvaro Sanchez-Gonzalez, Ferran Alet, Rémi Lam, et al.",
+      "tags": ["GenCast", "Ensemble Weather", "Diffusion", "Climate AI"],
+      "signals": ["opensource-model", "top-researchers"],
+      "paperUrl": "https://arxiv.org/abs/2312.15796",
+      "isRecommended": false,
+      "teaser": "Generates 15-day global probabilistic weather ensembles at 0.25-degree resolution in minutes, capturing extreme wind and cyclone uncertainty.",
+      "summaryPoints": [
+        "Plain-English Overview: Single deterministic forecasts miss rare extreme events; GenCast generates diverse ensembles of plausible future weather trajectories rapidly on single accelerators.",
+        "Core Novelty & Architecture: Spherical graph transformer conditioned on past atmospheric states inside a denoising diffusion generative process.",
+        "Empirical Results & Impact: Beat the world's top operational ensemble forecasting system (ENS) on over 97% of verified targets and extreme-weather metrics."
+      ]
+    },
+    {
+      "id": "mattergen-materials-2024",
+      "year": 2024,
+      "title": "MatterGen: A Generative Model for Inorganic Materials Design",
+      "authors": "Claudio Zeni, Robert Pinsler, Daniel Zügner, Ryota Tomioka, et al.",
+      "tags": ["MatterGen", "Materials Discovery", "Crystal Diffusion", "Chemistry AI"],
+      "signals": ["opensource-model", "top-researchers"],
+      "paperUrl": "https://arxiv.org/abs/2312.03687",
+      "isRecommended": false,
+      "teaser": "Jointly diffuses atom types, fractional coordinates, and periodic crystal lattices to synthesize novel inorganic materials conditioned on target properties.",
+      "summaryPoints": [
+        "Plain-English Overview: Instead of screening millions of existing crystals by trial and error, MatterGen directly generates new crystal structures tailored for target magnetic, electronic, or mechanical properties.",
+        "Core Novelty & Architecture: SE(3)-equivariant score-based diffusion jointly modeling periodic lattice geometry, atomic positions, and elemental composition.",
+        "Empirical Results & Impact: More than doubled the rate of novel, stable crystal generation compared to prior models and produced experimentally synthesized targets."
+      ]
+    },
+    {
+      "id": "gnome-materials-2023",
+      "year": 2023,
+      "title": "GNoME: Scaling Deep Learning for Materials Discovery",
+      "authors": "Amil Merchant, Simon Batzner, Samuel S. Schoenholz, Ekin Dogus Cubuk, et al.",
+      "tags": ["GNoME", "Graph Neural Networks", "Crystal Stability", "Materials Science"],
+      "signals": ["opensource-model", "top-researchers"],
+      "paperUrl": "https://doi.org/10.1038/s41586-023-06735-9",
+      "isRecommended": false,
+      "teaser": "Active-learning graph neural networks discovered 2.2 million crystal structures—including 380,000 stable candidates for batteries and electronics.",
+      "summaryPoints": [
+        "Plain-English Overview: Expanded humanity's catalog of known stable inorganic crystals by nearly an order of magnitude using active-learning graph networks.",
+        "Core Novelty & Architecture: Combines structural and compositional symmetry-aware pipelines verified iteratively against Density Functional Theory (DFT) calculations.",
+        "Empirical Results & Impact: Identified hundreds of thousands of stable materials with over 700 independently verified in laboratory synthesis."
+      ]
+    },
+    {
+      "id": "graphcast-weather-2023",
+      "year": 2023,
+      "title": "GraphCast: Learning Skillful Medium-Range Global Weather Forecasting",
+      "authors": "Remi Lam, Alvaro Sanchez-Gonzalez, Matthew Willson, Peter Battaglia, et al.",
+      "tags": ["GraphCast", "Graph Neural Networks", "Global Weather", "Scientific ML"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://arxiv.org/abs/2212.12794",
+      "isRecommended": false,
+      "teaser": "Multi-mesh icosahedral graph neural network predicting 10-day global weather in under 60 seconds on one accelerator.",
+      "summaryPoints": [
+        "Plain-English Overview: Demonstrated that learned neural simulators trained on 40 years of reanalysis data can forecast global weather faster and more accurately than supercomputer PDE solvers.",
+        "Core Novelty & Architecture: Encodes atmospheric grids onto a multi-scale icosahedral mesh hierarchy processed via message-passing graph networks.",
+        "Empirical Results & Impact: Outperformed gold-standard HRES numerical forecasts on ~90% of verification targets while running in under one minute."
+      ]
+    }
+  ]
+}

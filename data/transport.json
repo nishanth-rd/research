@@ -1,8 +1,8 @@
 {
   "tabId": "transport",
-  "tabTitle": "Intelligent Transportation & Autonomous Mobility",
+  "tabTitle": "Autonomous Mobility & Physical Robotics",
   "macroTrends": {
-    "title": "Macro Industry Trends & Capital Allocation (Transportation & Mobility)",
+    "title": "Macro Industry Trends: Autonomous Mobility & Generalist Robotics",
     "timeframe": "Current Spending (2025–2026) & Next Horizon (2027–2030)",
     "disclaimer": "⚠️ Notice: AI-Generated synthesis based on market analytics, patent filings, and corporate capital disclosures. Verify independently.",
     "points": [
@@ -14,6 +14,54 @@
     ]
   },
   "papers": [
+    {
+      "id": "gr00t-n1-humanoid-2026",
+      "year": 2026,
+      "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+      "authors": "Johan Bjorck, Linxi Fan, Yuke Zhu, Dieter Fox, NVIDIA Robotics Research, et al.",
+      "tags": ["Humanoid Robotics", "Dual-System VLA", "Physical AI", "Open Weights"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://arxiv.org/abs/2503.14734",
+      "isRecommended": true,
+      "teaser": "Dual-system open foundation model pairing a vision-language reasoning backbone with a high-frequency diffusion motor-action transformer for humanoids.",
+      "summaryPoints": [
+        "Plain-English Overview: Gives humanoid robots a two-speed brain—a slower visual reasoning module that understands instructions and a fast motor policy that moves arms and hands smoothly.",
+        "Core Novelty & Architecture: Combines a System-2 Vision-Language Model with a System-1 diffusion transformer action head trained jointly across real robot teleoperation, human video, and synthetic simulation data.",
+        "Empirical Results & Impact: Demonstrated strong bimanual manipulation and cross-embodiment transfer across commercial humanoid hardware platforms."
+      ]
+    },
+    {
+      "id": "pi0-vla-flow-2026",
+      "year": 2026,
+      "title": "π0: A Vision-Language-Action Flow Model for General Robot Control",
+      "authors": "Kevin Black, Chelsea Finn, Sergey Levine, Karol Hausman, Physical Intelligence, et al.",
+      "tags": ["pi0", "Flow Matching", "Dexterous Robotics", "VLA"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://arxiv.org/abs/2410.24164",
+      "isRecommended": true,
+      "teaser": "Adapts a pretrained VLM with continuous flow-matching action chunking to control diverse single-arm, bimanual, and mobile robots at 50Hz.",
+      "summaryPoints": [
+        "Plain-English Overview: Discretizing robot movements into coarse tokens hurts smooth dexterity; π0 uses continuous flow matching so robots fold laundry, bus tables, and assemble boxes fluidly.",
+        "Core Novelty & Architecture: Attaches a continuous conditional flow-matching action expert onto a pretrained vision-language backbone trained over multi-embodiment manipulation data.",
+        "Empirical Results & Impact: Executed complex long-horizon dexterous tasks zero-shot and fine-tuned cleanly to new physical robot platforms."
+      ]
+    },
+    {
+      "id": "openvla-manipulation-2026",
+      "year": 2026,
+      "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+      "authors": "Moo Jin Kim, Karl Pertsch, Sergey Levine, Percy Liang, Chelsea Finn, et al.",
+      "tags": ["OpenVLA", "Robotic Manipulation", "Open Weights", "LoRA Fine-Tuning"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://arxiv.org/abs/2406.09246",
+      "isRecommended": false,
+      "teaser": "7B open-source Vision-Language-Action model trained on 970k real-world robot episodes, supporting rapid consumer-GPU LoRA adaptation.",
+      "summaryPoints": [
+        "Plain-English Overview: Gives robotics researchers an open, reproducible 7B foundation policy that can be fine-tuned via QLoRA on a single GPU for new robot arms and camera setups.",
+        "Core Novelty & Architecture: Fuses SigLIP + DINOv2 visual encoders with a Llama 2 backbone predicting discretized robot end-effector actions over the Open X-Embodiment dataset.",
+        "Empirical Results & Impact: Outperformed much larger closed generalist models on multi-task physical manipulation benchmarks while opening full weights and training code."
+      ]
+    },
     {
       "id": "vad-v2-end-to-end-2026",
       "year": 2026,

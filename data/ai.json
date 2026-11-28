@@ -207,6 +207,130 @@
       ]
     },
     {
+      "id": "dapo-rl-system-2025",
+      "year": 2025,
+      "title": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
+      "authors": "Qiying Yu, Zheng Zhang, Ruofei Zhu, Haibin Lin, Guangming Sheng, et al.",
+      "tags": [
+        "DAPO",
+        "RLVR",
+        "Post-Training RL",
+        "Open Source"
+      ],
+      "signals": [
+        "opensource-model",
+        "top-researchers",
+        "industry-dev-attention"
+      ],
+      "paperUrl": "https://arxiv.org/abs/2503.14476",
+      "isRecommended": true,
+      "teaser": "Open-source large-scale reinforcement learning recipe introducing Decoupled Clip and Dynamic Sampling Policy Optimization for reasoning models.",
+      "summaryPoints": [
+        "Plain-English Overview: Reproducing frontier RL reasoning gains requires careful stabilization tricks; DAPO open-sources the full algorithm, dataset, and verl implementation for scaling RL cleanly.",
+        "Core Novelty & Architecture: Introduces Clip-Higher to avoid entropy collapse, Dynamic Sampling to filter trivial rollouts, token-level policy loss, and overlong reward shaping.",
+        "Empirical Results & Impact: Boosted Qwen2.5-32B to 50% on AIME 2024 with half the training steps of prior GRPO baselines."
+      ]
+    },
+    {
+      "id": "hybridflow-verl-2025",
+      "year": 2025,
+      "title": "HybridFlow (verl): A Flexible and Efficient RLHF & Post-Training Execution Framework",
+      "authors": "Guangming Sheng, Chi Zhang, Zilingfeng Ye, Yanghua Peng, Haibin Lin, Chuan Wu, et al.",
+      "tags": [
+        "HybridFlow",
+        "verl",
+        "RLHF Infra",
+        "Distributed RL"
+      ],
+      "signals": [
+        "opensource-model",
+        "top-researchers",
+        "industry-dev-attention"
+      ],
+      "paperUrl": "https://arxiv.org/abs/2409.19256",
+      "isRecommended": true,
+      "teaser": "Decouples RL control flow from actor/critic/rollout computation graphs, achieving up to 20x throughput gains across vLLM, FSDP, and Megatron.",
+      "summaryPoints": [
+        "Plain-English Overview: Training reasoning models with RL requires juggling generation engines and training engines simultaneously; HybridFlow coordinates both cleanly across GPU clusters.",
+        "Core Novelty & Architecture: Uses a hierarchical single-controller + multi-controller programming model with 3D-HybridEngine parameter resharding between training and rollout.",
+        "Empirical Results & Impact: Delivered 1.5x to 20.6x throughput improvements over existing RLHF systems and powers the widely used open-source verl engine."
+      ]
+    },
+    {
+      "id": "mooncake-kvcache-serving-2025",
+      "year": 2025,
+      "title": "Mooncake: A KVCache-Centric Disaggregated Architecture for LLM Serving",
+      "authors": "Ruoyu Qin, Zheming Li, Weiran He, Mingxing Zhang, Xinran Xu, et al.",
+      "tags": [
+        "Disaggregated Serving",
+        "KV Cache Pool",
+        "Datacenter Infra",
+        "Scheduling"
+      ],
+      "signals": [
+        "opensource-model",
+        "top-researchers",
+        "industry-dev-attention"
+      ],
+      "paperUrl": "https://arxiv.org/abs/2407.00079",
+      "isRecommended": true,
+      "teaser": "Separates prefill and decode pools around a distributed CPU/DRAM/SSD KV-cache store with overload-aware early rejection for high-load serving.",
+      "summaryPoints": [
+        "Plain-English Overview: Prompt processing (prefill) and token generation (decoding) have opposite hardware bottlenecks; Mooncake separates them around a shared cluster-wide KV-cache memory pool.",
+        "Core Novelty & Architecture: Builds a KVCache-centric disaggregated scheduler (Conductor) that maximizes prefix reuse across DRAM/SSD tiers while enforcing SLOs under burst traffic.",
+        "Empirical Results & Impact: Enabled 59%–498% higher effective request throughput on long-context production traces compared to colocated serving."
+      ]
+    },
+    {
+      "id": "distserve-disaggregated-2024",
+      "year": 2024,
+      "title": "DistServe: Disaggregating Prefill and Decoding for Goodput-Optimized LLM Serving",
+      "authors": "Yinmin Zhong, Shengyu Liu, Junda Chen, Xin Jin, Hao Zhang, et al.",
+      "tags": [
+        "DistServe",
+        "Prefill-Decode Split",
+        "LLM Serving",
+        "Goodput"
+      ],
+      "signals": [
+        "top-researchers",
+        "industry-dev-attention"
+      ],
+      "paperUrl": "https://arxiv.org/abs/2401.09670",
+      "isRecommended": false,
+      "teaser": "Pioneers assigning separate GPU pools and parallelism strategies to prefill versus decoding phases to eliminate TTFT/TPOT interference.",
+      "summaryPoints": [
+        "Plain-English Overview: Mixing prompt-reading and word-generation on the same GPU causes latency spikes; DistServe splits them onto dedicated GPUs tuned for each phase.",
+        "Core Novelty & Architecture: Formulates goodput optimization under independent Time-to-First-Token (TTFT) and Time-Per-Output-Token (TPOT) SLOs via bandwidth-aware placement.",
+        "Empirical Results & Impact: Delivered up to 7.4x higher request rate meeting strict latency SLOs compared to unified batching engines."
+      ]
+    },
+    {
+      "id": "fineweb-curation-2024",
+      "year": 2024,
+      "title": "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale",
+      "authors": "Guilherme Penedo, Hynek Kydlíček, Loubna Ben Allal, Leandro Von Werra, Thomas Wolf, et al.",
+      "tags": [
+        "Data Curation",
+        "Synthetic Data",
+        "Deduplication",
+        "Pretraining"
+      ],
+      "signals": [
+        "opensource-model",
+        "top-researchers",
+        "industry-dev-attention"
+      ],
+      "paperUrl": "https://arxiv.org/abs/2406.17557",
+      "isRecommended": true,
+      "teaser": "Releases 15-trillion-token curated web corpus and FineWeb-Edu educational filtering recipes via the open-source Datatrove pipeline.",
+      "summaryPoints": [
+        "Plain-English Overview: Model quality depends heavily on cleaning noisy internet text; FineWeb systematically ablates deduplication and educational quality filters at 15-trillion-token scale.",
+        "Core Novelty & Architecture: Evaluates MinHash deduplication strategies and synthetic classifier-based educational scoring (FineWeb-Edu) using Datatrove at cluster scale.",
+        "Empirical Results & Impact: Models trained on FineWeb-Edu outperform prior open web corpora significantly on MMLU, ARC, and reasoning benchmarks."
+      ]
+    },
+    {
       "id": "step-video-t2v",
       "year": 2026,
       "title": "Step-Video-T2V: Technical Report on High-Fidelity DiT Video Generation",

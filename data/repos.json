@@ -43,6 +43,21 @@
       "id": "mlops-distributed",
       "title": "Distributed Compute, Experiment Tracking & MLOps",
       "description": "Cluster orchestration, hyperparameter tuning, experiment observability, and reproducible data/model versioning."
+    },
+    {
+      "id": "rl-post-training",
+      "title": "Post-Training RL, Alignment & Rollout Systems",
+      "description": "High-throughput reinforcement learning engines (GRPO, PPO, DPO) powering modern reasoning and alignment pipelines."
+    },
+    {
+      "id": "data-vector-rag",
+      "title": "Data Curation, Document Parsing & Vector Search",
+      "description": "Production vector databases, embedded columnar search, and multimodal document ingestion pipelines for RAG and pretraining."
+    },
+    {
+      "id": "robotics-sim",
+      "title": "Physical AI & Robotics Simulation Engines",
+      "description": "GPU-accelerated physics engines, sim-to-real RL environments, and multi-physics simulators for embodied robotics."
     }
   ],
   "repos": [
@@ -638,6 +653,186 @@
         "Plain-English Overview: Automatically finds optimal learning rates, architectures, and regularization parameters without hardcoding rigid search grids.",
         "Core Capabilities: Supports conditional Pythonic search spaces, Tree-structured Parzen Estimators (TPE), multi-objective optimization, and trial pruning.",
         "Why Researchers & Engineers Rely On It: Widely used by ML scientists and Kaggle/tabular practitioners for fast, reproducible hyperparameter tuning."
+      ]
+    },
+    {
+      "id": "repo-verl",
+      "year": 2024,
+      "category": "rl-post-training",
+      "repoSlug": "volcengine/verl",
+      "title": "verl (Volcano Engine Reinforcement Learning)",
+      "authors": "ByteDance Seed / HybridFlow Contributors",
+      "tags": ["GRPO/PPO", "Post-Training RL", "vLLM/FSDP", "HybridFlow"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/volcengine/verl",
+      "isRecommended": true,
+      "teaser": "Production-grade open-source RL post-training library implementing HybridFlow across PyTorch FSDP, Megatron-LM, vLLM, and SGLang.",
+      "summaryPoints": [
+        "Plain-English Overview: Enables researchers and labs to run large-scale PPO, GRPO, and DAPO reasoning RL efficiently without custom cluster plumbing.",
+        "Core Capabilities: Supports 3D-HybridEngine parameter resharding, multi-turn tool-use RL rollouts, and seamless integration with vLLM and SGLang.",
+        "Why Researchers & Engineers Rely On It: Became the premier open-source post-training RL engine for replicating frontier reasoning models."
+      ]
+    },
+    {
+      "id": "repo-openrlhf",
+      "year": 2024,
+      "category": "rl-post-training",
+      "repoSlug": "OpenRLHF/OpenRLHF",
+      "title": "OpenRLHF",
+      "authors": "OpenRLHF Maintainers & Contributors",
+      "tags": ["RLHF", "Ray", "DeepSpeed", "vLLM Rollouts"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/OpenRLHF/OpenRLHF",
+      "isRecommended": false,
+      "teaser": "Scalable Ray + DeepSpeed + vLLM RLHF framework supporting PPO, REINFORCE++, DPO, and reward modeling across 70B+ models.",
+      "summaryPoints": [
+        "Plain-English Overview: Distributes actor, critic, reference, and reward models cleanly onto separate GPUs via Ray so 70B+ alignment runs smoothly.",
+        "Core Capabilities: Integrates vLLM generation engines, ZeRO-3 memory sharding, FlashAttention, and async agentic RL training loops.",
+        "Why Researchers & Engineers Rely On It: Widely adopted by academic labs and open-weight post-training teams for reproducible alignment experiments."
+      ]
+    },
+    {
+      "id": "repo-qdrant",
+      "year": 2021,
+      "category": "data-vector-rag",
+      "repoSlug": "qdrant/qdrant",
+      "title": "Qdrant",
+      "authors": "Qdrant Engineering & Contributors",
+      "tags": ["Vector Search", "Rust", "Hybrid Retrieval", "Quantization"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/qdrant/qdrant",
+      "isRecommended": true,
+      "teaser": "High-performance Rust vector database featuring HNSW indexing, payload-aware filtering, sparse/dense hybrid search, and binary quantization.",
+      "summaryPoints": [
+        "Plain-English Overview: Stores millions or billions of embeddings with rich JSON metadata filters for fast semantic and hybrid RAG retrieval.",
+        "Core Capabilities: Supports scalar/product/binary vector quantization, multi-vector late interaction (ColBERT), and distributed shard replication.",
+        "Why Researchers & Engineers Rely On It: Favored in production AI stacks for predictable sub-10ms latency and tight memory efficiency."
+      ]
+    },
+    {
+      "id": "repo-milvus",
+      "year": 2019,
+      "category": "data-vector-rag",
+      "repoSlug": "milvus-io/milvus",
+      "title": "Milvus",
+      "authors": "LF AI & Data / Zilliz Contributors",
+      "tags": ["Distributed Vector DB", "RAG", "DiskANN", "Hybrid Search"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/milvus-io/milvus",
+      "isRecommended": false,
+      "teaser": "Cloud-native distributed vector database scaling to tens of billions of embeddings with separated compute and object storage.",
+      "summaryPoints": [
+        "Plain-English Overview: Built for enterprise-scale vector workloads where teams need elastic cloud scaling, multi-tenancy, and DiskANN SSD indexing.",
+        "Core Capabilities: Combines dense, sparse BM25, and binary vectors with GPU-accelerated CAGRA indexing and Kubernetes-native scaling.",
+        "Why Researchers & Engineers Rely On It: Long-standing LF AI project powering large-scale enterprise semantic search and multimodal retrieval."
+      ]
+    },
+    {
+      "id": "repo-lancedb",
+      "year": 2023,
+      "category": "data-vector-rag",
+      "repoSlug": "lancedb/lancedb",
+      "title": "LanceDB",
+      "authors": "LanceDB Team & Contributors",
+      "tags": ["Multimodal Data", "Lance Format", "Serverless Vector", "Zero-Copy"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/lancedb/lancedb",
+      "isRecommended": false,
+      "teaser": "Embedded and serverless multimodal vector database built on the columnar Lance format for storing images, video, tables, and embeddings together.",
+      "summaryPoints": [
+        "Plain-English Overview: Lets ML teams run fast vector and full-text search directly from Python or object storage without spinning up separate cluster servers.",
+        "Core Capabilities: Delivers 100x faster random access than Parquet for multimodal training batches alongside IVF-PQ vector indexing.",
+        "Why Researchers & Engineers Rely On It: Rapidly adopted across robotics, multimodal pretraining, and local desktop/edge RAG apps."
+      ]
+    },
+    {
+      "id": "repo-pgvector",
+      "year": 2021,
+      "category": "data-vector-rag",
+      "repoSlug": "pgvector/pgvector",
+      "title": "pgvector",
+      "authors": "Andrew Kane & pgvector Contributors",
+      "tags": ["PostgreSQL", "Vector Search", "HNSW", "ACID SQL"],
+      "signals": ["industry-dev-attention"],
+      "paperUrl": "https://github.com/pgvector/pgvector",
+      "isRecommended": true,
+      "teaser": "Open-source vector similarity search extension for PostgreSQL bringing HNSW/IVFFlat indexing directly into transactional SQL databases.",
+      "summaryPoints": [
+        "Plain-English Overview: Enables teams to store embeddings right alongside relational application tables with full ACID transactions and SQL joins.",
+        "Core Capabilities: Supports exact and approximate HNSW/IVFFlat search, half-precision/binary vectors, and sparse vectors inside standard Postgres.",
+        "Why Researchers & Engineers Rely On It: Default pragmatic choice for engineering teams avoiding unnecessary operational complexity."
+      ]
+    },
+    {
+      "id": "repo-docling",
+      "year": 2024,
+      "category": "data-vector-rag",
+      "repoSlug": "docling-project/docling",
+      "title": "Docling",
+      "authors": "Docling Contributors (LF AI & Data)",
+      "tags": ["Document Parsing", "PDF/Tables", "OCR", "RAG Ingestion"],
+      "signals": ["opensource-model", "industry-dev-attention"],
+      "paperUrl": "https://github.com/docling-project/docling",
+      "isRecommended": false,
+      "teaser": "High-accuracy multimodal document parser converting complex PDFs, tables, formulas, and office docs into structured Markdown and JSON for LLMs.",
+      "summaryPoints": [
+        "Plain-English Overview: Fixes the biggest bottleneck in enterprise RAG—extracting multi-column layouts, tables, and equations cleanly from messy PDFs.",
+        "Core Capabilities: Combines layout-analysis vision models (DocLayNet/TableFormer) with local execution and direct LangChain/LlamaIndex connectors.",
+        "Why Researchers & Engineers Rely On It: Hugely popular open-source parser for turning raw document archives into high-signal AI context."
+      ]
+    },
+    {
+      "id": "repo-mujoco",
+      "year": 2021,
+      "category": "robotics-sim",
+      "repoSlug": "google-deepmind/mujoco",
+      "title": "MuJoCo",
+      "authors": "MuJoCo Maintainers & Robotics Community",
+      "tags": ["Physics Engine", "MJX/JAX", "Robotics RL", "Biomechanics"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/google-deepmind/mujoco",
+      "isRecommended": true,
+      "teaser": "Fast, contact-accurate multi-joint physics engine with GPU/TPU-accelerated MJX backend for robotics control, locomotion, and sim-to-real RL.",
+      "summaryPoints": [
+        "Plain-English Overview: Standard physics simulator where legged robots, dexterous hands, and manipulators learn balance and grasping before physical deployment.",
+        "Core Capabilities: Offers exact generalized-coordinate contact dynamics, C/Python bindings, and JAX/Warp GPU-parallelized simulation (MJX).",
+        "Why Researchers & Engineers Rely On It: Undisputed academic standard for continuous control, humanoid locomotion, and reinforcement learning benchmarks."
+      ]
+    },
+    {
+      "id": "repo-isaaclab",
+      "year": 2024,
+      "category": "robotics-sim",
+      "repoSlug": "isaac-sim/IsaacLab",
+      "title": "Isaac Lab",
+      "authors": "NVIDIA Robotics & Isaac Contributors",
+      "tags": ["Sim-to-Real", "GPU Physics", "Humanoid RL", "Robotics"],
+      "signals": ["top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/isaac-sim/IsaacLab",
+      "isRecommended": true,
+      "teaser": "Modular GPU-accelerated robot learning framework simulating thousands of parallel legged, wheeled, and humanoid environments for sim-to-real transfer.",
+      "summaryPoints": [
+        "Plain-English Overview: Runs thousands of virtual robots in parallel on GPUs so locomotion and manipulation policies train in minutes instead of weeks.",
+        "Core Capabilities: Integrates tiled camera rendering, domain randomization, teleoperation pipelines, and multi-GPU RL training wrappers.",
+        "Why Researchers & Engineers Rely On It: Core sim-to-real training stack behind modern humanoid and industrial manipulator deployments."
+      ]
+    },
+    {
+      "id": "repo-genesis",
+      "year": 2024,
+      "category": "robotics-sim",
+      "repoSlug": "Genesis-Embodied-AI/Genesis",
+      "title": "Genesis",
+      "authors": "Genesis Embodied AI Contributors",
+      "tags": ["Multi-Physics", "Differentiable Sim", "43M FPS", "Embodied AI"],
+      "signals": ["opensource-model", "top-researchers", "industry-dev-attention"],
+      "paperUrl": "https://github.com/Genesis-Embodied-AI/Genesis",
+      "isRecommended": false,
+      "teaser": "Python-native universal multi-physics platform uniting rigid-body, MPM soft-body, fluid, and differentiable simulation for embodied AI.",
+      "summaryPoints": [
+        "Plain-English Overview: Simulates not just rigid robot joints, but deformable cloth, liquids, and soft grippers in pure Python at ultra-high GPU throughput.",
+        "Core Capabilities: Combines rigid, MPM, SPH, and FEM solvers with photorealistic ray-traced rendering and automated scene generation.",
+        "Why Researchers & Engineers Rely On It: Rapidly adopted across embodied AI labs needing fast, pip-installable multi-physics simulation."
       ]
     }
   ]

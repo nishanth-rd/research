@@ -44,11 +44,13 @@ Update the `data-publish-utc` attribute and label in `index.html`:
 ---
 
 ### Step 2: Content Audit & Integrity Check
-Verify that all existing records across the 6 domains remain valid (no fixed per-tab record cap):
-* `data/ai.json` - Artificial Intelligence & Foundations
+Verify that all existing records across the 8 domains remain valid (no fixed per-tab record cap):
+* `data/ai.json` - Artificial Intelligence, Foundations & Inference Infra
 * `data/edge.json` - Edge Computing & Micro-Inference
-* `data/transport.json` - Intelligent Transportation & Autonomous Mobility
+* `data/transport.json` - Autonomous Mobility & Physical Robotics
 * `data/enterprise.json` - AI-Driven Engineering & Applied R&D Paradigms
+* `data/security.json` - AI Security, Safety & Trustworthy Systems
+* `data/science.json` - AI for Science, Bio & Formal Math
 * `data/repos.json` - Popular Open-Source Repos & ML Tools (10-Year Index)
 * `data/usecases.json` - Top ML & EdgeAI Use Cases (Active Adoption)
 
