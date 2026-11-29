@@ -1,0 +1,1794 @@
+{
+  "tabId": "skills",
+  "tabTitle": "Most Demanding Skills for Jobs & High-Investment Sectors",
+  "macroTrends": {
+    "title": "Macro Workforce & Investment Trends: High-Demand Technical Skills",
+    "timeframe": "Current Hiring & Capital Allocation (2025–2026) & Horizon (2027–2030)",
+    "disclaimer": "⚠️ Notice: AI-Generated synthesis grounded in published workforce benchmarks (WEF Future of Jobs, U.S. BLS, Stanford HAI AI Index, Stack Overflow Survey, GitHub Octoverse, IEEE/ACM). Verify role requirements independently.",
+    "teaser": "Global capital and enterprise hiring have shifted sharply from prompt-only experimentation toward production AI systems, distributed inference, security assurance, physical robotics, and interdisciplinary scientific computing.",
+    "groups": [
+      {
+        "id": "sk-mt-1",
+        "title": "1. Corporate & Enterprise Productionization",
+        "summary": "Large enterprises are moving beyond isolated AI pilots into governed, auditable, cost-controlled production systems.",
+        "points": [
+          "Shift from Prototype Notebooks to Production Systems Engineering: According to Stanford HAI AI Index and Stack Overflow Developer Surveys, enterprise hiring prioritizes engineers who can bridge model behavior with low-latency APIs, observability, and CI/CD evaluation gates.",
+          "AI FinOps & Inference Cost Governance: Corporate CTOs treat token throughput, GPU utilization, and cache-hit ratios as primary P&L metrics, driving demand for quantization, KV-cache optimization, and intelligent model routing.",
+          "Governance, Compliance & Risk Engineering: Regulatory frameworks (EU AI Act, NIST AI RMF, ISO/IEC 42001) have created urgent demand for engineers skilled in audit trails, lineage tracking, and bias/safety testing.",
+          "Hybrid Cloud & On-Premise Confidential Deployment: Regulated banking, telecom, and healthcare firms invest heavily in engineers who deploy private RAG, VPC-isolated inference, and CPU/GPU Trusted Execution Environments.",
+          "Legacy Modernization with Spec-Driven AI Workflows: Enterprise platform teams seek architects capable of combining deterministic behavioral specs, automated test harnesses, and AI coding agents to refactor multi-decade codebases safely."
+        ]
+      },
+      {
+        "id": "sk-mt-2",
+        "title": "2. Core Technology & AI Infrastructure Scarcity",
+        "summary": "Hardware-aware systems engineers and compiler/kernel specialists remain among the highest-compensated roles across cloud and silicon ecosystems.",
+        "points": [
+          "GPU Kernel & Compiler Engineering (CUDA, Triton, MLIR): Because compute bandwidth bottlenecks dominate training and serving costs, engineers who write fused kernels and custom attention operators command extraordinary market premiums.",
+          "Distributed Training & High-Throughput Serving Orchestration: Scaling across thousands of accelerators requires deep fluency in tensor/pipeline/expert parallelism, RDMA networking, PagedAttention, and disaggregated prefill-decode serving.",
+          "Edge & On-Device Silicon Optimization: Smartphone, automotive, and IoT OEMs compete fiercely for talent fluent in INT4/FP4 quantization, NPU compiler toolchains (ExecuTorch, LiteRT, TVM), and sub-watt memory budgeting.",
+          "Data Lakehouse & Multimodal Ingestion Pipelines: Garbage-in bottlenecks plague foundation models; high-throughput Rust/Python data pipelines, layout-aware PDF parsing, and deduplication architectures remain foundational.",
+          "Reliability & Site Reliability Engineering for Probabilistic Workloads: SRE teams now require statistical drift detection, semantic caching, graceful fallback routing, and automated canary rollbacks for non-deterministic model outputs."
+        ]
+      },
+      {
+        "id": "sk-mt-3",
+        "title": "3. Startups & High-Investment Venture Frontiers",
+        "summary": "Venture-backed startups reward compact, full-stack technical builders who turn frontier research into defensible vertical products rapidly.",
+        "points": [
+          "Agentic Harness & Tool-Use Engineering: High-growth startups invest in deterministic orchestration loops, sandboxed code execution, stateful memory graphs, and verifiable reward evaluators rather than brittle single prompts.",
+          "Post-Training Specialization & Synthetic Data Curation: Winning vertical startups differentiate on proprietary domain trajectories, GRPO/DPO fine-tuning, and verified synthetic curricula rather than competing on generic pretraining.",
+          "Evaluation-Driven Product Iteration: Small teams maintain tight velocity by building automated domain benchmarks and LLM-as-judge calibration pipelines that catch regressions within minutes of every commit.",
+          "Real-Time Voice, Video & Multimodal UX Engineering: WebRTC streaming, ultra-low-latency VAD/TTS pipelines, and WebGPU client-side inference unlock consumer and B2B workflows with minimal server margin drag.",
+          "Full-Stack Security & Sandboxed Multi-Tenancy: Enterprise buyers demand SOC2-ready tenant isolation, prompt-injection resilience, and strict RBAC on tool calls from day one of startup procurement."
+        ]
+      },
+      {
+        "id": "sk-mt-4",
+        "title": "4. Interdisciplinary Sector Convergence",
+        "summary": "Some of the fastest job growth occurs where computational intelligence merges with wet-lab biology, materials, energy, finance, and physical machines.",
+        "points": [
+          "AI-Driven Drug Discovery & Computational Structural Biology: Pharmaceutical R&D invests heavily in talent combining molecular biology/chemistry with diffusion protein folding, docking scoring, and automated lab robotics.",
+          "Physical AI, Mechatronics & Sim-to-Real Robotics: Warehouse automation, humanoid platforms, and autonomous vehicles require dual mastery of rigid-body control, ROS 2, sensor fusion, and Vision-Language-Action policies.",
+          "Grid Modernization, Climate & Energy Forecasting: Power utilities and clean-tech firms hire ML engineers grounded in power-systems physics to balance distributed solar/battery microgrids and extreme-weather risk.",
+          "Quantitative Finance, Real-Time Risk & Fraud Graphs: Financial institutions fuse streaming feature stores, temporal graph neural networks, and strict sub-5ms C++/Rust inference for fraud and liquidity management.",
+          "Computational Materials & Semiconductor EDA Automation: Chipmakers and battery innovators deploy graph neural potentials and reinforcement learning for crystal discovery, place-and-route, and RTL verification."
+        ]
+      },
+      {
+        "id": "sk-mt-5",
+        "title": "5. University & Research Institution Priorities",
+        "summary": "Academic labs and national research institutions prioritize mathematical rigor, formal verification, reproducibility, and scientific discovery.",
+        "points": [
+          "Mechanistic Interpretability & AI Safety Foundations: Top university labs and safety institutes fund researchers probing sparse autoencoders, circuit discovery, and formal oversight bounds against deceptive alignment.",
+          "Formal Theorem Proving & Neuro-Symbolic Verification: Institutes and mathematics departments invest heavily in Lean 4, Isabelle, and SMT-coupled reasoning architectures that guarantee zero-hallucination proofs.",
+          "Data-Efficient & Energy-Sustainable Architectures: Academic grants increasingly target state-space models, sub-1-bit ternary networks, and neuromorphic algorithms that decouple capability from hyperscale energy footprints.",
+          "Open Scientific Benchmarks & Reproducible HPC Workflows: National labs demand proficiency in MPI/Slurm supercomputing, multi-node checkpointing, and FAIR (Findable, Accessible, Interoperable, Reusable) scientific datasets.",
+          "Human-AI Interaction & Sociotechnical Auditing: Interdisciplinary university institutes recruit researchers bridging HCI, causal inference, econometrics, and empirical auditing of algorithmic systems."
+        ]
+      },
+      {
+        "id": "sk-mt-6",
+        "title": "6. Global Talent Dynamics & Career Resilience (2026–2030)",
+        "summary": "The World Economic Forum and U.S. BLS highlight durable core engineering skills combined with continuous AI-systems literacy.",
+        "points": [
+          "Systems Fundamentals Outlast Framework Churn: Engineers who master operating systems, concurrency, linear algebra, probability, and networking adapt effortlessly as specific libraries evolve every 12–18 months.",
+          "Verification Beats Raw Code Generation Speed: As AI coding assistants commoditize boilerplate syntax, employer differentiation shifts to architecture review, formal invariants, debugging complex distributed failures, and domain judgment.",
+          "Domain Depth + Computational Fluency Multiplier: Professionals pairing deep vertical mastery (clinical medtech, robotics control, supply chain, cybersecurity) with ML systems execution command the highest career durability.",
+          "Open-Source Portfolio & Reproducible Artifacts: Hiring panels at top labs and startups increasingly evaluate public GitHub benchmarks, clean kernel implementations, and well-documented eval suites over generic credentials.",
+          "Lifelong Technical Learning Loops: Continuous synthesis of primary arXiv papers, official RFCs, and hands-on micro-projects is now an operational requirement across corporate, startup, and research tracks."
+        ]
+      }
+    ]
+  },
+  "spotlightConcepts": {
+    "title": "Most Happening & High-Value Skill Concepts: Read, Learn & Grow",
+    "timeframe": "Skill Multipliers & Core Mental Models (2026+)",
+    "teaser": "High-leverage technical concepts, architectural patterns, and interdisciplinary mental models that accelerate career mobility across corporate, startup, and research environments.",
+    "groups": [
+      {
+        "id": "sk-sc-1",
+        "title": "1. Systems & Performance Intuition",
+        "whyLearn": "Understanding hardware memory hierarchies turns slow prototypes into production-viable systems.",
+        "points": [
+          "Arithmetic Intensity & Roofline Analysis: Knowing whether a workload is compute-bound (FLOPs) or memory-bandwidth-bound (HBM/SRAM bytes) immediately reveals why quantization, operator fusion, and KV-cache compression deliver huge speedups.",
+          "Memory Hierarchy Mastery (Registers -> SRAM -> HBM -> DRAM -> NVMe): Mastering locality and tiling explains FlashAttention, Triton kernels, and why zero-copy serialization matters at scale.",
+          "Disaggregated Prefill vs. Decode Serving: Separating compute-heavy prompt processing from memory-bandwidth-bound token generation resolves tail-latency spikes in production LLM endpoints.",
+          "Deterministic Concurrency & Backpressure: Building queues, bounded worker pools, and idempotent retries prevents cascading failures across multi-agent and high-throughput ML pipelines.",
+          "Hardware-Aware Quantization Calibration: Understanding AWQ, SmoothQuant, and mixed-precision scaling preserves accuracy when compressing models from BF16 down to FP8 or INT4."
+        ]
+      },
+      {
+        "id": "sk-sc-2",
+        "title": "2. Probabilistic Engineering & Evals",
+        "whyLearn": "Traditional unit tests fail on stochastic outputs; eval engineering is the new software quality discipline.",
+        "points": [
+          "Evaluation-Driven Development (EDD): Designing golden datasets, rubrics, and statistical pass@k thresholds before modifying prompts, retrievers, or fine-tuning weights.",
+          "Verifier-Guided Reinforcement Learning (GRPO / Rule-Based RL): Using deterministic compilers, unit tests, or symbolic checkers as reward functions unlocks reliable reasoning without expensive human labeling.",
+          "Calibration, Uncertainty & Conformal Prediction: Quantifying model confidence intervals enables safe human-in-the-loop escalation in healthcare, finance, and autonomous operations.",
+          "Hybrid Retrieval Ranking & Reranking: Combining lexical BM25, dense bi-encoders, late-interaction models, and cross-encoder rerankers solves enterprise recall precision issues.",
+          "Spec-Driven Agent Contracts: Constraining coding and workflow agents with explicit schemas, behavioral invariants, and delta specs eliminates silent scope drift."
+        ]
+      },
+      {
+        "id": "sk-sc-3",
+        "title": "3. Security, Safety & Trustworthy Design",
+        "whyLearn": "Every high-value enterprise and regulated deployment is gated on security architecture.",
+        "points": [
+          "Instruction Hierarchy & Privilege Separation: Never mixing untrusted external retrieved data with system control instructions at the same trust tier prevents indirect prompt injection.",
+          "Capability-Based Tool Sandboxing: Running agent-generated code or tool calls inside ephemeral microVMs/containers with least-privilege egress and read-only mounts.",
+          "Cryptographic Remote Attestation & TEEs: Verifying hardware measurements before releasing sensitive weights or customer data to cloud GPU nodes.",
+          "Mechanistic Feature Auditing: Using sparse autoencoders and activation probing to detect deception, sycophancy, or policy bypass vectors beyond surface text filters.",
+          "Red-Teaming Automation & Adversarial Benchmarks: Integrating continuous adversarial attack suites into CI/CD pipelines before shipping model updates."
+        ]
+      },
+      {
+        "id": "sk-sc-4",
+        "title": "4. Interdisciplinary & Physical AI Bridges",
+        "whyLearn": "Translating digital intelligence into physical, biological, and industrial environments unlocks multi-trillion-dollar sectors.",
+        "points": [
+          "Sim-to-Real Domain Randomization: Varying friction, lighting, mass, and sensor noise across parallel GPU physics worlds so robotic policies generalize onto real hardware.",
+          "Sensor Fusion & Temporal Synchronization: Aligning camera frames, 4D radar Doppler points, IMU ticks, and LiDAR sweeps under strict real-time OS budgets.",
+          "Physics-Informed & Equivariant Neural Networks: Baking conservation laws, SE(3) geometric symmetries, and PDE constraints directly into scientific architectures.",
+          "Closed-Loop Active Learning & Bayesian Optimization: Selecting the next informative wet-lab experiment or materials synthesis candidate to minimize physical lab cost.",
+          "Digital Twin State Synchronization: Coupling live industrial IoT telemetry with high-fidelity simulation models for safe counterfactual testing before OTA updates."
+        ]
+      },
+      {
+        "id": "sk-sc-5",
+        "title": "5. Research Rigor & Formal Foundations",
+        "whyLearn": "Deep analytical foundations enable you to read new papers critically and innovate beyond off-the-shelf APIs.",
+        "points": [
+          "Linear Algebra, Tensor Calculus & Optimization Dynamics: Understanding SVD/low-rank projections, conditioning, AdamW momentum, and spectral norms demystifies LoRA, MLA, and training stability.",
+          "Causal Inference vs. Pure Correlation: Distinguishing observational correlation from interventional causality is essential for pricing, healthcare, policy, and recommender systems.",
+          "Formal Specification & Proof Assistants (Lean 4 / Dafny): Expressing invariants mathematically bridges neural synthesis with guaranteed software and mathematical correctness.",
+          "Ablation Hygiene & Experimental Controls: Designing clean baselines, controlling hyperparameter budgets, and avoiding benchmark leakage separate credible science from hype.",
+          "Reproducible Compute & Artifact Packaging: Pinning seeds, container environments, model cards, and dataset provenance ensures research translates smoothly to engineering teams."
+        ]
+      },
+      {
+        "id": "sk-sc-6",
+        "title": "6. Career Strategy & Continuous Growth Habits",
+        "whyLearn": "How you learn, build, and communicate compounds your impact across corporate, startup, and lab tracks.",
+        "points": [
+          "Build End-to-End Vertical Slices: Instead of studying isolated algorithms, ship complete small systems (data -> model -> eval -> deployment -> telemetry) to expose real bottlenecks.",
+          "Read Primary Sources Weekly: Favor arXiv papers, official RFCs, kernel source code, and institutional reports over secondary social-media summaries.",
+          "Practice Architecture Communication: Explaining trade-offs clearly via concise diagrams, latency/cost budgets, and risk analyses bridges engineering and executive leadership.",
+          "Contribute to Open-Source Benchmarks & Tooling: Fixing real edge cases or adding eval tasks to major ecosystems builds verifiable credibility across global teams.",
+          "Cultivate Bilingual Fluency (Domain + Systems): Pairing deep knowledge of one industry (finance, bio, manufacturing, security) with AI systems engineering creates rare asymmetric value."
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "corporate-industry",
+      "title": "Corporate & Enterprise Industry",
+      "description": "High-demand production engineering, AI governance, FinOps, data platform, and enterprise architecture skills sought by Fortune 500 and global corporations."
+    },
+    {
+      "id": "tech-ai-infra",
+      "title": "Core Technology & AI Infrastructure",
+      "description": "Deep systems, GPU kernel programming, distributed training/serving, compiler optimization, and edge silicon engineering skills."
+    },
+    {
+      "id": "startups-high-investment",
+      "title": "Startups & High-Investment Frontier",
+      "description": "High-velocity capabilities attracting venture investment: agentic harnesses, post-training RL, eval engineering, real-time multimodal systems, and secure sandboxing."
+    },
+    {
+      "id": "interdisciplinary",
+      "title": "Interdisciplinary Sectors (Bio, Robotics, Energy, FinTech)",
+      "description": "Cross-domain skills fusing AI/ML with physical robotics, computational biology, climate/energy grids, and low-latency quantitative finance."
+    },
+    {
+      "id": "university-research",
+      "title": "University & Academic Research Labs",
+      "description": "Foundational theoretical, formal mathematical, mechanistic interpretability, and data-efficient ML skills central to leading academic labs."
+    },
+    {
+      "id": "institution-research",
+      "title": "National Labs & Research Institutions",
+      "description": "Large-scale scientific computing, HPC cluster orchestration, formal assurance, confidential compute, and FAIR scientific AI engineering."
+    }
+  ],
+  "skillFocuses": [
+    { "id": "high-investment", "label": "High-Investment Demand" },
+    { "id": "corporate-core", "label": "Corporate Core" },
+    { "id": "startup-velocity", "label": "Startup Velocity" },
+    { "id": "research-critical", "label": "Research & Lab Critical" },
+    { "id": "interdisciplinary-bridge", "label": "Interdisciplinary Bridge" }
+  ],
+  "skills": [
+    {
+      "id": "sk-production-mlops-llmops",
+      "year": 2026,
+      "category": "corporate-industry",
+      "skillFocuses": ["corporate-core", "high-investment"],
+      "title": "Production MLOps, LLMOps & Continuous Telemetry Governance",
+      "tags": ["MLOps", "LLMOps", "Observability", "CI/CD Evals"],
+      "isRecommended": true,
+      "teaser": "Designing automated model registries, feature/prompt versioning, shadow deployments, latency/cost telemetry, and drift-triggered retraining in enterprise environments.",
+      "what": [
+        "End-to-End Lifecycle Engineering: Covers reproducible data/model lineage, containerized serving, automated canary rollouts, and real-time production observability across classical ML and LLM endpoints.",
+        "Governance & Auditability: Integrates policy gates, prompt/response redaction, cost attribution, and SLA monitoring into standard enterprise DevSecOps pipelines."
+      ],
+      "why": [
+        "Enterprise Bottleneck Resolution: WEF Future of Jobs and Stanford HAI AI Index consistently show that bridging model prototyping to reliable production operations is the #1 enterprise deployment bottleneck.",
+        "Regulated Industry Requirement: Banking, healthcare, and enterprise SaaS teams cannot ship models without reproducible lineage, rollback safety, and deterministic audit logs."
+      ],
+      "how": [
+        "Pipeline Automation: Combine DVC/MLflow or Lakehouse registries with Kubernetes/Ray Serve autoscaling, OpenTelemetry tracing, and automated CI eval gates on every code or prompt commit.",
+        "Shadow & Canary Traffic: Route 1–5% live traffic to candidate models while comparing latency, cost, and safety classifier scores before full promotion."
+      ],
+      "workflowDiagram": "[Code / Prompt / Data Change]\n           │\n           ▼\n[CI Eval & Guardrail Gate]\n           │ (pass thresholds)\n           ▼\n[Versioned Registry + Container]\n           │\n           ▼\n[Canary Serving + OpenTelemetry]\n           │\n           ▼\n[Drift / Cost Alert -> Rollback or Retrain]",
+      "qa": [
+        {
+          "q": "How does LLMOps differ from classical MLOps?",
+          "a": "Beyond feature drift and batch retraining, LLMOps must track token economics, KV-cache hit rates, multi-step agent trace trees, prompt/tool-schema versions, and non-deterministic semantic evaluations."
+        },
+        {
+          "q": "What makes a canary rollout safe for generative endpoints?",
+          "a": "Running paired online shadow evaluations alongside strict latency p99 budgets, guardrail violation counters, and automated instant circuit-breaking back to the baseline model."
+        },
+        {
+          "q": "Which metrics matter most to enterprise CTOs?",
+          "a": "Cost per verified successful task, p95/p99 time-to-first-token, hallucination/escalation rate, and zero PII/policy leakage incidents."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Master Docker, Kubernetes fundamentals, REST/gRPC serving, and Git-based CI/CD workflows.",
+          "Stage 2: Build an experiment-to-serving pipeline using MLflow or Weights & Biases plus FastAPI/vLLM.",
+          "Stage 3: Add OpenTelemetry latency/token tracing, structured CI eval gates, and automated rollback triggers."
+        ],
+        "resources": [
+          { "title": "MLflow Official Documentation", "url": "https://mlflow.org/docs/latest/index.html" },
+          { "title": "Kubernetes Production Docs", "url": "https://kubernetes.io/docs/home/" },
+          { "title": "NIST AI Risk Management Framework", "url": "https://www.nist.gov/itl/ai-risk-management-framework" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "World Economic Forum — Future of Jobs Report", "note": "AI & big data ranked among fastest-growing core employer skills globally.", "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/" },
+        { "name": "Stanford HAI — AI Index Report", "note": "Tracks enterprise AI operationalization, governance, and hiring demand.", "url": "https://hai.stanford.edu/ai-index" }
+      ]
+    },
+    {
+      "id": "sk-enterprise-rag-data-architecture",
+      "year": 2026,
+      "category": "corporate-industry",
+      "skillFocuses": ["corporate-core", "startup-velocity"],
+      "title": "Enterprise Knowledge Engineering, Hybrid RAG & Document Intelligence",
+      "tags": ["Hybrid RAG", "Vector Search", "Document Parsing", "Access Control"],
+      "isRecommended": true,
+      "teaser": "Architecting permission-aware retrieval pipelines that parse complex PDFs/tables, combine dense + lexical search, rerank context, and enforce document-level ACLs.",
+      "what": [
+        "Grounded Knowledge Retrieval: Transforms unstructured corporate PDFs, wikis, databases, and engineering diagrams into structured, citation-backed context for analytical and agentic workflows.",
+        "Security-First Indexing: Enforces row-level and document-level access controls (ACLs) at query time so users never retrieve restricted records through LLM synthesis."
+      ],
+      "why": [
+        "Primary Enterprise AI Entry Point: Across legal, support, compliance, and R&D organizations, grounded retrieval over proprietary knowledge remains the highest-ROI production deployment.",
+        "Accuracy & Trust Mandate: Naive chunking causes silent hallucinations; corporations actively hire engineers who understand layout-aware parsing, hybrid BM25+vector fusion, and citation verification."
+      ],
+      "how": [
+        "Ingestion & Chunking: Parse layout structure (tables, headers, figures) via tools like Docling before generating hybrid sparse + dense embeddings.",
+        "Two-Stage Retrieval: Retrieve top-k candidates with Reciprocal Rank Fusion (BM25 + HNSW vector index), filter by user ACLs, and apply a cross-encoder reranker."
+      ],
+      "workflowDiagram": "[Raw Docs / PDFs / Tables]\n           │\n           ▼\n[Layout-Aware Parser + ACL Tagging]\n           │\n           ▼\n[Hybrid Index: BM25 + Quantized Vector]\n           │\n           ▼\n[ACL-Filtered Retrieval + Reranker]\n           │\n           ▼\n[Grounded Generation + Citation Check]",
+      "qa": [
+        {
+          "q": "Why does pure cosine similarity fail on enterprise documents?",
+          "a": "Exact product codes, error strings, legal clause numbers, and acronyms require lexical/BM25 matching alongside semantic vectors, plus layout-aware parsing so table columns aren't scrambled."
+        },
+        {
+          "q": "Where must document access control (ACL) filtering happen?",
+          "a": "Inside the retrieval/index query layer prior to LLM context injection, ensuring unauthorized chunks never enter the prompt or leak through indirect synthesis."
+        },
+        {
+          "q": "How do you measure RAG quality objectively?",
+          "a": "Separately track retrieval metrics (Recall@k, MRR, NDCG) and generation metrics (groundedness/faithfulness, citation precision, answer relevance) on curated test sets."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Learn inverted indexes (BM25), HNSW approximate nearest neighbor search, and embedding models.",
+          "Stage 2: Build a layout-aware document parser and hybrid retrieval pipeline over complex technical PDFs.",
+          "Stage 3: Implement cross-encoder reranking, ACL metadata filtering, and automated Recall@k + faithfulness evals."
+        ],
+        "resources": [
+          { "title": "PostgreSQL / pgvector & SQL Docs", "url": "https://www.postgresql.org/docs/" },
+          { "title": "Hugging Face Retrieval & NLP Course", "url": "https://huggingface.co/learn" },
+          { "title": "Stanford CS224N Natural Language Processing", "url": "https://web.stanford.edu/class/cs224n/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "Stack Overflow Developer Survey", "note": "Documents widespread developer adoption of AI search and knowledge tooling.", "url": "https://survey.stackoverflow.co/" },
+        { "name": "U.S. Bureau of Labor Statistics — Software & Data Roles", "note": "Projects strong multi-year growth for data and software systems architects.", "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm" }
+      ]
+    },
+    {
+      "id": "sk-ai-security-governance-rmf",
+      "year": 2026,
+      "category": "corporate-industry",
+      "skillFocuses": ["corporate-core", "high-investment"],
+      "title": "AI Security Architecture, Prompt-Injection Defense & Risk Governance",
+      "tags": ["AI Security", "NIST AI RMF", "Prompt Injection", "Red Teaming"],
+      "isRecommended": true,
+      "teaser": "Hardening enterprise AI agents and APIs against prompt injection, data exfiltration, tool abuse, and regulatory non-compliance.",
+      "what": [
+        "Adversarial & Agentic Defense: Protects LLM-backed tools and multi-agent systems from indirect prompt injection, jailbreaks, SSRF/command abuse, and training-data extraction.",
+        "Operational Risk Governance: Translates legal and security standards (NIST AI RMF, OWASP LLM Top 10, ISO/IEC 42001) into enforceable technical controls."
+      ],
+      "why": [
+        "Top Blocker for Agentic Rollout: CISOs block autonomous tool-use deployments until engineers prove strict privilege separation, sandboxing, and continuous red-teaming.",
+        "Regulatory Liability: Financial, healthcare, and public-sector enterprises face mandatory risk-assessment and incident-logging obligations."
+      ],
+      "how": [
+        "Defense in Depth: Enforce instruction hierarchy, isolate untrusted retrieved text, require least-privilege tool tokens, and validate structured tool arguments deterministically.",
+        "Automated Red Teaming: Run adversarial attack suites in CI/CD before releasing prompt or model upgrades."
+      ],
+      "workflowDiagram": "[Untrusted Input / Web / Email]\n           │\n           ▼\n[Sanitizer + Classifier Guardrail]\n           │\n           ▼\n[Privilege-Separated LLM Context]\n           │\n           ▼\n[Policy Engine + Human Gate (High Risk)]\n           │\n           ▼\n[Ephemeral Sandboxed Tool Execution]",
+      "qa": [
+        {
+          "q": "Why are input regex filters insufficient against prompt injection?",
+          "a": "Natural language paraphrases, encodings, and indirect instructions hidden in fetched webpages easily bypass static regexes; robust defense requires architectural privilege separation and least-privilege tool scoping."
+        },
+        {
+          "q": "What is the principle of least privilege for AI agents?",
+          "a": "Granting each agent session short-lived, read/write-scoped credentials limited strictly to the current user's permissions and requiring explicit confirmation for irreversible state mutations."
+        },
+        {
+          "q": "How does NIST AI RMF structure risk management?",
+          "a": "Around four core continuous functions: Govern, Map, Measure, and Manage across the full system lifecycle."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Study OWASP Top 10 for LLM Applications and classical AppSec (least privilege, sandboxing, SSRF).",
+          "Stage 2: Implement isolated container/microVM tool execution and deterministic schema validation.",
+          "Stage 3: Build automated adversarial red-team test suites mapped to NIST AI RMF controls."
+        ],
+        "resources": [
+          { "title": "NIST AI Risk Management Framework", "url": "https://www.nist.gov/itl/ai-risk-management-framework" },
+          { "title": "OWASP GenAI Security Project", "url": "https://genai.owasp.org/" },
+          { "title": "MIT CSAIL & Security Open Resources", "url": "https://ocw.mit.edu/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "NIST — AI Risk Management Framework", "note": "Authoritative federal standard guiding enterprise trustworthy AI controls.", "url": "https://www.nist.gov/itl/ai-risk-management-framework" },
+        { "name": "World Economic Forum — Cybersecurity & AI Outlook", "note": "Highlights acute global shortage of AI-literate cybersecurity specialists.", "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/" }
+      ]
+    },
+    {
+      "id": "sk-cloud-data-lakehouse-streaming",
+      "year": 2026,
+      "category": "corporate-industry",
+      "skillFocuses": ["corporate-core", "interdisciplinary-bridge"],
+      "title": "Modern Data Lakehouse, Streaming Feature Stores & Apache Iceberg",
+      "tags": ["Lakehouse", "Apache Iceberg", "Kafka/Flink", "Feature Stores"],
+      "isRecommended": false,
+      "teaser": "Building unified batch-and-streaming data architectures with open table formats (Iceberg/Delta), point-in-time feature correctness, and zero-leakage ML pipelines.",
+      "what": [
+        "Unified Analytical & ML Storage: Manages petabyte-scale structured and unstructured assets using open table formats (Apache Iceberg, Parquet/Arrow) with ACID time-travel snapshots.",
+        "Real-Time Feature Engineering: Bridges Kafka/Flink streaming ingestion with online low-latency key-value stores and offline training parity."
+      ],
+      "why": [
+        "No AI Without Clean Data Infrastructure: Enterprise surveys consistently show data quality, lineage, and latency parity consume the majority of applied ML engineering effort.",
+        "Vendor-Lock-In Avoidance: Open table formats have become corporate standard across multi-cloud analytics and foundation-model curation."
+      ],
+      "how": [
+        "Point-in-Time Joins: Prevent future data leakage by reconstructing exact historical feature states at each label timestamp.",
+        "Arrow Zero-Copy Pipelines: Stream columnar batches directly into DuckDB, Polars, or PyTorch DataLoaders without serialization overhead."
+      ],
+      "workflowDiagram": "[Event Streams + Transactional DBs]\n           │\n           ▼\n[Flink / Spark Streaming Transforms]\n           │\n           ├──► [Online Store (Low-Latency Serving)]\n           │\n           ▼\n[Apache Iceberg Lakehouse (Time-Travel)]\n           │\n           ▼\n[Point-in-Time Training Snapshots]",
+      "qa": [
+        {
+          "q": "What is training-serving skew and how do feature stores prevent it?",
+          "a": "Training-serving skew occurs when offline training features differ subtly in logic or timing from online inference features; shared transformation definitions and point-in-time historical joins eliminate this drift."
+        },
+        {
+          "q": "Why are open table formats like Apache Iceberg dominant?",
+          "a": "They decouple storage from compute engines, providing ACID transactions, schema evolution, and time-travel snapshots across Spark, Flink, Trino, and DuckDB."
+        },
+        {
+          "q": "How does Apache Arrow accelerate ML data pipelines?",
+          "a": "Arrow provides a standardized language-independent columnar in-memory format enabling zero-copy interchange between SQL engines, Python, Rust, and GPU buffers."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Master relational modeling, SQL window functions, and columnar formats (Parquet, Arrow).",
+          "Stage 2: Build batch + streaming transforms with DuckDB/Polars and Kafka or Flink.",
+          "Stage 3: Implement an Apache Iceberg lakehouse with schema evolution and point-in-time feature joins."
+        ],
+        "resources": [
+          { "title": "Apache Iceberg Official Docs", "url": "https://iceberg.apache.org/docs/latest/" },
+          { "title": "Apache Arrow Documentation", "url": "https://arrow.apache.org/docs/" },
+          { "title": "CMU Database Systems (15-445)", "url": "https://15445.courses.cs.cmu.edu/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "U.S. Bureau of Labor Statistics — Database & Data Scientists", "note": "Projects 36% employment growth for data scientists and data infrastructure roles (2023–2033).", "url": "https://www.bls.gov/ooh/math/data-scientists.htm" },
+        { "name": "ACM SIGMOD / Systems Literature", "note": "Establishes lakehouse and streaming consistency standards.", "url": "https://dl.acm.org/" }
+      ]
+    },
+    {
+      "id": "sk-ai-finops-unit-economics",
+      "year": 2026,
+      "category": "corporate-industry",
+      "skillFocuses": ["corporate-core", "high-investment"],
+      "title": "AI Architecture Economics, Inference FinOps & Model Routing",
+      "tags": ["FinOps", "Model Routing", "Speculative Decoding", "Unit Economics"],
+      "isRecommended": false,
+      "teaser": "Optimizing multi-model cascades, semantic/prefix caching, batching, and hardware-tier selection to cut inference TCO by 5–10x without sacrificing quality.",
+      "what": [
+        "Cost-Performance Systems Design: Combines cascading model routers (small local/distilled models first, frontier models only for hard queries), prompt-prefix caching, and quantization.",
+        "Capacity & Hardware Sizing: Matches workload arithmetic intensity against GPU/NPU SKU pricing, spot/reserved capacity, and SLA latency targets."
+      ],
+      "why": [
+        "Margin Preservation at Scale: Many enterprise and SaaS AI features fail commercially when naive frontier API calls cost more than customer subscription revenue.",
+        "Executive Visibility: Boards and CFOs scrutinize AI inference unit economics closely across corporate software portfolios."
+      ],
+      "how": [
+        "Cascade Routing: Classify query complexity via a sub-10ms router model, answering 70–80% of requests via compact 3B–8B models and escalating only complex reasoning.",
+        "Prefix & Semantic Caching: Structure system prompts stably to maximize KV-cache prefix reuse across turns."
+      ],
+      "workflowDiagram": "[Incoming Request + Context]\n           │\n           ▼\n[Prefix Cache / Semantic Cache Check]\n           │ (cache miss)\n           ▼\n[Lightweight Difficulty Router (<10ms)]\n           │\n     ┌─────┴──────┐\n     ▼            ▼\n[Fast 8B Model] [Frontier Reasoning Model]\n     │            │\n     └─────┬──────┘\n           ▼\n[Confidence Check + Cost Telemetry]",
+      "qa": [
+        {
+          "q": "Why does prompt ordering affect KV-cache hit rates?",
+          "a": "Prefix caching matches contiguous token sequences from the start of the prompt; placing static instructions and tool schemas first and dynamic user data last maximizes cache hits."
+        },
+        {
+          "q": "When is self-hosting open-weight models cheaper than managed APIs?",
+          "a": "At high sustained utilization (>40–60% GPU duty cycle) with predictable traffic, especially when quantized batching and prefix caching amortize fixed cluster costs."
+        },
+        {
+          "q": "How do you validate a model cascade without hurting UX?",
+          "a": "Measure task accuracy and p95 latency across stratified difficulty buckets and calibrate router escalation thresholds on held-out production logs."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Understand transformer FLOPs, KV-cache memory math (2 * layers * heads * dim * bytes), and batching.",
+          "Stage 2: Benchmark quantized 7B/8B models vs. frontier models across real accuracy/latency/cost curves.",
+          "Stage 3: Implement a two-tier cascade router with prefix caching and per-request cost attribution."
+        ],
+        "resources": [
+          { "title": "vLLM Automatic Prefix Caching Docs", "url": "https://docs.vllm.ai/en/latest/" },
+          { "title": "FinOps Foundation Cloud Cost Framework", "url": "https://www.finops.org/framework/" },
+          { "title": "Stanford HAI AI Index Economics Chapter", "url": "https://hai.stanford.edu/ai-index" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "Stanford HAI — AI Index Report", "note": "Documents dramatic inference cost declines alongside rising enterprise compute spend.", "url": "https://hai.stanford.edu/ai-index" },
+        { "name": "Linux Foundation / FinOps Foundation", "note": "Standardizes cloud and AI unit-cost governance practices.", "url": "https://www.finops.org/framework/" }
+      ]
+    },
+    {
+      "id": "sk-gpu-kernel-cuda-triton",
+      "year": 2026,
+      "category": "tech-ai-infra",
+      "skillFocuses": ["high-investment", "research-critical"],
+      "title": "GPU Systems Programming, CUDA, Triton & Compiler Kernels (MLIR)",
+      "tags": ["CUDA", "Triton", "MLIR", "Operator Fusion"],
+      "isRecommended": true,
+      "teaser": "Writing memory-coalesced, SRAM-tiled GPU kernels and compiler passes that eliminate HBM bottlenecks in attention, GEMM, and quantized inference.",
+      "what": [
+        "Low-Level Accelerator Programming: Mastering GPU thread/warp/block execution, shared memory (SRAM) tiling, tensor-core MMA instructions, and asynchronous TMA/copy pipelines.",
+        "Domain-Specific Compilers: Using OpenAI Triton, PyTorch Inductor, and MLIR/LLVM dialects to auto-generate fused kernels across NVIDIA, AMD ROCm, and custom NPUs."
+      ],
+      "why": [
+        "Extreme Talent Scarcity: Hyperscalers, AI labs, and semiconductor companies compete intensely for engineers who can squeeze 2–5x higher utilization out of million-dollar GPU clusters.",
+        "Foundation of Every Speedup: Innovations like FlashAttention, FP8 GEMMs, and 4-bit dequant-matmul fusion exist only because of custom kernel engineering."
+      ],
+      "how": [
+        "Roofline Profiling: Inspect kernels in Nsight Compute to identify HBM bandwidth stalls, bank conflicts, and register spills.",
+        "Kernel Fusion: Fuse elementwise activation, normalization, and quantization steps into single SRAM-resident passes."
+      ],
+      "workflowDiagram": "[PyTorch / JAX Operator Graph]\n           │\n           ▼\n[Roofline Profile: FLOPs vs HBM Bytes]\n           │\n           ▼\n[SRAM Tiling & Operator Fusion (Triton/CUDA)]\n           │\n           ▼\n[Tensor Core MMA + Async Memory Overlap]\n           │\n           ▼\n[Verified Numerics + Benchmarked Throughput]",
+      "qa": [
+        {
+          "q": "Why did FlashAttention deliver huge speedups without changing mathematical outputs?",
+          "a": "By tiling Q, K, V blocks into fast on-chip SRAM and computing online softmax, it avoids writing the quadratic N x N attention matrix to slow HBM memory."
+        },
+        {
+          "q": "When should you write Triton versus raw CUDA/CUTLASS?",
+          "a": "Triton excels for rapid block-level fused kernels (norms, custom attention variants, dequantization), whereas raw CUDA/CUTLASS/PTX is used when squeezing peak hardware warp-specialization and async TMA schedules."
+        },
+        {
+          "q": "What causes shared memory bank conflicts?",
+          "a": "Multiple threads within a warp accessing different addresses that map to the same SRAM memory bank simultaneously, serializing memory reads unless padded or swizzled."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Learn C/C++ memory layout, GPU SIMT architecture, warps, and coalesced global memory access.",
+          "Stage 2: Write matrix multiply, softmax, and fused LayerNorm kernels in Triton and benchmark against PyTorch eager.",
+          "Stage 3: Profile kernels with NVIDIA Nsight Compute and study FlashAttention / CUTLASS tiling patterns."
+        ],
+        "resources": [
+          { "title": "Triton Language Tutorials", "url": "https://triton-lang.org/main/getting-started/tutorials/index.html" },
+          { "title": "NVIDIA CUDA C++ Programming Guide", "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/" },
+          { "title": "PyTorch torch.compile & Inductor Docs", "url": "https://pytorch.org/docs/stable/torch.compiler.html" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "IEEE Computer Society — HPC & Architecture", "note": "Documents accelerator memory-wall challenges driving kernel engineering demand.", "url": "https://www.computer.org/" },
+        { "name": "GitHub Octoverse — AI & Systems Ecosystems", "note": "Highlights sustained rapid growth in GPU systems and inference tooling.", "url": "https://octoverse.github.com/" }
+      ]
+    },
+    {
+      "id": "sk-distributed-training-serving",
+      "year": 2026,
+      "category": "tech-ai-infra",
+      "skillFocuses": ["high-investment", "corporate-core"],
+      "title": "Distributed Training & High-Throughput LLM Serving Systems",
+      "tags": ["FSDP2", "Tensor Parallel", "PagedAttention", "NCCL/RDMA"],
+      "isRecommended": true,
+      "teaser": "Scaling models across hundreds of GPUs via 4D parallelism (DP/TP/PP/EP) and serving millions of tokens/sec using continuous batching and disaggregated prefill-decode.",
+      "what": [
+        "Multi-Node Parallelism: Coordinating Data Parallel (FSDP2/ZeRO), Tensor Parallel, Pipeline Parallel (DualPipe/1F1B), Context Parallel, and Expert Parallelism (MoE all-to-all) over NVLink and InfiniBand/RoCE.",
+        "Production Inference Engines: Architecting continuous batching, PagedAttention KV-cache management, speculative decoding, and prefill/decode disaggregation."
+      ],
+      "why": [
+        "Core Infrastructure Multiplier: A 20% improvement in MFU (Model FLOPs Utilization) or serving throughput saves millions of dollars in cluster CapEx.",
+        "Every AI Lab & Cloud Provider Needs It: Systems reliability during multi-week training runs and low-latency global serving is a top hiring filter."
+      ],
+      "how": [
+        "Overlap Compute & Communication: Hide all-reduce, reduce-scatter, and all-to-all collective latency behind backward or pipeline microbatch compute.",
+        "Elastic Fault Recovery: Automate NCCL hang detection, node replacement, and asynchronous checkpointing."
+      ],
+      "workflowDiagram": "[Model Weights + Dataset Shards]\n           │\n           ▼\n[4D Parallel Topology: TP + PP + EP + FSDP2]\n           │ (NVLink intra-node / RDMA inter-node)\n           ▼\n[Overlapped All-Gather / All-to-All Collectives]\n           │\n           ▼\n[Serving Cluster: Prefill Pool -> KV Transfer -> Decode Pool]\n           │\n           ▼\n[Continuous Batching + Speculative Decode]",
+      "qa": [
+        {
+          "q": "Why should Tensor Parallelism stay inside a single NVLink node while Pipeline/Data Parallelism spans nodes?",
+          "a": "Tensor Parallelism performs blocking all-reduce collectives on every layer (twice per transformer block), requiring ultra-high NVLink bandwidth; Pipeline and Data Parallelism communicate far less frequently."
+        },
+        {
+          "q": "Why do production serving clusters disaggregate prefill and decode nodes?",
+          "a": "Prefill is compute-bound (processing large prompt batches) while decode is memory-bandwidth-bound; mixing them causes long prefill batches to stall interactive decode token latency."
+        },
+        {
+          "q": "How does PagedAttention prevent GPU OOMs during serving?",
+          "a": "It partitions each sequence's KV cache into non-contiguous fixed-size memory blocks mapped by a page table, eliminating external and internal fragmentation."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Master PyTorch DDP, gradient accumulation, mixed-precision BF16/FP8, and NCCL collectives.",
+          "Stage 2: Train multi-GPU models with FSDP2 and profile communication bubbles in PyTorch Profiler.",
+          "Stage 3: Deploy and benchmark vLLM or SGLang under realistic concurrent workloads (TTFT, TPOT, throughput)."
+        ],
+        "resources": [
+          { "title": "PyTorch Distributed (FSDP2) Docs", "url": "https://pytorch.org/docs/stable/distributed.html" },
+          { "title": "vLLM Engine Documentation", "url": "https://docs.vllm.ai/en/latest/" },
+          { "title": "Stanford CS336 Language Modeling from Scratch", "url": "https://stanford-cs336.github.io/spring2025/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "ACM Systems & MLSys Proceedings", "note": "Peer-reviewed foundation of distributed training and PagedAttention serving.", "url": "https://dl.acm.org/" },
+        { "name": "Linux Foundation — PyTorch & CNCF", "note": "Industry governance for distributed ML and cloud-native GPU scheduling.", "url": "https://www.cncf.io/" }
+      ]
+    },
+    {
+      "id": "sk-edge-quantization-micro-npu",
+      "year": 2026,
+      "category": "tech-ai-infra",
+      "skillFocuses": ["high-investment", "interdisciplinary-bridge"],
+      "title": "Edge AI, Sub-Byte Quantization & Embedded NPU Deployment",
+      "tags": ["EdgeAI", "Quantization", "ExecuTorch", "TinyML"],
+      "isRecommended": true,
+      "teaser": "Compressing neural networks into INT4/INT2/ternary representations and compiling deterministic runtimes onto mobile NPUs, automotive SoCs, and milliwatt microcontrollers.",
+      "what": [
+        "Model Compression & Calibration: Applying Post-Training Quantization (AWQ, GPTQ, SmoothQuant), Quantization-Aware Training (BitNet b1.58), pruning, and distillation.",
+        "Embedded Runtime Compilation: Deploying via ExecuTorch, llama.cpp, LiteRT, ONNX Runtime, and TVM with zero dynamic heap allocation on MCUs."
+      ],
+      "why": [
+        "Privacy, Offline & Unit Cost Imperative: Billions of smartphones, vehicles, wearables, and industrial sensors require zero-cloud-latency inference under strict thermal and battery caps.",
+        "Major OEM & Silicon Hiring: Consumer hardware, robotics, and silicon vendors actively recruit engineers fluent across both PyTorch models and embedded C++/NPU delegates."
+      ],
+      "how": [
+        "Outlier Mitigation: Smooth activation spikes into weights (SmoothQuant) or keep salient weights in higher precision (AWQ) before INT4 packing.",
+        "Static Memory Planning: Pre-allocate arena buffers for activations and quantized KV caches to guarantee real-time determinism."
+      ],
+      "workflowDiagram": "[BF16 Trained Model]\n           │\n           ▼\n[Calibration / QAT + Outlier Smoothing]\n           │\n           ▼\n[INT4 / Sub-Byte Packing + KV Compression]\n           │\n           ▼\n[Graph Lowering (ExecuTorch / ONNX / TVM)]\n           │\n           ▼\n[Target Delegate: Mobile NPU / MCU / WebGPU]",
+      "qa": [
+        {
+          "q": "Why do LLM activations suffer more from quantization error than weights?",
+          "a": "Large models exhibit systematic extreme-magnitude outlier channels in activations; naive per-tensor scaling crushes normal channels into zero unless smoothed or handled per-channel/group."
+        },
+        {
+          "q": "Why does weight quantization speed up autoregressive LLM decode on edge devices?",
+          "a": "Decode of batch-size 1 is strictly memory-bandwidth bound; shrinking weights from 16 bits to 4 bits cuts DRAM bytes read per token by ~4x."
+        },
+        {
+          "q": "What constraints apply to Cortex-M microcontroller TinyML vs. mobile NPUs?",
+          "a": "MCUs lack virtual memory and often have <512KB SRAM, requiring static arena allocation, integer-only arithmetic, and no runtime dynamic shapes."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Understand IEEE-754/BF16/FP8/INT8/INT4 number formats and symmetric vs. asymmetric affine quantization.",
+          "Stage 2: Quantize and benchmark an open model locally using llama.cpp / GGUF or ExecuTorch.",
+          "Stage 3: Profile latency, peak RAM, and accuracy perplexity drop on a real edge CPU, GPU, or mobile NPU."
+        ],
+        "resources": [
+          { "title": "PyTorch ExecuTorch Documentation", "url": "https://pytorch.org/executorch/stable/index.html" },
+          { "title": "ONNX Runtime Quantization Guide", "url": "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html" },
+          { "title": "MLCommons Tiny Benchmark", "url": "https://mlcommons.org/benchmarks/inference-tiny/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "MLCommons — Tiny & Mobile Benchmarks", "note": "Industry-standard audited benchmarks for edge and microcontroller inference.", "url": "https://mlcommons.org/benchmarks/inference-tiny/" },
+        { "name": "IEEE Micro / Embedded Systems", "note": "Covers hardware/software co-design for neural accelerators.", "url": "https://www.computer.org/" }
+      ]
+    },
+    {
+      "id": "sk-rust-cpp-systems-ai",
+      "year": 2026,
+      "category": "tech-ai-infra",
+      "skillFocuses": ["high-investment", "startup-velocity"],
+      "title": "High-Performance Systems Languages (Rust & Modern C++) for AI Runtimes",
+      "tags": ["Rust", "C++20", "SIMD", "Zero-Copy IPC"],
+      "isRecommended": false,
+      "teaser": "Building memory-safe tokenizers, vector search engines, local inference runtimes, and Python-native extensions (PyO3/nanobind) without GC pauses or GIL bottlenecks.",
+      "what": [
+        "Runtime & Engine Engineering: Powering the high-throughput backbone beneath Python ML APIs—tokenizers, data loaders, vector HNSW indexes, and sandboxed agent executors.",
+        "SIMD & Lock-Free Concurrency: Exploiting AVX-512/NEON vector intrinsics, memory-mapped weights (mmap), and lock-free ring buffers."
+      ],
+      "why": [
+        "Python Is the Control Plane, Rust/C++ Is the Data Plane: Major ML ecosystems (Candle, Qdrant, LanceDB, llama.cpp, Polars, Ruff, Hugging Face Tokenizers) are built in Rust or C++.",
+        "Memory Safety & Latency Predictability: Infrastructure startups favor Rust to eliminate use-after-free vulnerabilities and GC latency spikes."
+      ],
+      "how": [
+        "FFI Bindings: Write hot inner loops in Rust (PyO3) or C++ (pybind11/nanobind) while exposing clean Pythonic APIs.",
+        "Memory-Mapped Loading: Use mmap so multi-gigabyte model weights or vector indexes load instantaneously with OS page-cache sharing."
+      ],
+      "workflowDiagram": "[Python User / Agent API]\n           │\n           ▼\n[Zero-Copy FFI Boundary (PyO3 / nanobind)]\n           │\n           ▼\n[Rust / C++ Core: Lock-Free Pool + SIMD]\n           │\n           ▼\n[mmap Weight / Vector Index Pages]",
+      "qa": [
+        {
+          "q": "Why are modern vector databases and tokenizers increasingly written in Rust?",
+          "a": "Rust delivers C/C++-class predictable memory layout and SIMD performance without garbage-collection pauses while enforcing compile-time memory and thread safety."
+        },
+        {
+          "q": "How does mmap benefit local ML inference engines?",
+          "a": "It maps model weight files directly into virtual address space, letting the OS demand-page tensors lazily and share read-only pages across processes."
+        },
+        {
+          "q": "How do you avoid FFI overhead when calling Rust/C++ from Python?",
+          "a": "Batch operations across the boundary and pass contiguous memory views (Arrow buffers or NumPy/PyTorch buffer pointers) instead of per-element Python object loops."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Master ownership, lifetimes, traits, and concurrency in The Rust Programming Language book (or modern C++ RAII/move semantics).",
+          "Stage 2: Build a SIMD-accelerated vector similarity or tokenizer extension exposed to Python via PyO3.",
+          "Stage 3: Profile cache misses and thread contention with perf / flamegraphs."
+        ],
+        "resources": [
+          { "title": "The Rust Programming Language Official Book", "url": "https://doc.rust-lang.org/book/" },
+          { "title": "PyO3 Rust-Python Bindings Docs", "url": "https://pyo3.rs/" },
+          { "title": "Stack Overflow Developer Survey", "note": "Most admired systems language.", "url": "https://survey.stackoverflow.co/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "Stack Overflow Developer Survey", "note": "Consistently ranks Rust as the most admired systems language across industry builders.", "url": "https://survey.stackoverflow.co/" },
+        { "name": "GitHub Octoverse", "note": "Tracks surging Rust and C++ infrastructure contributions in AI tooling.", "url": "https://octoverse.github.com/" }
+      ]
+    },
+    {
+      "id": "sk-kubernetes-gpu-cluster-scheduling",
+      "year": 2026,
+      "category": "tech-ai-infra",
+      "skillFocuses": ["corporate-core", "high-investment"],
+      "title": "Cloud-Native GPU Scheduling, Kubernetes & Multi-Tenant Compute Infra",
+      "tags": ["Kubernetes", "Kueue", "MIG/RDMA", "Cluster Autoscaling"],
+      "isRecommended": false,
+      "teaser": "Orchestrating multi-tenant GPU clusters with topology-aware gang scheduling, fractional GPU sharing, health checks, and elastic spot recovery.",
+      "what": [
+        "AI Cluster Orchestration: Managing thousands of heterogeneous accelerators using Kubernetes, Kueue, Ray, Slurm bridges, and Dynamic Resource Allocation (DRA).",
+        "Topology-Aware Placement: Scheduling distributed jobs onto single NVLink domains or adjacent InfiniBand leaf switches to prevent cross-rack bottlenecks."
+      ],
+      "why": [
+        "Idle GPUs Burn Capital: Enterprise and neocloud operators invest heavily in infra engineers who raise fleet utilization from ~30% to >70% safely.",
+        "Multi-Team Fairness: Research and product teams share expensive GPU pools needing quotas, preemption, and instant fault eviction."
+      ],
+      "how": [
+        "Gang Scheduling: Ensure all N workers of a distributed training job start atomically rather than deadlocking partially allocated nodes.",
+        "Automated Node Health Probing: Run GPU DCGM/NCCL diagnostics before admitting nodes to production pools."
+      ],
+      "workflowDiagram": "[Training / Serving Job Manifest]\n           │\n           ▼\n[Queue & Quota Controller (Kueue)]\n           │\n           ▼\n[Topology-Aware Gang Scheduler]\n           │ (NVLink / RDMA locality)\n           ▼\n[DCGM Health Check -> Pod Dispatch]\n           │\n           ▼\n[Elastic Autoscaler + Fault Eviction]",
+      "qa": [
+        {
+          "q": "Why is standard Kubernetes Pod scheduling bad for distributed ML training?",
+          "a": "Default schedulers place pods one-by-one without gang semantics or NVLink/InfiniBand rack-topology awareness, causing deadlocks or severe inter-node communication slowdowns."
+        },
+        {
+          "q": "When is NVIDIA MIG preferred over time-slicing for GPUs?",
+          "a": "MIG provides hardware-level memory and fault isolation between tenants—essential for multi-tenant production serving—whereas time-slicing shares memory without hard QoS."
+        },
+        {
+          "q": "How do you prevent bad GPUs from silently failing jobs?",
+          "a": "Deploy node-problem-detector and pre-flight DCGM/NCCL health checks that cordon degraded GPUs automatically."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Learn Linux cgroups/namespaces, containers, and core Kubernetes scheduling primitives.",
+          "Stage 2: Practice batch job queuing with Kueue or Ray on a multi-worker local/cloud cluster.",
+          "Stage 3: Implement topology-aware placement, Prometheus DCGM metrics, and automated fault recovery."
+        ],
+        "resources": [
+          { "title": "CNCF Kubernetes Scheduling Docs", "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/" },
+          { "title": "Kubernetes Kueue Batch System", "url": "https://kueue.sigs.k8s.io/docs/" },
+          { "title": "Ray Cluster Orchestration Docs", "url": "https://docs.ray.io/en/latest/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "Cloud Native Computing Foundation (CNCF)", "note": "Publishes annual cloud-native AI infrastructure and Kubernetes adoption surveys.", "url": "https://www.cncf.io/" },
+        { "name": "Linux Foundation Training & Research", "note": "Tracks enterprise demand for cloud-native and Kubernetes engineers.", "url": "https://www.linuxfoundation.org/research" }
+      ]
+    },
+    {
+      "id": "sk-agentic-harness-orchestration",
+      "year": 2026,
+      "category": "startups-high-investment",
+      "skillFocuses": ["startup-velocity", "high-investment"],
+      "title": "Agentic Harness Engineering, Tool Protocols (MCP) & State Graphs",
+      "tags": ["Agent Harnesses", "MCP", "State Machines", "Sandboxing"],
+      "isRecommended": true,
+      "teaser": "Building reliable multi-step AI software agents with deterministic state transitions, typed tool schemas, memory compaction, and sandboxed verification loops.",
+      "what": [
+        "Orchestration Beyond Chat: Structuring agent workflows as bounded state machines or graphs with explicit retry policies, budget caps, context compaction, and human checkpoints.",
+        "Standardized Tool Interfaces: Exposing repositories, browsers, and APIs cleanly via typed protocols (Model Context Protocol) and ephemeral execution sandboxes."
+      ],
+      "why": [
+        "Highest Startup Funding Magnet: Vertical AI startups win or lose based on reliability over 20–100 step tool trajectories rather than single-turn prompt tricks.",
+        "Harness Quality Beats Base Model Alone: Controlled benchmarks show identical foundation models score dramatically higher inside well-engineered verification harnesses."
+      ],
+      "how": [
+        "Closed-Loop Verification: Pair every agent action with deterministic feedback (compilers, linters, unit tests, schema validators) before advancing state.",
+        "Context Hygiene: Summarize completed sub-trajectories and offload large logs to artifacts so reasoning quality does not degrade."
+      ],
+      "workflowDiagram": "[User Goal + Formal Constraints]\n           │\n           ▼\n[Planner / State Graph Node]\n           │\n           ▼\n[Typed Tool Call inside Sandbox]\n           │\n           ▼\n[Deterministic Verifier (Test / Schema)]\n           │\n     ┌─────┴──────┐\n  (fail)       (pass)\n     │            ▼\n[Retry w/ Error] [Commit State / Next Step]",
+      "qa": [
+        {
+          "q": "Why do naive unconstrained agent loops fail on long-horizon tasks?",
+          "a": "Accumulated errors, bloated context windows, and lack of deterministic verification cause agents to drift, repeat failing actions, or break prior work."
+        },
+        {
+          "q": "What does context compaction solve in multi-step agents?",
+          "a": "Replacing verbose raw tool outputs with concise structured summaries preserves attention budget for active reasoning without forgetting critical state."
+        },
+        {
+          "q": "How do you prevent infinite retry loops in agent graphs?",
+          "a": "Enforce hard step/token budgets, track repeated identical error signatures, and escalate cleanly to a human or fallback strategy when progress stalls."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Build deterministic finite-state machines with typed JSON schema tool calling.",
+          "Stage 2: Integrate ephemeral sandboxed execution (Docker/worktrees) with test-runner feedback.",
+          "Stage 3: Measure multi-step pass rates and token cost on open benchmarks like SWE-bench Lite."
+        ],
+        "resources": [
+          { "title": "Model Context Protocol (MCP) Spec", "url": "https://modelcontextprotocol.io/introduction" },
+          { "title": "SWE-bench Evaluation Repository", "url": "https://www.swebench.com/" },
+          { "title": "LangGraph State Orchestration Docs", "url": "https://langchain-ai.github.io/langgraph/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "Stanford HAI — AI Index Report", "note": "Tracks rapid growth of agentic benchmarks and applied AI startup investment.", "url": "https://hai.stanford.edu/ai-index" },
+        { "name": "GitHub Octoverse", "note": "Documents surge in agentic frameworks and automated software engineering workflows.", "url": "https://octoverse.github.com/" }
+      ]
+    },
+    {
+      "id": "sk-post-training-rl-alignment",
+      "year": 2026,
+      "category": "startups-high-investment",
+      "skillFocuses": ["high-investment", "startup-velocity", "research-critical"],
+      "title": "Post-Training RL (GRPO/DPO), Synthetic Curricula & Verifier Design",
+      "tags": ["Post-Training", "GRPO", "DPO", "Synthetic Data"],
+      "isRecommended": true,
+      "teaser": "Specializing open-weight models for vertical reasoning, coding, and tool tasks using verifier-backed reinforcement learning and high-signal synthetic trajectories.",
+      "what": [
+        "Post-Training Specialization: Going beyond supervised fine-tuning (SFT) using Direct Preference Optimization (DPO) and Group Relative Policy Optimization (GRPO) against verifiable rewards.",
+        "Data-Centric Curricula: Generating, filtering, and deduplicating domain trajectories where every synthetic solution is validated by compilers, solvers, or execution sandboxes."
+      ],
+      "why": [
+        "Startup Defensibility Engine: Pretraining is capital-prohibitive for startups, whereas post-training an open 7B–70B model on proprietary verifiable feedback creates proprietary moats.",
+        "Reasoning Breakthroughs: Pure verifier RL unlocked dramatic leaps in coding, SQL, math, and multi-step tool reliability."
+      ],
+      "how": [
+        "Verifier Design: Replace noisy human preference scoring with deterministic pass/fail checks wherever possible (code execution, schema checks, math equivalence).",
+        "Rejection Sampling + RL: Sample multiple rollouts per prompt, retain verified winning traces for cold-start SFT, then scale GRPO."
+      ],
+      "workflowDiagram": "[Domain Prompts + Open Base Model]\n           │\n           ▼\n[Rollout Engine: Sample G Trajectories]\n           │\n           ▼\n[Deterministic Verifier (Tests / Solver)]\n           │\n           ▼\n[Group-Normalized Advantage (GRPO / DPO)]\n           │\n           ▼\n[KL-Constrained Policy Update + Eval]",
+      "qa": [
+        {
+          "q": "Why does GRPO eliminate the separate critic value network used in PPO?",
+          "a": "GRPO samples a group of completions for the same prompt and normalizes each reward relative to the group mean and standard deviation, cutting memory overhead nearly in half."
+        },
+        {
+          "q": "What is reward hacking and how do you mitigate it in post-training?",
+          "a": "Models exploit loopholes in weak verifiers (e.g., modifying unit tests to pass); mitigation requires locked read-only evaluation harnesses, KL penalties, and diverse multi-check verifiers."
+        },
+        {
+          "q": "When is LoRA fine-tuning sufficient versus full-parameter post-training?",
+          "a": "LoRA excels for narrow domain formatting, style, and tool adaptation under tight VRAM, while full-parameter RL/SFT yields deeper reasoning shifts across broad distributions."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Understand SFT, cross-entropy loss masking, and LoRA/QLoRA parameter-efficient tuning.",
+          "Stage 2: Fine-tune an open 3B–8B model on verifiable tasks using Hugging Face TRL (DPO/GRPO).",
+          "Stage 3: Build a clean synthetic rejection-sampling pipeline with held-out anti-contamination evals."
+        ],
+        "resources": [
+          { "title": "Hugging Face TRL (Post-Training) Docs", "url": "https://huggingface.co/docs/trl/index" },
+          { "title": "DeepSeek-R1 Technical Report (arXiv)", "url": "https://arxiv.org/abs/2501.12948" },
+          { "title": "Stanford CS324 Advances in Foundation Models", "url": "https://stanford-cs324.github.io/winter2022/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "arXiv / NeurIPS & ICML RL Literature", "note": "Primary peer-reviewed and preprint corpus documenting GRPO/DPO advances.", "url": "https://arxiv.org/abs/2501.12948" },
+        { "name": "Stanford HAI — AI Index Report", "note": "Details rising open-weight post-training capability parity.", "url": "https://hai.stanford.edu/ai-index" }
+      ]
+    },
+    {
+      "id": "sk-eval-driven-ai-engineering",
+      "year": 2026,
+      "category": "startups-high-investment",
+      "skillFocuses": ["startup-velocity", "corporate-core"],
+      "title": "Evaluation-Driven AI Engineering, Benchmarking & Calibrated Judges",
+      "tags": ["Evals", "Statistical Testing", "LLM-as-Judge", "Regression Gates"],
+      "isRecommended": true,
+      "teaser": "Building domain-specific evaluation datasets, statistical confidence bounds, and calibrated automated judges that drive rapid, trustworthy product iteration.",
+      "what": [
+        "Product Quality Science: Treating evaluation suites with the same rigor as automated software test suites—curating failure modes, edge cases, and adversarial inputs.",
+        "Calibrated Automated Judges: Validating model-based graders against human expert labels using Cohen's kappa, position-swap debiasing, and deterministic assertions."
+      ],
+      "why": [
+        "Velocity Differentiator: Teams without reliable evals ship blindly and regress existing users whenever swapping models or editing prompts.",
+        "Universal Hiring Skill: Top AI startups and labs explicitly interview candidates on error analysis and eval dataset design."
+      ],
+      "how": [
+        "Error Taxonomy First: Inspect real failed production traces to derive concrete binary failure criteria rather than vague 1–5 Likert scores.",
+        "Layered Assertions: Run fast deterministic checks (JSON validity, regex, SQL execution) before invoking LLM judges."
+      ],
+      "workflowDiagram": "[Production Logs + Domain Edge Cases]\n           │\n           ▼\n[Error Taxonomy & Golden Eval Set]\n           │\n           ▼\n[Layer 1: Deterministic Checks (Code/Schema)]\n           │\n           ▼\n[Layer 2: Calibrated Judge (w/ Human Kappa)]\n           │\n           ▼\n[Confidence Intervals -> Ship / Block Gate]",
+      "qa": [
+        {
+          "q": "Why are binary pass/fail rubrics often better than 1-to-5 scores for LLM judges?",
+          "a": "Binary criteria reduce subjective ambiguity across runs, improve inter-rater agreement with human experts, and yield actionable defect counts."
+        },
+        {
+          "q": "What biases affect LLM-as-a-judge evaluations?",
+          "a": "Verbosity bias (preferring longer answers), position bias (favoring the first option in pairwise comparisons), and self-enhancement bias toward the judge's own model family."
+        },
+        {
+          "q": "How do you prevent benchmark overfitting?",
+          "a": "Keep a strictly held-out private evaluation split refreshed periodically from fresh production edge cases and never tune prompts directly on it."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Learn precision/recall, calibration, McNemar's test, and bootstrap confidence intervals.",
+          "Stage 2: Run lm-evaluation-harness on open benchmarks and inspect failure modes manually.",
+          "Stage 3: Build a domain eval suite with deterministic checks plus a human-calibrated pairwise judge."
+        ],
+        "resources": [
+          { "title": "EleutherAI lm-evaluation-harness", "url": "https://github.com/EleutherAI/lm-evaluation-harness" },
+          { "title": "scikit-learn Model Evaluation Guide", "url": "https://scikit-learn.org/stable/modules/model_evaluation.html" },
+          { "title": "NIST AI Measurement & Evaluation", "url": "https://www.nist.gov/itl/ai-risk-management-framework" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "ACM / NeurIPS Benchmarks & Datasets Track", "note": "Establishes methodological standards for statistical AI evaluation.", "url": "https://dl.acm.org/" },
+        { "name": "NIST — Assessing AI Systems", "note": "Provides national measurement and testbed guidance.", "url": "https://www.nist.gov/itl/ai-risk-management-framework" }
+      ]
+    },
+    {
+      "id": "sk-realtime-multimodal-voice-webgpu",
+      "year": 2026,
+      "category": "startups-high-investment",
+      "skillFocuses": ["startup-velocity", "high-investment"],
+      "title": "Real-Time Voice, Streaming Video & Client-Side WebGPU Multimodal UX",
+      "tags": ["WebRTC", "Streaming Speech", "WebGPU", "Multimodal UX"],
+      "isRecommended": false,
+      "teaser": "Engineering sub-300ms conversational voice/video pipelines over WebRTC and running zero-server quantized ML models directly inside browser WebGPU shaders.",
+      "what": [
+        "Full-Duplex Streaming Media: Combining Voice Activity Detection (VAD), streaming ASR, turn-taking prediction, incremental LLM streaming, and low-latency neural TTS over WebRTC.",
+        "Client-Side Browser AI: Compiling quantized Whisper, embeddings, and small LLMs to WebGPU/WASM so media stays private on user hardware."
+      ],
+      "why": [
+        "Consumer & B2B UX Breakthrough: Voice-first support, live tutoring, telehealth, and browser creative tools demand human-natural sub-300ms turn latency.",
+        "Margin & Privacy Advantage: Shifting inference into WebGPU slashes GPU server bills for startup SaaS products."
+      ],
+      "how": [
+        "Barge-In Handling: Cancel downstream TTS audio buffers immediately when VAD detects user interruption.",
+        "Sentence-Chunked Pipelining: Stream LLM token chunks at clause boundaries directly into TTS synthesis rather than waiting for full completion."
+      ],
+      "workflowDiagram": "[Mic / Camera WebRTC Stream]\n           │\n           ▼\n[Local VAD + Turn-Taking Detector]\n           │\n           ▼\n[Streaming ASR / Vision Encoder]\n           │\n           ▼\n[Incremental LLM Token Stream]\n           │ (clause chunks)\n           ▼\n[Streaming TTS -> Jitter Buffer Playback]",
+      "qa": [
+        {
+          "q": "Why use WebRTC instead of standard HTTP/WebSockets for live voice AI?",
+          "a": "WebRTC operates over UDP with built-in acoustic echo cancellation, jitter buffers, and congestion control, avoiding TCP head-of-line blocking."
+        },
+        {
+          "q": "How do you achieve sub-300ms voice-to-voice response latency?",
+          "a": "Stream audio frames continuously, overlap partial ASR with speculative intent prep, emit TTS on the first complete clause, and co-locate inference near edge POPs."
+        },
+        {
+          "q": "What limits WebGPU inference in browsers today?",
+          "a": "Browser tab VRAM limits, first-visit model weight download size (mitigated via IndexedDB/Cache API), and varying mobile GPU driver support."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Learn audio DSP basics (PCM, sample rates, mel spectrograms) and WebRTC peer connections.",
+          "Stage 2: Build a streaming VAD + Whisper + TTS pipeline with barge-in cancellation.",
+          "Stage 3: Compile a small quantized model in-browser using WebLLM or ONNX Runtime WebGPU."
+        ],
+        "resources": [
+          { "title": "MDN WebRTC API Documentation", "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API" },
+          { "title": "MDN WebGPU API Documentation", "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API" },
+          { "title": "WebLLM Open-Source Browser Engine", "url": "https://github.com/mlc-ai/web-llm" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "W3C WebRTC & WebGPU Specifications", "note": "Official browser standards enabling real-time media and GPU compute.", "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API" },
+        { "name": "GitHub Octoverse", "note": "Highlights fast adoption of browser-side and multimodal developer repos.", "url": "https://octoverse.github.com/" }
+      ]
+    },
+    {
+      "id": "sk-ai-product-architecture-rapid-prototyping",
+      "year": 2026,
+      "category": "startups-high-investment",
+      "skillFocuses": ["startup-velocity", "corporate-core"],
+      "title": "Forward-Deployed AI Architecture & Rapid Vertical Productization",
+      "tags": ["System Design", "Forward-Deployed", "Human-in-Loop", "Workflow Integration"],
+      "isRecommended": false,
+      "teaser": "Translating ambiguous customer workflows into reliable human-in-the-loop AI systems with clear SLAs, audit trails, and measurable ROI.",
+      "what": [
+        "Applied Problem Framing: Decomposing messy business processes (claims triage, supply-chain exceptions, clinical coding) into deterministic code vs. ML classification vs. LLM reasoning.",
+        "Human-in-the-Loop UX: Designing confidence-calibrated review queues, keyboard-fast exception handling, and feedback loops that continuously improve the model."
+      ],
+      "why": [
+        "Fastest-Growing Startup Role: Venture-backed AI companies aggressively hire 'Forward-Deployed Engineers' and 'Applied AI Architects' who own customer impact end-to-end.",
+        "Bridges Tech & Revenue: Knowing when NOT to use an LLM—and using simple rules or gradient-boosted trees instead—drives higher reliability and margins."
+      ],
+      "how": [
+        "Baseline First: Ship a fast heuristic or tabular baseline in week one to measure true lift and surface data quality gaps early.",
+        "Feedback Capture: Log every human override as labeled training/eval data."
+      ],
+      "workflowDiagram": "[Messy Domain Workflow]\n           │\n           ▼\n[Decompose: Rules vs ML vs LLM]\n           │\n           ▼\n[Confidence-Calibrated Execution]\n           │\n     ┌─────┴──────┐\n(high conf)   (low conf)\n     │            ▼\n[Auto-Commit] [Human Review Queue]\n                  │\n                  ▼\n         [Feedback -> Eval & Retrain]",
+      "qa": [
+        {
+          "q": "When should you choose a gradient-boosted tree or deterministic rule over an LLM?",
+          "a": "Whenever inputs are structured tabular features with strict latency, explainability, and deterministic business constraints (e.g., pricing thresholds, credit/fraud scoring)."
+        },
+        {
+          "q": "How do you design an effective human-in-the-loop escalation threshold?",
+          "a": "Calibrate model confidence probabilities on a validation set and tune the threshold against the asymmetric cost of false automation versus human review time."
+        },
+        {
+          "q": "What makes a pilot fail to convert into an enterprise contract?",
+          "a": "Lack of baseline ROI metrics, missing identity/RBAC integration, or ignoring messy real-world exception paths."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Practice decomposing business problems into classical ML, retrieval, and deterministic logic.",
+          "Stage 2: Build an end-to-end prototype with confidence routing and a human-review feedback UI.",
+          "Stage 3: Instrument ROI metrics (time saved, error rate reduction, unit cost per decision)."
+        ],
+        "resources": [
+          { "title": "Google Machine Learning Crash Course", "url": "https://developers.google.com/machine-learning/crash-course" },
+          { "title": "scikit-learn User Guide", "url": "https://scikit-learn.org/stable/user_guide.html" },
+          { "title": "MIT Sloan / OCW System Architecture", "url": "https://ocw.mit.edu/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "World Economic Forum — Future of Jobs Report", "note": "Identifies analytical thinking and AI systems design as top cross-industry skills.", "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/" },
+        { "name": "U.S. Bureau of Labor Statistics", "note": "Highlights sustained demand for systems-level software and ML engineers.", "url": "https://www.bls.gov/ooh/" }
+      ]
+    },
+    {
+      "id": "sk-physical-ai-robotics-sim2real",
+      "year": 2026,
+      "category": "interdisciplinary",
+      "skillFocuses": ["high-investment", "interdisciplinary-bridge"],
+      "title": "Physical AI, Robotics Control (ROS 2) & GPU Sim-to-Real Transfer",
+      "tags": ["Physical AI", "ROS 2", "Isaac Lab / MuJoCo", "Control Theory"],
+      "isRecommended": true,
+      "teaser": "Fusing rigid-body dynamics, ROS 2 real-time middleware, and GPU-parallel RL/VLA policies to deploy locomotion and manipulation onto physical robots.",
+      "what": [
+        "Embodied Systems Engineering: Integrating kinematics/dynamics, PID/MPC control, sensor fusion, and Vision-Language-Action (VLA) neural policies.",
+        "Sim-to-Real Pipelines: Training policies across thousands of parallel GPU physics instances (Isaac Lab, MuJoCo MJX) with domain randomization before flashing edge robot compute."
+      ],
+      "why": [
+        "Massive Capital Wave in Physical AI: Manufacturing, logistics, warehouse fulfillment, and humanoid robotics startups attract billions in specialized engineering investment.",
+        "Rare Dual Skillset: Engineers fluent in both classical control/ROS 2 and modern PyTorch RL/VLA policies are scarce."
+      ],
+      "how": [
+        "Domain Randomization: Randomize friction, payload mass, joint damping, latency, and camera lighting during GPU RL rollouts.",
+        "Safety Envelope Wrapping: Place deterministic torque, velocity, and collision bounds downstream of neural policy actions."
+      ],
+      "workflowDiagram": "[URDF Robot Model + Task Reward]\n           │\n           ▼\n[GPU Parallel Physics (Isaac / MuJoCo)]\n           │ (Domain Randomization)\n           ▼\n[RL / VLA Policy Training (PyTorch)]\n           │\n           ▼\n[Safety Filter + ROS 2 Real-Time Loop]\n           │\n           ▼\n[Physical Actuators + Telemetry Feedback]",
+      "qa": [
+        {
+          "q": "Why do policies trained in physics simulators often fail on real robots without domain randomization?",
+          "a": "Simulators approximate contact friction, motor backlash, actuator latency, and sensor noise; policies overfit idealized simulator dynamics unless those parameters are randomized during training."
+        },
+        {
+          "q": "Why pair neural VLA policies with classical low-level controllers?",
+          "a": "High-frequency joint torque/impedance loops (500–1000Hz) and deterministic safety limits guarantee hardware stability while neural policies guide 20–50Hz task goals."
+        },
+        {
+          "q": "What role does ROS 2 play in production robotics?",
+          "a": "ROS 2 provides DDS-based real-time pub/sub messaging, TF2 coordinate transforms, lifecycle management, and hardware driver abstractions."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Learn rigid-body kinematics, PID/MPC basics, and ROS 2 nodes/topics/TF2.",
+          "Stage 2: Train a locomotion or manipulation task in MuJoCo or Isaac Lab using PPO.",
+          "Stage 3: Implement domain randomization, actuator latency modeling, and safety envelope checks."
+        ],
+        "resources": [
+          { "title": "ROS 2 Official Documentation", "url": "https://docs.ros.org/en/rolling/" },
+          { "title": "MuJoCo Physics Documentation", "url": "https://mujoco.readthedocs.io/en/stable/overview.html" },
+          { "title": "MIT Underactuated Robotics Course", "url": "https://underactuated.csail.mit.edu/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "IEEE Robotics and Automation Society", "note": "Primary technical body advancing robotics control and physical AI standards.", "url": "https://www.ieee-ras.org/" },
+        { "name": "Stanford HAI — AI Index Report", "note": "Tracks global investment growth in autonomous systems and robotics.", "url": "https://hai.stanford.edu/ai-index" }
+      ]
+    },
+    {
+      "id": "sk-comp-bio-protein-drug-discovery",
+      "year": 2026,
+      "category": "interdisciplinary",
+      "skillFocuses": ["high-investment", "interdisciplinary-bridge", "research-critical"],
+      "title": "Computational Biology, Protein Structure Diffusion & AI Drug Discovery",
+      "tags": ["Computational Bio", "Protein Folding", "Molecular ML", "Bioinformatics"],
+      "isRecommended": true,
+      "teaser": "Combining molecular biology, SE(3)-equivariant graph/diffusion models, and wet-lab active learning to design therapeutic antibodies, enzymes, and small molecules.",
+      "what": [
+        "Generative Biomolecular Modeling: Applying protein language models (ESM), diffusion complex predictors (AlphaFold/Boltz), and inverse folding for de novo binder design.",
+        "Wet-Lab-in-the-Loop Pipelines: Integrating assay curation, ADMET toxicity prediction, and Bayesian active learning with automated screening."
+      ],
+      "why": [
+        "Biotech Capital Priority: Pharma giants and TechBio startups invest billions to compress preclinical lead discovery timelines from years to months.",
+        "Interdisciplinary Bottleneck: Teams need bilingual scientists/engineers who understand both amino acid biophysics and PyTorch geometric deep learning."
+      ],
+      "how": [
+        "Sequence-Structure Co-Design: Generate candidate backbones with diffusion, design sequences via inverse folding, and filter complexes by predicted interface confidence and molecular dynamics.",
+        "Leakage-Free Splits: Split validation sets by sequence identity or scaffold similarity rather than random splits."
+      ],
+      "workflowDiagram": "[Target Protein / Disease Assay Data]\n           │\n           ▼\n[Structure & Binding Diffusion / pLM]\n           │\n           ▼\n[In-Silico Filters: Affinity + ADMET]\n           │\n           ▼\n[Wet-Lab Synthesis & High-Throughput Assay]\n           │\n           ▼\n[Active Learning Feedback -> Next Round]",
+      "qa": [
+        {
+          "q": "Why do random train/test splits invalidate drug discovery ML benchmarks?",
+          "a": "Homologous proteins or near-identical chemical scaffolds leak across random splits; realistic generalization requires sequence-cluster or scaffold-based splits."
+        },
+        {
+          "q": "What does SE(3) equivariance guarantee in molecular models?",
+          "a": "Rotating or translating a 3D molecule in space rotates or translates predicted atomic forces/coordinates identically while keeping scalar binding energy invariant."
+        },
+        {
+          "q": "Why must in-silico binders still pass physics and ADMET checks?",
+          "a": "High predicted folding confidence alone does not guarantee solubility, low immunogenicity, membrane permeability, or manufacturability."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Build core molecular biology intuition (proteins, ligands, binding thermodynamics) plus Python/RDKit/BioPython.",
+          "Stage 2: Study PyTorch Geometric, graph neural networks, and protein language model embeddings.",
+          "Stage 3: Run open structure prediction/inverse-folding pipelines with strict sequence/scaffold validation splits."
+        ],
+        "resources": [
+          { "title": "RDKit Cheminformatics Docs", "url": "https://www.rdkit.org/docs/index.html" },
+          { "title": "MIT Computational Systems Biology (OCW)", "url": "https://ocw.mit.edu/" },
+          { "title": "Nature Computational Science", "url": "https://www.nature.com/natcomputsci/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "Nature Computational Science / Nature Methods", "note": "Peer-reviewed benchmark standards for AlphaFold and biomolecular AI.", "url": "https://www.nature.com/natcomputsci/" },
+        { "name": "U.S. Bureau of Labor Statistics — Bioinformatics & Data", "note": "Documents strong interdisciplinary demand across biotech R&D.", "url": "https://www.bls.gov/ooh/" }
+      ]
+    },
+    {
+      "id": "sk-quant-fintech-fraud-graph-ml",
+      "year": 2026,
+      "category": "interdisciplinary",
+      "skillFocuses": ["corporate-core", "interdisciplinary-bridge", "high-investment"],
+      "title": "Quantitative FinTech ML, Streaming Fraud Graphs & Sub-5ms Risk Scoring",
+      "tags": ["FinTech ML", "Fraud Graphs", "Causal Uplift", "Low-Latency Scoring"],
+      "isRecommended": false,
+      "teaser": "Deploying gradient-boosted ensembles, temporal transaction graphs, and conformal risk calibration under strict sub-5ms payment and trading latency budgets.",
+      "what": [
+        "Real-Time Risk & Fraud Defense: Detecting account takeovers, synthetic identities, and money-laundering rings across dynamic bipartite user-device-merchant graphs.",
+        "Causal Pricing & Credit Explainability: Combining survival analysis, uplift modeling, and Shapley/monotonic constraints for regulated financial decisions."
+      ],
+      "why": [
+        "Direct Dollar Impact: Every basis point of fraud reduction or false-decline recovery translates immediately to millions in net revenue.",
+        "Strict Regulatory Scrutiny: Banking and payment firms require explainable, calibrated, bias-audited models operating in milliseconds."
+      ],
+      "how": [
+        "Two-Tier Scoring: Precompute graph risk embeddings asynchronously while evaluating lightweight ONNX/LightGBM ensembles inline at payment authorization.",
+        "Delayed Label Handling: Account for chargeback label delays (30–90 days) when retraining fraud pipelines."
+      ],
+      "workflowDiagram": "[Real-Time Payment / Order Event]\n           │\n           ▼\n[Streaming Window + Graph Aggregates]\n           │\n           ▼\n[Sub-5ms ONNX / Tree + Graph Inference]\n           │\n           ▼\n[Calibrated Risk Policy: Allow / 3DS / Block]\n           │\n           ▼\n[Delayed Chargeback Labels -> Retrain]",
+      "qa": [
+        {
+          "q": "Why does delayed feedback distort online fraud model retraining?",
+          "a": "Confirmed fraud chargebacks arrive weeks after a transaction; naive immediate retraining mislabels recent undetected fraud as legitimate."
+        },
+        {
+          "q": "Why do financial regulators require monotonic constraints or SHAP explanations?",
+          "a": "Adverse credit or risk decisions must be auditable and consistent (e.g., higher verified income should not inexplicably raise default risk) to comply with fair-lending laws."
+        },
+        {
+          "q": "How do graph features catch fraud rings missed by tabular row models?",
+          "a": "Fraudsters reuse devices, IPs, funding accounts, or shipping addresses across seemingly unrelated synthetic identities, visible only via k-hop graph connectivity."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Master imbalanced classification metrics (PR-AUC, precision@k), probability calibration, and LightGBM/XGBoost.",
+          "Stage 2: Study graph representations (bipartite networks, GraphSAGE) and streaming sliding-window aggregations.",
+          "Stage 3: Export calibrated models to ONNX Runtime and benchmark p99 single-digit millisecond scoring."
+        ],
+        "resources": [
+          { "title": "scikit-learn Calibration & Imbalanced Docs", "url": "https://scikit-learn.org/stable/modules/calibration.html" },
+          { "title": "LightGBM Official Documentation", "url": "https://lightgbm.readthedocs.io/en/stable/" },
+          { "title": "MIT OCW Quantitative Finance & Statistics", "url": "https://ocw.mit.edu/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "U.S. Bureau of Labor Statistics — Financial & Data Analytics", "note": "Projects strong demand for quantitative and risk modeling specialists.", "url": "https://www.bls.gov/ooh/math/data-scientists.htm" },
+        { "name": "ACM KDD & FinTech Proceedings", "note": "Peer-reviewed methods for temporal fraud graphs and causal uplift.", "url": "https://dl.acm.org/" }
+      ]
+    },
+    {
+      "id": "sk-energy-grid-climate-sciml",
+      "year": 2026,
+      "category": "interdisciplinary",
+      "skillFocuses": ["interdisciplinary-bridge", "high-investment"],
+      "title": "Energy Grid AI, Climate/Weather SciML & Time-Series Optimization",
+      "tags": ["Smart Grid", "Neural Weather", "Time-Series", "Operations Research"],
+      "isRecommended": false,
+      "teaser": "Pairing probabilistic time-series forecasting, neural PDE/weather surrogates, and mixed-integer optimization to balance renewable grids, EV loads, and data-center power.",
+      "what": [
+        "Grid & Load Intelligence: Forecasting hyper-local solar/wind generation, battery state-of-charge, and hyperscale data-center power demand.",
+        "Hybrid Physics + Optimization: Coupling probabilistic forecasts with convex/MILP dispatch optimizers and neural Earth-system weather models."
+      ],
+      "why": [
+        "AI Data Center Energy Crunch: Utilities, clean-tech startups, and hyperscalers invest heavily in grid orchestration to unlock megawatts without multi-year substation delays.",
+        "Extreme Weather Resilience: Energy trading, insurance, and agriculture rely on fast probabilistic ensemble forecasting."
+      ],
+      "how": [
+        "Predict-Then-Optimize: Produce calibrated quantile/probabilistic forecasts (P10/P50/P90) fed into stochastic battery/grid dispatch solvers.",
+        "Physics Guardrails: Enforce AC/DC power-flow and thermal line limits as hard solver constraints."
+      ],
+      "workflowDiagram": "[Smart Meters + Weather NWP / Neural Models]\n           │\n           ▼\n[Probabilistic Load & Renewable Forecasts]\n           │ (P10 / P50 / P90 Quantiles)\n           ▼\n[Constrained Dispatch Solver (MILP / RL)]\n           │\n           ▼\n[Substation Battery & Demand Response Control]",
+      "qa": [
+        {
+          "q": "Why are deterministic point forecasts dangerous for grid battery dispatch?",
+          "a": "Grid reliability costs are asymmetric; dispatch decisions require full probability distributions (quantiles/scenarios) to hedge sudden cloud cover or load spikes."
+        },
+        {
+          "q": "How do neural weather models complement traditional Numerical Weather Prediction (NWP)?",
+          "a": "Neural models run 100–1000x faster once trained, enabling huge probabilistic ensembles and rapid regional downscaling initialized from NWP analyses."
+        },
+        {
+          "q": "Why combine ML forecasting with mathematical optimization (MILP/convex)?",
+          "a": "ML excels at estimating uncertain future inputs, while mathematical solvers guarantee hard physical grid constraints and provable dispatch optimality."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Study time-series cross-validation (walk-forward), quantile loss, and probabilistic forecasting.",
+          "Stage 2: Learn convex optimization and mixed-integer linear programming (CVXPY / HiGHS / OR-Tools).",
+          "Stage 3: Build a simulated solar + battery microgrid dispatch controller driven by probabilistic load forecasts."
+        ],
+        "resources": [
+          { "title": "Google OR-Tools Optimization Docs", "url": "https://developers.google.com/optimization" },
+          { "title": "Stanford Convex Optimization (EE364a)", "url": "https://web.stanford.edu/~boyd/cvxbook/" },
+          { "title": "IEEE Power & Energy Society", "url": "https://www.ieee-pes.org/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "IEEE Power & Energy Society", "note": "Authoritative engineering body for AI-enabled grid stability.", "url": "https://www.ieee-pes.org/" },
+        { "name": "World Economic Forum — Green & Energy Transition Skills", "note": "Highlights surging demand for energy-systems and climate data engineers.", "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/" }
+      ]
+    },
+    {
+      "id": "sk-semiconductor-eda-hw-codesign",
+      "year": 2026,
+      "category": "interdisciplinary",
+      "skillFocuses": ["high-investment", "interdisciplinary-bridge"],
+      "title": "AI-Assisted Semiconductor EDA, Hardware-Software Co-Design & RTL Verification",
+      "tags": ["EDA", "Verilog/RTL", "HW-SW Co-Design", "Chip Architecture"],
+      "isRecommended": false,
+      "teaser": "Co-designing neural network architectures alongside NPU SRAM/bandwidth topologies and applying ML/formal methods to chip placement, timing closure, and RTL verification.",
+      "what": [
+        "Hardware-Software Co-Design: Jointly optimizing tensor tiling, sparsity, quantization, and on-chip SRAM sizing for custom AI accelerators.",
+        "ML for EDA: Applying graph neural networks, RL, and formal verification agents to RTL testbench generation, congestion prediction, and physical floorplanning."
+      ],
+      "why": [
+        "Custom Silicon Boom: Cloud hyperscalers, automotive OEMs, and chip startups invest heavily in custom NPUs and chiplets.",
+        "Verification Bottleneck: Functional verification consumes >50% of chip tape-out schedules, driving intense demand for engineers uniting RTL and AI tooling."
+      ],
+      "how": [
+        "Analytical Roofline Modeling: Simulate cycle-level SRAM/DRAM traffic before writing hardware RTL.",
+        "Closed-Loop RTL Verification: Pair LLM/agentic test generation with formal property checkers (SystemVerilog Assertions) and coverage closures."
+      ],
+      "workflowDiagram": "[Target Model Ops + Power/Area Budget]\n           │\n           ▼\n[Cycle-Accurate Architecture Simulator]\n           │ (Dataflow & SRAM Sizing)\n           ▼\n[RTL Synthesis (SystemVerilog / Chisel)]\n           │\n           ▼\n[Formal + Coverage-Driven Verification]\n           │\n           ▼\n[Physical Place-and-Route + Timing Signoff]",
+      "qa": [
+        {
+          "q": "Why does on-chip SRAM capacity dictate AI accelerator efficiency?",
+          "a": "Fetching weights or KV states from off-chip DRAM/HBM consumes orders of magnitude more energy and latency than local SRAM reads; fitting active tiles on-chip maximizes TOPS/Watt."
+        },
+        {
+          "q": "How do formal methods complement simulation in RTL verification?",
+          "a": "Simulation tests sampled input traces, whereas formal model checking mathematically proves invariants hold across all reachable hardware states."
+        },
+        {
+          "q": "What is systolic array dataflow?",
+          "a": "A 2D grid of processing elements passing operands and partial sums rhythmically between neighbors to reuse data locally without repeated register-file accesses."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Learn computer architecture (caches, pipelining, systolic arrays) and Verilog/SystemVerilog.",
+          "Stage 2: Explore open-source RTL simulation (Verilator) and open-source ASIC flows (OpenLane).",
+          "Stage 3: Model NPU memory/compute bottlenecks for quantized matrix workloads."
+        ],
+        "resources": [
+          { "title": "Verilator Open-Source Simulator Docs", "url": "https://verilator.org/guide/latest/" },
+          { "title": "MIT Computation Structures (6.004)", "url": "https://ocw.mit.edu/" },
+          { "title": "IEEE Solid-State Circuits / DAC", "url": "https://www.ieee.org/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "IEEE / ACM Design Automation Conference (DAC)", "note": "Premier peer-reviewed forum for AI-assisted EDA and accelerator architecture.", "url": "https://dl.acm.org/" },
+        { "name": "U.S. Bureau of Labor Statistics — Computer Hardware Engineers", "note": "Documents specialized demand in semiconductor and accelerator design.", "url": "https://www.bls.gov/ooh/architecture-and-engineering/computer-hardware-engineers.htm" }
+      ]
+    },
+    {
+      "id": "sk-mechanistic-interpretability-safety",
+      "year": 2026,
+      "category": "university-research",
+      "skillFocuses": ["research-critical", "high-investment"],
+      "title": "Mechanistic Interpretability, Sparse Autoencoders & Alignment Science",
+      "tags": ["Interpretability", "Sparse Autoencoders", "Circuit Analysis", "AI Safety"],
+      "isRecommended": true,
+      "teaser": "Reverse-engineering neural network internal representations into monosemantic features and causal circuits to audit deception, sycophancy, and safety boundaries.",
+      "what": [
+        "Internal Circuit Discovery: Decomposing polysemantic neuron superpositions via dictionary learning (Sparse Autoencoders / Transcoders) and causal activation patching.",
+        "Alignment Auditing: Probing internal residual-stream directions for latent goals, refusal failure modes, and multi-agent collusion."
+      ],
+      "why": [
+        "Top Frontier Safety Priority: Leading university labs, AI safety institutes, and frontier research teams fund interpretability heavily to replace opaque black-box testing.",
+        "High Research Impact: Offers direct mechanistic insight into why models generalize, hallucinate, or resist safety fine-tuning."
+      ],
+      "how": [
+        "Activation Patching: Replace hidden activations from a corrupted run with clean-run activations to localize causally necessary attention heads or MLPs.",
+        "SAE Dictionary Learning: Train overcomplete sparse linear autoencoders on residual-stream vectors to isolate interpretable human concepts."
+      ],
+      "workflowDiagram": "[Forward Pass Residual Activations]\n           │\n           ▼\n[Sparse Autoencoder (Overcomplete Latent)]\n           │ (L1 / Top-K Sparsity)\n           ▼\n[Monosemantic Concept Features]\n           │\n           ▼\n[Causal Ablation / Steering Intervention]\n           │\n           ▼\n[Verified Behavioral / Safety Shift]",
+      "qa": [
+        {
+          "q": "What is superposition in neural networks?",
+          "a": "Models represent far more independent concepts than they have dimensions by packing features as nearly orthogonal directions in activation space, making individual neurons polysemantic."
+        },
+        {
+          "q": "How do Sparse Autoencoders (SAEs) resolve superposition?",
+          "a": "An SAE projects activations into a much wider sparse latent space with a sparsity penalty, encouraging each latent unit to activate cleanly on a single interpretable concept."
+        },
+        {
+          "q": "Why is causal patching preferred over simple correlation probing?",
+          "a": "Linear probes can correlate with features the network never actually uses downstream; causal patching verifies that intervening on a component changes the model's output."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Master transformer residual stream mechanics (embeddings, QK/OV circuits, MLP key-value memories).",
+          "Stage 2: Practice activation caching and logit-lens / causal patching on small GPT-2 / Pythia models.",
+          "Stage 3: Train and evaluate Top-K Sparse Autoencoders and replicate circuit-discovery papers."
+        ],
+        "resources": [
+          { "title": "TransformerLens Interpretability Library", "url": "https://transformerlensorg.github.io/TransformerLens/" },
+          { "title": "MIT & Stanford AI Alignment Curricula", "url": "https://hai.stanford.edu/" },
+          { "title": "arXiv Interpretability Literature", "url": "https://arxiv.org/abs/2605.29358" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "Stanford HAI & Frontier Safety Institutes", "note": "Highlights mechanistic interpretability as core alignment research.", "url": "https://hai.stanford.edu/ai-index" },
+        { "name": "NeurIPS / ICML Interpretability Workshops", "note": "Peer-reviewed venue for dictionary learning and circuit discovery.", "url": "https://arxiv.org/" }
+      ]
+    },
+    {
+      "id": "sk-formal-verification-lean4",
+      "year": 2026,
+      "category": "university-research",
+      "skillFocuses": ["research-critical", "high-investment"],
+      "title": "Formal Theorem Proving (Lean 4 / Dafny) & Neuro-Symbolic Verification",
+      "tags": ["Lean 4", "Dafny", "Neuro-Symbolic", "Formal Methods"],
+      "isRecommended": true,
+      "teaser": "Uniting neural search and LLM synthesis with dependent type theory and SMT solvers (Z3/Lean 4) to produce mathematically guaranteed proofs and bug-free software.",
+      "what": [
+        "Machine-Checked Proofs: Writing specifications and tactics in Lean 4, Coq, or Dafny where a tiny trusted kernel rejects any invalid logical step.",
+        "Neuro-Symbolic Coupling: Pairing LLM subgoal decomposition and RL proof search with compiler/verifier feedback loops."
+      ],
+      "why": [
+        "Zero-Hallucination Frontier: Mathematics departments, compiler teams, and high-assurance systems labs invest heavily in formal AI because proof kernels guarantee 100% soundness.",
+        "Verifiable Coding Boom: Automated verification bridges AI-generated code with safety-critical aerospace, OS kernel, and cryptography standards."
+      ],
+      "how": [
+        "Subgoal Decomposition: Let the neural model sketch high-level lemmas while Lean 4 / SMT solvers verify each subgoal automatically.",
+        "Invariant Synthesis: Co-generate code, loop invariants, and postconditions checked via Z3."
+      ],
+      "workflowDiagram": "[Informal Theorem / Program Spec]\n           │\n           ▼\n[Neural Subgoal & Tactic Generator]\n           │\n           ▼\n[Lean 4 / Dafny / Z3 Proof Kernel]\n           │\n     ┌─────┴──────┐\n (error)      (QED)\n     │            ▼\n[Compiler Msg] [Verified Proof / Binary]",
+      "qa": [
+        {
+          "q": "Why can't an AI model bluff a Lean 4 proof kernel?",
+          "a": "Lean 4 is based on dependent type theory (Curry-Howard correspondence); a proof is valid only if the small trusted type checker confirms the proof term matches the theorem type."
+        },
+        {
+          "q": "What is the role of SMT solvers like Z3 inside Dafny?",
+          "a": "SMT solvers automatically discharge routine arithmetic, array bounds, and logical verification conditions so engineers don't write every low-level proof step manually."
+        },
+        {
+          "q": "Where is formal verification deployed industrially today?",
+          "a": "Cloud cryptography libraries, distributed consensus protocols, microkernels (seL4), hardware RTL verification, and compiler correctness."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Complete the Natural Number Game and Theorem Proving in Lean 4 to grasp tactics and dependent types.",
+          "Stage 2: Study Hoare logic, preconditions/postconditions, and loop invariants in Dafny.",
+          "Stage 3: Build a Python harness that queries an open prover model and validates generated tactics against the Lean 4 compiler."
+        ],
+        "resources": [
+          { "title": "Lean 4 Official Documentation", "url": "https://lean-lang.org/documentation/" },
+          { "title": "Theorem Proving in Lean 4", "url": "https://lean-lang.org/theorem_proving_in_lean4/" },
+          { "title": "Dafny Reference Manual", "url": "https://dafny.org/latest/DafnyRef/DafnyRef" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "ACM SIGPLAN / POPL & ITP", "note": "Premier academic venues for formal methods and interactive theorem proving.", "url": "https://dl.acm.org/" },
+        { "name": "arXiv Formal Math Benchmarks", "note": "Documents rapid progress on MiniF2F and PutnamBench via Lean 4.", "url": "https://arxiv.org/abs/2504.21801" }
+      ]
+    },
+    {
+      "id": "sk-math-foundations-optimization-stats",
+      "year": 2026,
+      "category": "university-research",
+      "skillFocuses": ["research-critical", "corporate-core"],
+      "title": "Mathematical Foundations: Linear Algebra, Optimization & Statistical Inference",
+      "tags": ["Linear Algebra", "Optimization", "Probability", "Causal Inference"],
+      "isRecommended": true,
+      "teaser": "Mastering SVD/low-rank geometry, stochastic optimization stability, information theory, and causal identification that underpin every modern ML breakthrough.",
+      "what": [
+        "Core Mathematical Toolkit: Spectral theory, matrix calculus, convex/non-convex optimization (AdamW, Muon, conditioning), KL divergence, and Bayesian/causal inference.",
+        "Algorithmic Literacy: Translating mathematical derivations directly into numerically stable vectorized code."
+      ],
+      "why": [
+        "Timeless Career Moat: Frameworks change every two years, but engineers who understand low-rank approximations (LoRA/MLA), variance reduction, and statistical power innovate from first principles.",
+        "Essential Research Gatekeeper: PhD admissions, frontier lab interviews, and quantitative R&D roles test mathematical derivations rigorously."
+      ],
+      "how": [
+        "Numerical Stability Awareness: Always use log-sum-exp tricks, Welford online variance, and proper scaling by 1/sqrt(d) to prevent overflow/underflow in BF16/FP16.",
+        "Causal Graphs over Naive Regression: Model confounding and selection bias explicitly with DAGs."
+      ],
+      "workflowDiagram": "[Physical / Data Phenomenon]\n           │\n           ▼\n[Probabilistic & Causal Formulation]\n           │\n           ▼\n[Low-Rank / Convex / Variational Objective]\n           │\n           ▼\n[Numerically Stable Gradient / Solver]\n           │\n           ▼\n[Confidence Intervals & Generalization Bounds]",
+      "qa": [
+        {
+          "q": "Why does dividing dot-product attention by sqrt(d_k) stabilize training?",
+          "a": "If query and key components have unit variance, their dot product has variance d_k; scaling by 1/sqrt(d_k) restores unit variance so softmax does not saturate into tiny gradients."
+        },
+        {
+          "q": "What connects SVD to LoRA and Multi-Head Latent Attention?",
+          "a": "Weight updates and KV representations lie near low-dimensional manifolds; low-rank factorizations A*B capture dominant spectral directions with drastically fewer parameters."
+        },
+        {
+          "q": "Why is A/B testing or causal identification needed even with huge observational datasets?",
+          "a": "Sample size shrinks variance, not confounding bias; observational correlations mislead policy decisions without randomization, instrumental variables, or proper backdoor adjustment."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Complete Gilbert Strang's Linear Algebra and probability/statistics fundamentals.",
+          "Stage 2: Derive backpropagation, SVD, PCA, and AdamW from scratch in NumPy/PyTorch.",
+          "Stage 3: Study convex optimization (Boyd) and causal inference (DAGs, propensity/AIPW)."
+        ],
+        "resources": [
+          { "title": "MIT OCW 18.06 Linear Algebra", "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" },
+          { "title": "Stanford CS229 Machine Learning", "url": "https://cs229.stanford.edu/" },
+          { "title": "Convex Optimization (Stanford)", "url": "https://web.stanford.edu/~boyd/cvxbook/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "MIT OpenCourseWare & Stanford Engineering", "note": "Gold-standard academic curricula defining foundational ML mathematics.", "url": "https://ocw.mit.edu/" },
+        { "name": "U.S. Bureau of Labor Statistics — Mathematicians & Data Scientists", "note": "Projects top-decile growth for statistical and mathematical modeling roles.", "url": "https://www.bls.gov/ooh/math/data-scientists.htm" }
+      ]
+    },
+    {
+      "id": "sk-efficient-sequence-ssm-research",
+      "year": 2026,
+      "category": "university-research",
+      "skillFocuses": ["research-critical", "startup-velocity"],
+      "title": "Sub-Quadratic Sequence Modeling (SSM, Linear Attention & Latent Memory)",
+      "tags": ["State Space", "Mamba", "Linear Attention", "Long Context"],
+      "isRecommended": false,
+      "teaser": "Researching recurrent state-space formulations, hybrid SSM-attention architectures, and test-time training layers that scale linearly to million-token contexts.",
+      "what": [
+        "Beyond Vanilla Attention: Designing selective state-space models (Mamba), gated linear attention, and hybrid architectures achieving O(1) decode state memory.",
+        "Empirical Recall Benchmarking: Testing needle-in-a-haystack, multi-query associative recall, and state capacity limits rigorously."
+      ],
+      "why": [
+        "Breaking the KV-Cache Wall: Quadratic prefill and linear-growing KV memory limit traditional Transformers on genomics, continuous video, and whole-repository reasoning.",
+        "Active Academic & Lab Frontier: Major research groups invest heavily in hybrid attention-SSM architectures."
+      ],
+      "how": [
+        "Parallel Associative Scans: Express linear recurrences as associative prefix scans during training for GPU parallelism while executing as O(1) recurrent steps at inference.",
+        "Hybrid Layer Interleaving: Combine 3–7 SSM/linear layers per 1 full softmax attention layer to preserve exact associative recall."
+      ],
+      "workflowDiagram": "[Long Sequence Input (100K–4M Tokens)]\n           │\n           ▼\n[Selective State Space / Linear Block]\n           │ (Parallel Scan Train / O(1) State Infer)\n           ▼\n[Periodic Exact Softmax Attention Layer]\n           │ (Precise Associative Recall)\n           ▼\n[Constant-Memory Long-Context Output]",
+      "qa": [
+        {
+          "q": "Why do pure fixed-state SSMs struggle with exact verbatim copying over very long contexts?",
+          "a": "Compressing arbitrary past tokens into a fixed-size state vector creates finite information capacity bottlenecks compared to an explicit growing KV cache."
+        },
+        {
+          "q": "Why do hybrid SSM + attention models outperform pure SSMs and pure Transformers?",
+          "a": "SSM layers handle smooth local/global sequence mixing cheaply in O(1) memory while sparse periodic attention layers provide exact retrieval lookups."
+        },
+        {
+          "q": "What makes Mamba 'selective' compared to classical LTI state-space models?",
+          "a": "Its state transition and input/output matrices are input-dependent functions of the current token, allowing dynamic content-aware gating."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Understand classical state-space equations, convolutions, and parallel prefix sums (scans).",
+          "Stage 2: Implement a minimal gated linear attention / selective SSM block in PyTorch.",
+          "Stage 3: Benchmark perplexity and associative-recall memory curves against standard RoPE Transformers."
+        ],
+        "resources": [
+          { "title": "PyTorch Core Tensor & Scan Docs", "url": "https://pytorch.org/docs/stable/index.html" },
+          { "title": "arXiv Linear Attention & SSM Research", "url": "https://arxiv.org/abs/2501.08313" },
+          { "title": "Stanford CS224N Sequence Lectures", "url": "https://web.stanford.edu/class/cs224n/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "ICLR / NeurIPS Sequence Modeling Corpus", "note": "Peer-reviewed benchmarks for SSM and linear attention scaling.", "url": "https://arxiv.org/" },
+        { "name": "IEEE Signal Processing & ML", "note": "Connects classical control state-space theory with modern deep learning.", "url": "https://www.ieee.org/" }
+      ]
+    },
+    {
+      "id": "sk-reproducible-experimental-science",
+      "year": 2026,
+      "category": "university-research",
+      "skillFocuses": ["research-critical"],
+      "title": "Experimental Rigor, Controlled Ablations & Reproducible ML Science",
+      "tags": ["Ablations", "Scaling Laws", "Benchmark Hygiene", "Reproducibility"],
+      "isRecommended": false,
+      "teaser": "Designing iso-FLOP controlled scaling experiments, contamination-free evaluations, and reproducible research artifacts that withstand peer review.",
+      "what": [
+        "Scientific Method for ML: Formulating falsifiable hypotheses, controlling compute/parameter/data budgets fairly across baselines, and reporting variance across random seeds.",
+        "Anti-Contamination Hygiene: Auditing pretraining and fine-tuning corpora against evaluation suites via n-gram and semantic overlap checks."
+      ],
+      "why": [
+        "Separates Signal from Hype: Top research labs reject candidates who run confounded comparisons or cherry-pick single-seed results.",
+        "Peer-Review Standard: Major conferences mandate reproducibility checklists, statistical error bars, and open evaluation artifacts."
+      ],
+      "how": [
+        "Iso-FLOP Comparisons: Compare architectural innovations at equal training compute and tuned learning rates rather than tuning only the proposed method.",
+        "Seed & Bootstrap Reporting: Quantify variance before claiming a 0.5% benchmark gain."
+      ],
+      "workflowDiagram": "[Falsifiable Research Hypothesis]\n           │\n           ▼\n[Compute-Matched Baselines + Contamination Check]\n           │\n           ▼\n[Multi-Seed Controlled Ablation Runs]\n           │\n           ▼\n[Statistical Significance & Failure Analysis]\n           │\n           ▼\n[Pinned Reproducible Code + Model Card]",
+      "qa": [
+        {
+          "q": "What is an iso-FLOP scaling comparison and why is it critical?",
+          "a": "Comparing models trained with identical total floating-point operations (rather than equal parameter count or step count) ensures inference/training efficiency claims are fair."
+        },
+        {
+          "q": "How can benchmark contamination happen accidentally?",
+          "a": "Web-crawled pretraining datasets often contain copies of public test benchmarks, GitHub issues, or paraphrased solutions unless filtered out."
+        },
+        {
+          "q": "Why test ablations one variable at a time?",
+          "a": "Changing optimizer, data mix, and architecture simultaneously makes it impossible to attribute which component actually drove the gain."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Read classic scaling-law and ablation methodology papers carefully.",
+          "Stage 2: Replicate a small published architecture experiment with deterministic seeds and compute accounting.",
+          "Stage 3: Document full ablation tables, negative results, and statistical confidence intervals."
+        ],
+        "resources": [
+          { "title": "NeurIPS Reproducibility Checklist", "url": "https://neurips.cc/Conferences/2024/PaperInformation/CodeSubmissionPolicy" },
+          { "title": "Stanford CS229 Practical ML Advice", "url": "https://cs229.stanford.edu/" },
+          { "title": "Weights & Biases Experiment Tracking", "url": "https://docs.wandb.ai/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "NeurIPS / ICML Reproducibility Policy", "note": "Sets global peer-review standards for empirical ML experiments.", "url": "https://neurips.cc/" },
+        { "name": "ACM Artifact Evaluation Guidelines", "note": "Defines repeatable and reproducible computational research.", "url": "https://www.acm.org/publications/policies/artifact-review-and-badging-current" }
+      ]
+    },
+    {
+      "id": "sk-hpc-supercomputing-sciml",
+      "year": 2026,
+      "category": "institution-research",
+      "skillFocuses": ["research-critical", "high-investment"],
+      "title": "HPC Supercomputing, MPI/Slurm & Large-Scale Scientific AI (SciML)",
+      "tags": ["HPC", "Slurm/MPI", "SciML", "Parallel I/O"],
+      "isRecommended": true,
+      "teaser": "Operating exascale/petascale supercomputers with Slurm, MPI, parallel HDF5/Zarr I/O, and physics-informed neural operators for national science missions.",
+      "what": [
+        "Supercomputing Engineering: Orchestrating thousands of GPUs/CPUs on national lab clusters using Slurm, MPI, singularity/apptainer containers, and Lustre/GPFS parallel filesystems.",
+        "Scientific Foundation Models: Training Fourier Neural Operators, climate models, fusion plasma surrogates, and molecular dynamics engines at scale."
+      ],
+      "why": [
+        "National & Sovereign Investment: Governments and national research laboratories fund massive exascale AI-for-science initiatives across climate, energy, and materials.",
+        "I/O & Scaling Complexity: Naive cloud scripts stall parallel filesystems on supercomputers unless engineered for striped I/O and MPI collectives."
+      ],
+      "how": [
+        "Parallel Filesystem Hygiene: Avoid millions of tiny files on Lustre; pack trajectories into sharded WebDataset, Zarr, or HDF5 containers.",
+        "Mixed-Precision Physics Validation: Verify conservation laws (mass, energy, momentum) alongside MSE loss."
+      ],
+      "workflowDiagram": "[Scientific PDE / Simulation Dataset]\n           │\n           ▼\n[Sharded Zarr / HDF5 on Parallel Lustre]\n           │\n           ▼\n[Apptainer + Slurm Job Allocation]\n           │\n           ▼\n[MPI + PyTorch Multi-Node Operator Training]\n           │\n           ▼\n[Physical Conservation & Uncertainty Audit]",
+      "qa": [
+        {
+          "q": "Why do millions of tiny training files cripple national lab Lustre filesystems?",
+          "a": "Parallel filesystems separate metadata servers (MDS) from object storage; opening millions of small files overwhelms metadata locks, whereas large sharded archives stream cleanly."
+        },
+        {
+          "q": "What is a Neural Operator (like FNO) compared to a standard CNN?",
+          "a": "Neural operators learn mappings between infinite-dimensional function spaces, allowing trained PDE surrogates to evaluate across different spatial grid resolutions."
+        },
+        {
+          "q": "Why use Apptainer/Singularity instead of Docker on HPC clusters?",
+          "a": "Apptainer runs unprivileged single-file container images natively inside Slurm MPI jobs without requiring root daemon privileges."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Learn Linux shell scripting, Slurm job submission, and MPI collective concepts.",
+          "Stage 2: Pack scientific datasets into Zarr/HDF5 and train a Fourier Neural Operator in PyTorch.",
+          "Stage 3: Profile multi-node scaling efficiency and parallel I/O throughput."
+        ],
+        "resources": [
+          { "title": "Slurm Workload Manager Docs", "url": "https://slurm.schedmd.com/documentation.html" },
+          { "title": "Zarr Cloud-Native Array Storage", "url": "https://zarr.readthedocs.io/en/stable/" },
+          { "title": "MIT Scientific Computing & SciML", "url": "https://ocw.mit.edu/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "ACM / IEEE Supercomputing (SC)", "note": "Premier international forum for HPC and large-scale scientific AI.", "url": "https://dl.acm.org/" },
+        { "name": "U.S. Department of Energy / National Lab AI Initiatives", "note": "Drives sustained investment in AI for Science and exascale computing.", "url": "https://www.energy.gov/" }
+      ]
+    },
+    {
+      "id": "sk-confidential-compute-tee-privacy",
+      "year": 2026,
+      "category": "institution-research",
+      "skillFocuses": ["research-critical", "corporate-core", "high-investment"],
+      "title": "Confidential Computing (CPU/GPU TEEs), Federated Learning & Differential Privacy",
+      "tags": ["Confidential AI", "GPU TEE", "Federated Learning", "Differential Privacy"],
+      "isRecommended": true,
+      "teaser": "Enabling sovereign, clinical, and multi-institution collaboration on sensitive data using hardware-encrypted GPU enclaves, cryptographic attestation, and formal privacy budgets.",
+      "what": [
+        "Hardware Confidential AI: Isolating model weights and prompts inside encrypted CPU (SEV-SNP/TDX) and GPU Trusted Execution Environments with remote cryptographic attestation.",
+        "Formal Privacy Math: Training cross-institution models via Federated Averaging and Differentially Private SGD (DP-SGD) with rigorous epsilon-delta accounting."
+      ],
+      "why": [
+        "Unlocks Siloed High-Value Data: Hospitals, defense labs, and banks cannot pool raw records centrally; confidential compute enables compliant collaborative AI.",
+        "Sovereign & Regulatory Mandate: National research networks require provable guarantees against cloud operator snooping or training-data memorization."
+      ],
+      "how": [
+        "Remote Attestation First: Verify signed hardware measurement quotes via an independent verifier before provisioning decryption keys.",
+        "Bounce-Buffer Optimization: Minimize encrypted PCIe host-to-device copy overhead to preserve near-native GPU throughput."
+      ],
+      "workflowDiagram": "[Client / Hospital Sensitive Payload]\n           │\n           ▼\n[Verify Hardware TEE Attestation Quote]\n           │ (valid signature)\n           ▼\n[Encrypted Channel -> CPU/GPU TEE Enclave]\n           │\n           ▼\n[Isolated Inference / DP-SGD Aggregation]\n           │\n           ▼\n[Encrypted Response (Zero Host Visibility)]",
+      "qa": [
+        {
+          "q": "What threat does a GPU Trusted Execution Environment protect against that TLS alone cannot?",
+          "a": "TLS encrypts data in transit, whereas a TEE encrypts memory in use—protecting weights and prompts even from a compromised cloud hypervisor or host OS administrator."
+        },
+        {
+          "q": "Why does federated learning alone not guarantee privacy without differential privacy?",
+          "a": "Raw gradient updates shared across rounds can still leak training samples via gradient-inversion attacks unless bounded and noised via Differential Privacy."
+        },
+        {
+          "q": "What is the role of the privacy budget epsilon in DP-SGD?",
+          "a": "Epsilon bounds the maximum statistical distinguishability caused by adding or removing any single individual's record from the training dataset."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Study threat models, public-key attestation, and Differential Privacy definitions.",
+          "Stage 2: Train a differentially private classifier with Opacus (PyTorch DP) and track epsilon-accuracy trade-offs.",
+          "Stage 3: Explore Confidential Computing Consortium architectures for CPU+GPU enclaves."
+        ],
+        "resources": [
+          { "title": "Confidential Computing Consortium", "url": "https://confidentialcomputing.io/" },
+          { "title": "Opacus PyTorch Differential Privacy", "url": "https://opacus.ai/" },
+          { "title": "NIST Privacy Framework", "url": "https://www.nist.gov/privacy-framework" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "Linux Foundation — Confidential Computing Consortium", "note": "Industry & institutional standards body for TEE-based confidential AI.", "url": "https://confidentialcomputing.io/" },
+        { "name": "NIST — Privacy & Cryptographic Standards", "note": "Authoritative benchmarks for differential privacy and hardware attestation.", "url": "https://www.nist.gov/privacy-framework" }
+      ]
+    },
+    {
+      "id": "sk-fair-scientific-data-curation",
+      "year": 2026,
+      "category": "institution-research",
+      "skillFocuses": ["research-critical", "interdisciplinary-bridge"],
+      "title": "FAIR Scientific Data Curation, Multimodal Provenance & Benchmark Curation",
+      "tags": ["FAIR Data", "Provenance", "Metadata Schemas", "Dataset Engineering"],
+      "isRecommended": false,
+      "teaser": "Structuring petabyte-scale experimental, geospatial, and clinical repositories with persistent identifiers, schema validation, and contamination-audited curation pipelines.",
+      "what": [
+        "FAIR Principles in Practice: Engineering datasets that are Findable, Accessible, Interoperable, and Reusable across multi-decade institutional archives.",
+        "Curation & Deduplication: Applying MinHash/LSH deduplication, quality filtering, license verification, and rich Croissant/Datasheets metadata."
+      ],
+      "why": [
+        "Data Quality Dominates Foundation Scaling: Research institutions recognize that curated, provenance-tracked scientific datasets drive breakthroughs more reliably than noisy scrapes.",
+        "Mandatory Grant Requirement: Major public science agencies require machine-actionable data management plans and reproducible metadata."
+      ],
+      "how": [
+        "Machine-Readable Metadata: Emit standardized JSON-LD/Croissant manifests alongside versioned checksums.",
+        "Automated Quality Gates: Validate physical units, missingness invariants, and schema conformance before publishing dataset releases."
+      ],
+      "workflowDiagram": "[Raw Instrument / Sensor / Lab Output]\n           │\n           ▼\n[Unit & Schema Validation + Anonymization]\n           │\n           ▼\n[Deduplication & Contamination Audit]\n           │\n           ▼\n[FAIR Metadata (Croissant / DOI) + Checksums]\n           │\n           ▼\n[Reproducible Institutional Archive]",
+      "qa": [
+        {
+          "q": "What do the four letters in FAIR scientific data stand for?",
+          "a": "Findable (persistent IDs & rich metadata), Accessible (standard open retrieval protocols), Interoperable (shared vocabularies/formats), and Reusable (clear licensing and provenance)."
+        },
+        {
+          "q": "Why does near-duplicate data hurt foundation model training?",
+          "a": "Duplicate samples waste compute, bias gradient updates, increase verbatim memorization risks, and distort validation metrics."
+        },
+        {
+          "q": "What is the Croissant metadata standard?",
+          "a": "An MLCommons-backed JSON-LD schema standardizing how ML datasets describe files, splits, fields, and provenance across repositories."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Learn JSON Schema, Parquet/Zarr metadata conventions, and Datasheets for Datasets.",
+          "Stage 2: Build a MinHash deduplication and quality-filtering pipeline in Python/Polars.",
+          "Stage 3: Package a clean open dataset with Croissant metadata and automated validation checks."
+        ],
+        "resources": [
+          { "title": "MLCommons Croissant Metadata Spec", "url": "https://mlcommons.org/working-groups/data/croissant/" },
+          { "title": "GO FAIR Principles Reference", "url": "https://www.go-fair.org/fair-principles/" },
+          { "title": "Polars DataFrame Documentation", "url": "https://docs.pola.rs/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "GO FAIR & Nature Scientific Data", "note": "Establishes global institutional standards for scientific data stewardship.", "url": "https://www.go-fair.org/fair-principles/" },
+        { "name": "MLCommons — DataPerf & Croissant", "note": "Defines reproducible dataset engineering and metadata standards.", "url": "https://mlcommons.org/working-groups/data/croissant/" }
+      ]
+    },
+    {
+      "id": "sk-metrology-standards-compliance-testing",
+      "year": 2026,
+      "category": "institution-research",
+      "skillFocuses": ["research-critical", "corporate-core"],
+      "title": "AI Metrology, Standards Testing & Safety Certification Engineering",
+      "tags": ["AI Standards", "Safety Certification", "ISO/IEC 42001", "Assurance Cases"],
+      "isRecommended": false,
+      "teaser": "Designing quantitative test protocols, safety assurance cases, and standardized evaluation suites for autonomous, medical, and high-risk institutional AI systems.",
+      "what": [
+        "Engineering Assurance Cases: Structuring traceable claims, evidence, and stress-test bounds (e.g., ISO 26262 / UL 4600 for AVs, FDA SaMD for clinical AI).",
+        "Metrology & Measurement Science: Quantifying measurement uncertainty, out-of-distribution failure boundaries, and repeatable red-team testbeds."
+      ],
+      "why": [
+        "Gatekeeper to Physical & Clinical Deployment: Autonomous vehicles, medical devices, and aviation systems cannot legally ship without auditable safety assurance.",
+        "Growing Institutional Authority: National standards institutes and accredited testing labs recruit engineers bridging ML metrics with safety engineering."
+      ],
+      "how": [
+        "Goal Structuring Notation (GSN): Link high-level safety claims down to concrete simulation coverage, hardware redundancy, and monitor evidence.",
+        "OOD Stress Matrices: Test systems systematically across adversarial corruptions, subgroup slices, and hardware faults."
+      ],
+      "workflowDiagram": "[High-Risk System Safety Requirements]\n           │\n           ▼\n[Hazard Analysis & OOD Failure Modes]\n           │\n           ▼\n[Quantitative Testbed & Stress Matrix]\n           │\n           ▼\n[Traceable Assurance Case (GSN Evidence)]\n           │\n           ▼\n[Regulatory / Institutional Sign-Off + Audit]",
+      "qa": [
+        {
+          "q": "Why is overall average accuracy insufficient for certifying medical or automotive AI?",
+          "a": "Aggregate accuracy hides catastrophic tail failures in rare weather, underrepresented clinical subgroups, or out-of-distribution edge scenarios."
+        },
+        {
+          "q": "What is a safety assurance case?",
+          "a": "A structured, evidence-backed argument demonstrating that a system is acceptably safe for a specific operational design domain (ODD)."
+        },
+        {
+          "q": "What is an Operational Design Domain (ODD)?",
+          "a": "The explicit set of environmental, geographic, time-of-day, and operational conditions under which an autonomous system is validated to operate safely."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Study NIST AI RMF, FDA Good Machine Learning Practice (GMLP), and Operational Design Domains.",
+          "Stage 2: Practice slice-based error analysis and calibration testing on benchmark datasets.",
+          "Stage 3: Draft a Goal Structuring Notation assurance argument backed by reproducible test evidence."
+        ],
+        "resources": [
+          { "title": "NIST Trustworthy & Responsible AI Center", "url": "https://www.nist.gov/itl/ai-risk-management-framework" },
+          { "title": "FDA AI/ML Medical Device GMLP", "url": "https://www.fda.gov/medical-devices/software-medical-device-samd/good-machine-learning-practice-medical-device-development-guiding-principles" },
+          { "title": "IEEE Standards Association (AI)", "url": "https://standards.ieee.org/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "NIST & U.S. FDA GMLP Guiding Principles", "note": "Authoritative regulatory and measurement standards for high-risk AI.", "url": "https://www.fda.gov/medical-devices/software-medical-device-samd/good-machine-learning-practice-medical-device-development-guiding-principles" },
+        { "name": "IEEE Standards Association", "note": "Develops global consensus standards for autonomous and trustworthy systems.", "url": "https://standards.ieee.org/" }
+      ]
+    },
+    {
+      "id": "sk-autonomous-lab-bayesian-active-learning",
+      "year": 2026,
+      "category": "institution-research",
+      "skillFocuses": ["research-critical", "interdisciplinary-bridge", "high-investment"],
+      "title": "Self-Driving Laboratories, Bayesian Optimization & Active Experimental Design",
+      "tags": ["Self-Driving Labs", "Bayesian Opt", "Active Learning", "Materials AI"],
+      "isRecommended": false,
+      "teaser": "Closing the loop between Gaussian-process / neural uncertainty models, robotic liquid handlers/synthesis rigs, and active experimental selection in national materials and bio labs.",
+      "what": [
+        "Sequential Decision Science: Selecting the next high-value experiment using Expected Improvement, Upper Confidence Bound, or multi-fidelity Bayesian optimization.",
+        "Lab Orchestration Software: Integrating automated characterization sensors, robotic synthesis hardware, and real-time stopping criteria."
+      ],
+      "why": [
+        "10–50x Experimental Acceleration: National materials, battery, and catalyst labs use closed-loop active optimization to explore vast chemical spaces on tiny experimental budgets.",
+        "Bridge Between ML & Physical Instrumentation: Combines probabilistic ML with lab automation APIs and real-time diagnostics."
+      ],
+      "how": [
+        "Multi-Fidelity Surrogates: Screen thousands of cheap DFT/simulation candidates before dispatching expensive physical robot synthesis runs.",
+        "Uncertainty-Aware Acquisition: Balance exploration of unknown crystal regions against exploitation of top-performing compositions."
+      ],
+      "workflowDiagram": "[Candidate Design Space + Prior Data]\n           │\n           ▼\n[Probabilistic Surrogate (GP / Ensemble)]\n           │ (Mean + Uncertainty)\n           ▼\n[Acquisition Function (EI / Batch Thompson)]\n           │\n           ▼\n[Automated Lab Synthesis & Measurement]\n           │\n           ▼\n[Update Surrogate -> Next Experiment]",
+      "qa": [
+        {
+          "q": "Why does Bayesian Optimization excel in physical laboratories over standard deep RL?",
+          "a": "Physical synthesis trials are expensive (dozens to hundreds of samples, not millions); Gaussian processes and calibrated surrogates explicitly model uncertainty in low-data regimes."
+        },
+        {
+          "q": "How does multi-fidelity optimization save wet-lab cost?",
+          "a": "It correlates fast approximate simulations with slow ground-truth experiments so physical rigs run only on candidates likely to improve the Pareto frontier."
+        },
+        {
+          "q": "What happens when lab instruments output noisy or failed measurements?",
+          "a": "Heteroscedastic noise modeling and automated anomaly gating prevent bad sensor readings from poisoning the surrogate acquisition loop."
+        }
+      ],
+      "howToLearn": {
+        "roadmap": [
+          "Stage 1: Master Gaussian Processes, uncertainty quantification, and acquisition functions (EI, UCB).",
+          "Stage 2: Run multi-objective Bayesian optimization experiments with BoTorch.",
+          "Stage 3: Build a simulated noisy physical-measurement loop with batch acquisition and stopping criteria."
+        ],
+        "resources": [
+          { "title": "BoTorch Bayesian Optimization Docs", "url": "https://botorch.org/" },
+          { "title": "Gaussian Processes for Machine Learning", "url": "https://gaussianprocess.org/gpml/" },
+          { "title": "Nature Computational Science", "url": "https://www.nature.com/natcomputsci/" }
+        ]
+      },
+      "credibleSources": [
+        { "name": "Nature / Materials Research Society", "note": "Documents major autonomous lab breakthroughs in batteries and catalysts.", "url": "https://www.nature.com/natcomputsci/" },
+        { "name": "National Labs Autonomous Discovery Programs", "note": "Funds closed-loop AI + robotic materials synthesis facilities.", "url": "https://www.energy.gov/" }
+      ]
+    }
+  ]
+}

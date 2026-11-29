@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tech & AI Research Hub</title>
   <meta name="description" content="Minimalist research portal covering Artificial Intelligence, Edge Computing, Autonomous Transportation, and AI-Driven Engineering Paradigms.">
-  <link rel="stylesheet" href="./css/style.css?v=20261128-3">
+  <link rel="stylesheet" href="./css/style.css?v=20261129-1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
@@ -14,8 +14,8 @@
   <main class="reading-container">
     <!-- Header Section -->
     <header class="header-section">
-      <div class="version-badge" data-publish-utc="2026-11-28T06:05:15Z">
-        Published: 2026-11-28T06:05:15Z
+      <div class="version-badge" data-publish-utc="2026-11-29T08:08:42Z">
+        Published: 2026-11-29T08:08:42Z
       </div>
       <h1 class="site-title">Tech & AI Research Hub</h1>
       <p class="site-subtitle">
@@ -61,8 +61,13 @@
       </button>
 
       <button class="tab-tile" data-tab="usecases" type="button">
-        <span class="tab-tile-title">Top ML & EdgeAI Use Cases</span>
-        <span class="tab-tile-desc">Active Production Deployments by Industry Sector & ML/EdgeAI Area</span>
+        <span class="tab-tile-title">Top AI, ML & EdgeAI Use Cases</span>
+        <span class="tab-tile-desc">General ML, Enterprise AI, EdgeAI, Future Focus & High-Demand Production Cases</span>
+      </button>
+
+      <button class="tab-tile tab-tile-wide" data-tab="skills" type="button">
+        <span class="tab-tile-title">Most Demanding Skills for Jobs & High-Investment Sectors</span>
+        <span class="tab-tile-desc">Corporate, Startups, Tech & Interdisciplinary Sectors, University & Institution Research</span>
       </button>
     </nav>
 
@@ -72,8 +77,8 @@
         type="search" 
         id="search-input" 
         class="search-input" 
-        placeholder="Filter by keyword, topic, author, repo, sector, tag (e.g. BitNet, MLA, PyTorch, TinyML, WebGPU)..."
-        aria-label="Filter research papers, repositories, and use cases"
+        placeholder="Filter by keyword, skill, topic, author, repo, sector, tag (e.g. BitNet, MLA, PyTorch, Fraud ML, Distributed Systems)..."
+        aria-label="Filter research papers, repositories, use cases, and skills"
       >
     </div>
 
@@ -82,8 +87,13 @@
       <!-- Injected dynamically by app.js -->
     </div>
 
-    <!-- Signal / Highlight Tag Filter Bar -->
+    <!-- Signal / Demand Dimension Filter Bar -->
     <div class="signal-filter-bar" id="signal-filter-bar" aria-label="Filter by Ecosystem Signal">
+      <!-- Injected dynamically by app.js -->
+    </div>
+
+    <!-- Use Case Focus Filter Bar (Use Cases Tab) -->
+    <div class="category-filter-bar" id="usecase-focus-bar" aria-label="Filter by Use Case Focus" style="display: none;">
       <!-- Injected dynamically by app.js -->
     </div>
 
@@ -105,7 +115,7 @@
 
   <!-- Summary Modal Window -->
   <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-box">
+    <div id="modal-box" class="modal-box">
       <button id="modal-close-btn" class="modal-close-btn" type="button" aria-label="Close modal">&times;</button>
       
       <div class="modal-header">
@@ -116,8 +126,8 @@
       <!-- Red AI Generated Disclaimer (Displayed only for Macro Trends) -->
       <div id="modal-warning-box" class="ai-warning-box" style="display: none;"></div>
 
-      <!-- Summary Points -->
-      <ul id="modal-points-list" class="modal-points-list"></ul>
+      <!-- Structured Modal Body -->
+      <div id="modal-body" class="modal-body"></div>
 
       <div class="modal-footer">
         <a id="modal-paper-link" href="#" class="modal-paper-btn" target="_blank" rel="noopener noreferrer">
@@ -136,6 +146,6 @@
     </p>
   </footer>
 
-  <script src="./js/app.js?v=20261128-3"></script>
+  <script src="./js/app.js?v=20261129-1"></script>
 </body>
 </html>

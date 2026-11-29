@@ -44,7 +44,7 @@ Update the `data-publish-utc` attribute and label in `index.html`:
 ---
 
 ### Step 2: Content Audit & Integrity Check
-Verify that all existing records across the 8 domains remain valid (no fixed per-tab record cap):
+Verify that all existing records across the 9 domains remain valid (no fixed per-tab record cap):
 * `data/ai.json` - Artificial Intelligence, Foundations & Inference Infra
 * `data/edge.json` - Edge Computing & Micro-Inference
 * `data/transport.json` - Autonomous Mobility & Physical Robotics
@@ -52,12 +52,10 @@ Verify that all existing records across the 8 domains remain valid (no fixed per
 * `data/security.json` - AI Security, Safety & Trustworthy Systems
 * `data/science.json` - AI for Science, Bio & Formal Math
 * `data/repos.json` - Popular Open-Source Repos & ML Tools (10-Year Index)
-* `data/usecases.json` - Top ML & EdgeAI Use Cases (Active Adoption)
+* `data/usecases.json` - Top AI, ML & EdgeAI Use Cases (with `usecaseTypes` pills and `citations` to industry whitepapers/articles)
+* `data/skills.json` - Most Demanding Skills for Jobs & High-Investment Sectors (with `what`, `why`, `how`, `qa`, `howToLearn`, and `credibleSources`)
 
-Ensure all records adhere to the 3-point structured summary schema:
-* *Plain-English Overview*
-* *Core Novelty & Architecture*
-* *Empirical Results & Impact*
+Ensure all research/repo/usecase records adhere to the `groupedSummary` schema (`coreObjective`, `keyOutcomes`, `futureScope`, `importantConcepts`, vertical `architectureDiagram`, `whyReadAndLearn`), and that `macroTrends.groups` and `spotlightConcepts.groups` maintain grouped 5-point scroll sections.
 
 ---
 

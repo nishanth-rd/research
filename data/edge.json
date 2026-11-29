@@ -5,12 +5,166 @@
     "title": "Macro Industry Trends & Capital Allocation (Edge Computing & Hardware)",
     "timeframe": "Current Spending (2025–2026) & Next Horizon (2027–2030)",
     "disclaimer": "⚠️ Notice: AI-Generated synthesis based on market analytics, patent filings, and corporate capital disclosures. Verify independently.",
+    "teaser": "Edge AI capital is shifting toward sub-byte and ternary quantization, dedicated 5–50 TOPS micro-NPUs, memory-wall-aware SRAM/flash streaming, and universal edge compilers.",
     "points": [
       "Silicon Shift to On-Die SRAM & Near-Memory Compute: Leading semiconductor foundries and mobile chip designers are prioritizing on-die static RAM and 3D chiplet stacking to overcome the 'Memory Wall' (DRAM bandwidth energy costs 100x more than computation).",
       "Aggressive Low-Bit Precision (Ternary and Sub-1-Bit): Industrial research has transitioned from INT8 and INT4 quantization to native 1.58-bit and sub-ternary architectures, enabling multiplication-free inference on low-power battery-operated devices.",
       "Micro-NPU Heterogeneous Integration: Microcontroller and embedded silicon leaders are embedding dedicated Neural Processing Units (NPUs) delivering 5–50 TOPS within 1–5 Watt thermal design envelopes across automotive, IoT, and edge gateways.",
       "Dynamic KV-Cache Pruning & Speculative Decoding: Edge frameworks are standardizing on streaming attention buffers and draft-verification architectures to enable 30+ tokens/second generation directly on mobile phones.",
       "Future Horizon (2027–2030): Massive capital deployment into neuromorphic analog computing, optical interconnects, and non-volatile resistive RAM (ReRAM) for zero-standby continuous physical edge perception."
+    ],
+    "groups": [
+      {
+        "id": "edge-mt-1",
+        "title": "1. Sub-Byte, Ternary & Sub-1-Bit Quantization Wave",
+        "summary": "Industry deployments have moved beyond INT8 and INT4 toward native 1.58-bit ternary, 2-bit QAT, and sub-1-bit binary factorization to shatter DRAM bandwidth bottlenecks.",
+        "points": [
+          "Native 1.58-Bit Ternary Weight Adoption: Hardware and compiler teams are standardizing around {-1, 0, +1} ternary representations that replace dense floating-point multipliers with low-energy addition and sign-flip logic. This transition slashes on-chip arithmetic area while cutting memory bus traffic across battery-powered devices.",
+          "Sub-1-Bit Post-Training Factorization: Research laboratories are combining low-rank binary matrix decomposition with alternating optimization to compress 70B-class models below one bit per weight. Fitting frontier-scale reasoning within 6–8 GB memory footprints makes single-workstation and high-end edge execution viable without retraining.",
+          "Efficient 2-Bit Quantization-Aware Stabilization: Alternating weight-gradient updates and stabilized straight-through estimators allow developers to recover near-full-precision accuracy at 2-bit precision on single workstation GPUs. This lowers the capital barrier for teams shipping ultra-compact custom domain models.",
+          "Outlier-Aware Mixed-Precision Protection: Production quantization toolchains isolate the top ~1% of activation-salient weight channels in higher precision while packing remaining parameters into 3-bit or 4-bit tiles. Migrating activation spikes into static weight scales enables integer W8A8 and W4A8 matrix execution without accuracy collapse.",
+          "Sub-Byte Kernel Unpacking in SIMD & Tensor Pipelines: Custom matrix kernel generators transform sub-byte bit-packed layouts directly into vector and tensor registers without bank conflicts. Eliminating runtime decompression stalls turns theoretical bit-width reductions into real end-to-end token throughput gains."
+        ]
+      },
+      {
+        "id": "edge-mt-2",
+        "title": "2. Dedicated Micro-NPUs & Memory-Wall Silicon",
+        "summary": "Semiconductor investments target on-die SRAM, unified memory buses, and low-wattage systolic NPUs to overcome off-chip DRAM energy penalties.",
+        "points": [
+          "Overcoming the Off-Chip DRAM Energy Wall: Fetching weights from external DRAM consumes orders of magnitude more energy than performing arithmetic operations on-chip. Chip architects are expanding on-die SRAM caches and 3D-stacked memory interfaces to keep active activations and weights local.",
+          "Heterogeneous 5–50 TOPS Embedded NPU Integration: Microcontroller, mobile SoC, and client processor vendors are embedding dedicated neural accelerators operating inside strict 1–5 Watt thermal envelopes. Independent hardware evaluations show these accelerators reduce power draw by 35% to 70% at comparable throughput relative to discrete GPUs.",
+          "Multiplier-Free Custom RISC-V Vector Silicon: Open instruction-set extensions are emerging to execute ternary matrix operations directly inside processor registers without intermediate dequantization. Eliminating multiplier arrays frees die area for wider parallel accumulators on wearable and IoT silicon.",
+          "Unified Zero-Copy Memory Architectures: Shared physical memory pools across CPU, GPU, and neural engines remove redundant PCIe and host-device buffer copies. Lazy evaluation graphs and unified memory semantics enable multi-billion-parameter local inference on thin client laptops.",
+          "Compiler Operator Support as the Real Silicon Bottleneck: Real-world NPU benchmarks demonstrate that peak TOPS marketing figures rarely translate to application speed without mature compiler lowering. Capital is flowing rapidly into graph partitioners, tile-level intermediate representations, and vendor-neutral execution delegates."
+        ]
+      },
+      {
+        "id": "edge-mt-3",
+        "title": "3. Memory Hierarchy Streaming & KV-Cache Engineering",
+        "summary": "To support multi-turn assistants and 8K–32K contexts in tight RAM budgets, runtimes treat flash storage, unified RAM, and SRAM as a coordinated cache hierarchy.",
+        "points": [
+          "Sparsity-Aware Flash-to-DRAM Weight Streaming: Mobile runtimes store oversized model weights in non-volatile flash and load only predicted active neurons or experts per token. Row-column bundling and sliding-window neuron caching convert random flash reads into sequential transfers.",
+          "Expert-Wise Paging for Sparse Edge MoE Models: Edge inference engines keep shared attention layers resident in DRAM while asynchronously preloading routed Mixture-of-Experts weights from flash storage. Look-ahead routing predictions and expert-specific bitwidths hide storage latency during decoding.",
+          "Two-Tier & Observation-Window KV Compression: Long-context edge assistants avoid out-of-memory crashes by pooling trailing attention windows to evict redundant historical key-value pairs. Hierarchical caches retain recent high-salience tokens in fast SRAM while offloading compressed history.",
+          "Unified Paging for Multi-Adapter Personalization: Resource-constrained servers and edge gateways store thousands of fine-tuned low-rank adapters in host memory and page them into shared base-model buffers on demand. Contiguous paging eliminates memory fragmentation when serving personalized local workflows.",
+          "Aggressive Batch Offloading via Linear-Program Schedulers: Commodity single-GPU nodes execute massive models by solving optimal tensor placement schedules across GPU VRAM, host RAM, and disk storage. Balancing weight, activation, and KV-cache movement unlocks high-throughput offline batch processing."
+        ]
+      },
+      {
+        "id": "edge-mt-4",
+        "title": "4. Mobile-Native Compact Architectures & Parallel Decoding",
+        "summary": "Architecture search and speculative verification are tailored specifically to mobile DRAM bandwidth, CPU vector units, and thermal budgets.",
+        "points": [
+          "Deep-and-Thin Sub-Billion & 4B Model Topologies: Latency-guided architecture design demonstrates that tall, narrow transformers with cross-layer weight sharing extract higher accuracy per byte of DRAM read. Pairing grouped-query attention with 4-bit KV quantization unlocks smooth 28+ tokens/sec mobile execution.",
+          "Hardware-in-the-Loop CPU-First Design: Rather than relying on fragile vendor-specific NPU kernels, compact model families co-optimize layer dimensions and attention skipping directly for standard mobile CPU SIMD runtimes. This delivers reliable prefill and decode acceleration across fragmented device fleets.",
+          "Multi-Draft Speculative & Jacobi Lookahead Decoding: Edge engines overcome single-token autoregressive memory bottlenecks by verifying 3–5 candidate tokens in parallel per forward pass. Draft-free lookahead schemes use attention masks to verify parallel branches without consuming extra RAM for a helper model.",
+          "Structured Dense Pruning via Computational Invariance: Orthogonal matrix transformations enable deleting entire weight rows and columns rather than leaving irregular sparse holes. Dense dimension reduction delivers immediate wall-clock speedups on standard commodity hardware without sparse-matrix accelerators.",
+          "Compact Speech & Vision-Language-Action Specialization: Knowledge distillation of audio decoders and hybrid convolution-transformer vision backbones bring offline transcription and robotic control under tight wattages. Small multimodal policies paired with fast diffusion action heads outperform massive monolithic baselines in real-time edge loops."
+        ]
+      },
+      {
+        "id": "edge-mt-5",
+        "title": "5. Universal Edge Compilers, Bare-Metal TinyML & Browser AI",
+        "summary": "Software stacks are converging on zero-dependency C/C++ kernels, static SRAM arenas, and cross-platform shader compilation.",
+        "points": [
+          "Pure C/C++ Portable Binary Formats & SIMD Kernels: Lightweight inference engines compile quantized models into self-contained binaries targeting mobile and desktop CPU vector extensions with zero heavy framework dependencies. Universal quantized container formats have turned consumer laptops and single-board computers into private inference nodes.",
+          "Cross-Platform WebGPU & Mobile Shader Compilation: Unified compiler intermediate representations lower foundation models directly into WebGPU, Vulkan, Metal, and OpenCL shaders. Zero-backend in-browser execution shifts inference compute entirely onto end-user client devices.",
+          "Bare-Metal Static-Arena Compilation for Microcontrollers: Embedded compilers emit standalone C code with statically allocated memory buffers and zero OS or dynamic heap overhead. Patch-based execution schedules cut peak SRAM footprints below 256 KB, bringing visual deep learning to sub-dollar microcontrollers.",
+          "Distributed Preemptive Edge Mesh Serving: Cooperative serving frameworks pool idle phones, tablets, and local gateways over Wi-Fi to execute large models collaboratively. Token-level preemptive pipelining dynamically migrates layers as device battery or CPU load fluctuates.",
+          "Kilobyte-Scale Non-Linear Tree & Prototype Classifiers: Ultra-tiny IoT nodes with 2–16 KB of RAM rely on quantized projection trees and compressed nearest-neighbor prototypes rather than transformers. These sub-milliwatt models deliver continuous audio and gesture sensing on coin-cell hardware."
+        ]
+      },
+      {
+        "id": "edge-mt-6",
+        "title": "6. Next Horizon (2027–2030): Non-Volatile Edge Silicon & Autonomous Embodiment",
+        "summary": "Long-term capital is targeting zero-standby non-volatile memory compute, neuromorphic sensing, and multi-agent physical edge autonomy.",
+        "points": [
+          "Non-Volatile MRAM & ReRAM Zero-Standby Inference: Replacing volatile SRAM state retention with fast magnetic and resistive non-volatile memory enables microsecond wake-up and complete power-down between sensor events. Field-deployed wildlife, agricultural, and industrial sensors can operate for multi-year battery lifespans.",
+          "Sub-Milliwatt Solar & Always-On Micro-Vision Sensors: Micro-factorized convolutions and dynamic shift activations drive vision workloads down near 10 MFLOPs for ultra-low-power edge cameras. Continuous ambient perception becomes feasible without wired power or cloud video streaming.",
+          "Multi-Agent Visual OS & Physical Device Automation: Compact visual perception, planning, and reflection agents coordinate directly over device UI screenshots without brittle accessibility APIs. Autonomous local workflows extend from smartphones into industrial HMI panels and embedded terminals.",
+          "Generalist Edge Vision-Language-Action Embodiment: Compact VLA policies trained across diverse robot morphologies enable zero-shot tabletop and warehouse manipulation on onboard compute. Local diffusion policy heads ensure deterministic high-frequency control loops free from cloud jitter.",
+          "Analog, Neuromorphic & Optical Edge Interconnects: Late-decade hardware roadmaps invest heavily in event-driven neuromorphic cores and optical chiplet links to sustain intelligence scaling under sub-watt constraints. Co-packaging sensing, non-volatile weights, and compute on single dies will define post-2027 physical AI."
+        ]
+      }
+    ]
+  },
+  "spotlightConcepts": {
+    "title": "Most Happening & Industry-Sought Edge AI Concepts: Read, Learn & Grow",
+    "timeframe": "High-Demand Systems, Quantization & Silicon Skills (2026+)",
+    "teaser": "Master the highest-leverage Edge Computing & Micro-Inference mechanics—from sub-byte quantization and KV-cache eviction to bare-metal TinyML and NPU compilation.",
+    "groups": [
+      {
+        "id": "edge-sc-1",
+        "title": "1. Low-Bit, Ternary & Sub-1-Bit Quantization Mastery",
+        "whyLearn": "Memory bandwidth—not FLOPs—limits edge LLM speed; cutting bits per weight is the #1 lever for running large models on tight RAM.",
+        "points": [
+          "1.58-Bit Ternary Logic (BitNet b1.58): Constraining weights to {-1, 0, +1} replaces floating-point multiplications with integer additions and implicit sparsity, cutting energy and memory traffic dramatically.",
+          "Sub-1-Bit Low-Rank Binary Factorization (NanoQuant): Decomposing weight matrices into low-rank binary factors solved via ADMM pushes 70B models under 6 GB without retraining.",
+          "Activation-Aware & Second-Order PTQ (AWQ, GPTQ, SpQR): Protecting the ~1% outlier weights or compensating rounding errors with Hessian information preserves perplexity at 3-bit and 4-bit precision.",
+          "Activation-to-Weight Smoothing (SmoothQuant & QServe): Scaling down spiky activation outliers into static weights unlocks fast integer W8A8 and W4A8 tensor execution with progressive register dequantization.",
+          "Low-Bit QAT & Bit-Packed Kernels (EfficientQAT & BitBLAS): Stabilized straight-through estimators recover 2-bit accuracy, while conflict-free bit-unpacking SIMD kernels turn compressed weights into real wall-clock speedups."
+        ]
+      },
+      {
+        "id": "edge-sc-2",
+        "title": "2. Memory Hierarchy, Flash Streaming & KV-Cache Engineering",
+        "whyLearn": "Understanding SRAM, DRAM, and flash I/O tiers separates toy demos from production edge apps that never trigger OS out-of-memory kills.",
+        "points": [
+          "Observation-Window KV Eviction (SnapKV): Clustering attention scores from a small trailing prompt window lets models discard redundant historical KV pairs before decoding starts.",
+          "Hierarchical SRAM–Flash KV Streaming (EdgeKV): Keeping recent active tokens in fast on-chip memory while streaming compressed long-term context to flash enables 32K-token mobile PDF workflows.",
+          "Sparsity-Aware Flash Weight Streaming (LLM in a Flash): Windowing neuron caches and bundling row-column weights cut random flash reads so models 2x larger than DRAM run smoothly.",
+          "Look-Ahead Expert Paging (EdgeMoE): Keeping shared attention layers in RAM and prefetching routed MoE experts from flash hides storage stalls on sparse mobile models.",
+          "Unified Paging for Multi-Adapter Serving (S-LoRA): Managing dynamically sized LoRA adapters in non-fragmented memory pages lets one base model serve thousands of personalized edge personas."
+        ]
+      },
+      {
+        "id": "edge-sc-3",
+        "title": "3. Hardware-Aware Compact Models & Parallel Decoding",
+        "whyLearn": "Small models designed specifically for mobile memory buses and speculative verification deliver better UX than shrunk server models.",
+        "points": [
+          "Deep-and-Thin Topology & Weight Sharing (MobileLLM / v2): Tall, narrow layer stacks with shared embeddings and 4-bit GQA maximize reasoning per byte fetched from smartphone DRAM.",
+          "Latency-Guided CPU Search & Attention Skipping (MobileLLM-Flash): Co-designing model depth with ExecuTorch/XNNPACK latency profiling accelerates prefill and decode without fragile custom NPU kernels.",
+          "Multi-Draft Speculative Verification (Speculative Streaming): Using a ~100M draft head to propose tree-structured token candidates lets the main model verify 3–5 tokens in one memory-bound pass.",
+          "Draft-Free Jacobi Lookahead Decoding: Generating and verifying n-gram branches inside modified attention masks yields 1.5x–2.3x speedups with zero extra draft-model RAM.",
+          "Dense Structured Pruning & Whitened SVD (SliceGPT & SVD-LLM): Exploiting orthogonal invariance or activation-whitened singular value decomposition shrinks dense matrix dimensions directly on commodity hardware."
+        ]
+      },
+      {
+        "id": "edge-sc-4",
+        "title": "4. Silicon Micro-Architecture, NPUs & Unified Memory",
+        "whyLearn": "Software engineers who understand systolic arrays, tile caches, and unified memory build 5x faster, cooler, and longer-lasting edge products.",
+        "points": [
+          "Systolic Array Dataflows (Weight vs. Output Stationary): Passing partial sums directly between neighboring MAC units minimizes expensive SRAM reads, reaching 4+ TOPS/Watt on edge accelerators.",
+          "Tile-Based NPU IR & Micro-Op Lowering (ANE / Hexagon / XDNA2): Structuring convolutions and attention heads to fit on-chip tile buffers avoids slow DRAM spills and thermal throttling.",
+          "Zero-Copy Unified Memory Frameworks (MLX): Eliminating CPU–GPU memory copies via shared physical address spaces and lazy Metal computation graphs unlocks 70B local laptop execution.",
+          "Non-Volatile Zero-Standby Retention (DeepFreeze / MRAM): Persisting neural states in magnetic RAM lets edge sensors power down completely between triggers for multi-year battery life.",
+          "Realistic NPU Benchmarking Beyond Peak TOPS: Evaluating operator fallback rates, SDK compiler maturity, and sustained watt-efficiency matters far more than theoretical datasheet TOPS."
+        ]
+      },
+      {
+        "id": "edge-sc-5",
+        "title": "5. Portable Runtimes, Bare-Metal TinyML & Edge Compilers",
+        "whyLearn": "Writing once and lowering cleanly to NEON, AVX, WebGPU, or 256KB Cortex-M SRAM is a superpower across IoT, mobile, and browser apps.",
+        "points": [
+          "Pure C/C++ Portable Execution (llama.cpp & GGUF): Mastering k-quants, memory-mapped weights (mmap), and ARM NEON / AVX vector intrinsics powers local AI from Raspberry Pis to workstations.",
+          "Universal Browser & Mobile Shader Compilation (MLC-LLM / TVM): Lowering tensor graphs into WebGPU, Vulkan, and Metal shaders brings zero-server AI directly into web browsers.",
+          "Patch-Based Bare-Metal Microcontrollers (MCUNetV2 / TinyEngine): Scheduling convolution patches across sub-256KB SRAM arenas eliminates peak activation memory spikes on $2 IoT chips.",
+          "Zero-OS Static C Code Generation (microTVM & EdgeML): Pre-allocating all tensor buffers at compile time—or using 2KB Bonsai trees and ProtoNN—enables sub-milliwatt microcontroller intelligence.",
+          "4-Block Sparse CPU Kernels (DeepSparse): Skipping zero weights and activations inside L1/L2 CPU caches achieves GPU-class throughput on ordinary enterprise CPUs."
+        ]
+      },
+      {
+        "id": "edge-sc-6",
+        "title": "6. Embodied Robotics, Audio & On-Device Multi-Agent Systems",
+        "whyLearn": "The fastest-growing Edge AI applications move beyond chat boxes into real-time speech, UI automation, and physical robotic control.",
+        "points": [
+          "Compact Vision-Language-Action Policies (TinyVLA & OpenVLA): Pairing fast multimodal encoders with diffusion action heads achieves real-time 7-DoF robotic manipulation on onboard edge compute.",
+          "Cross-Embodiment Generalist Policies (Octo): Conditional diffusion action heads trained across varied robot morphologies generalize zero-shot to new lab hardware setups.",
+          "Decoder-Distilled Offline Speech AI (Distil-Whisper): Freezing robust acoustic encoders while distilling decoder layers cuts latency 6x for offline voice assistants and hearing aids.",
+          "Visual-Grounded Multi-Agent OS Control (Mobile-Agent-v2): Coordinating planning, visual grounding, and reflection agents directly over UI screenshots automates multi-app mobile workflows.",
+          "Hybrid Convolution–Transformer Mobile Vision (MobileViT & EdgeViT): Combining local depthwise convolutions with sparse global self-attention achieves 30 FPS mobile scene understanding within tight battery limits."
+        ]
+      }
     ]
   },
   "papers": [
@@ -37,7 +191,31 @@
         "opensource-model",
         "top-researchers",
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Compress 70B-parameter language models below 1 bit per weight via post-training quantization without costly retraining.",
+          "Enable smooth local inference of frontier-scale LLMs inside tight 8GB consumer GPU memory budgets."
+        ],
+        "keyOutcomes": [
+          "Shrinks Llama-2-70B down to ~5.75 GB (a 25.8x memory reduction) in 13 hours on a single H100 GPU.",
+          "Avoids accuracy collapse and metadata bloat typical of sub-1-bit compression, enabling interactive inference on 8GB hardware."
+        ],
+        "futureScope": [
+          "Extending low-rank binary factorization kernels to mobile NPUs and unified-memory laptop architectures.",
+          "Co-designing dynamic bit-allocation schedules across sensitive attention projections versus dense FFN layers."
+        ],
+        "importantConcepts": [
+          "Low-Rank Binary Factorization: Reformulates weight matrices as compact binary basis factors rather than per-weight scalar rounding.",
+          "ADMM Optimization: Alternating Direction Method of Multipliers iteratively refines binary factors to minimize layer reconstruction error.",
+          "Matmul-Free Bit-Packed GEMV: Custom decode kernels execute matrix-vector products directly over bit-packed storage."
+        ],
+        "architectureDiagram": "[FP16 70B Weight Matrix]\n           │\n           ▼\n[Low-Rank Binary Factorization]\n           │  (ADMM PTQ Optimization)\n           ▼\n[Bit-Packed Sub-1-Bit Weights (~5.75 GB)]\n           │\n           ▼\n[Matmul-Free GEMV Decode Kernel]\n           │\n           ▼\n[8GB Edge GPU Token Output]",
+        "whyReadAndLearn": [
+          "Breaks the mental barrier that 1 bit per weight is a hard compression floor for post-training LLM quantization.",
+          "Shows how algebraic factorization plus custom bit-packed GEMV kernels unlock 70B-class models on consumer GPUs."
+        ]
+      }
     },
     {
       "id": "edge-moe-routing-2026",
@@ -60,7 +238,31 @@
       ],
       "signals": [
         "opensource-model"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Execute large sparse Mixture-of-Experts (MoE) language models on memory-constrained mobile devices.",
+          "Eliminate flash storage I/O stalls when streaming inactive experts into limited smartphone DRAM."
+        ],
+        "keyOutcomes": [
+          "Achieves low-latency MoE inference under tight mobile RAM budgets by partitioning shared layers and routed experts.",
+          "Establishes a practical systems blueprint for running sparse multi-billion-parameter MoE architectures on phones."
+        ],
+        "futureScope": [
+          "Integrating hardware-accelerated NVMe/UFS DMA prefetch queues with mobile NPU command buffers.",
+          "Adapting expert caching policies dynamically to thermal throttling and battery-saver state transitions."
+        ],
+        "importantConcepts": [
+          "RAM–Flash Tiered Partitioning: Keeps always-active shared attention and router weights pinned in DRAM while storing experts on flash.",
+          "Expert-Wise Mixed-Bitwidth Quantization: Assigns tighter bitwidths to less-sensitive experts to shrink flash transfer payloads.",
+          "Look-Ahead Expert Preloading: Predicts upcoming layer routing choices early to overlap flash reads with compute."
+        ],
+        "architectureDiagram": "[Input Token / Hidden State]\n           │\n           ├──► [RAM: Shared Attention & Router]\n           │               │\n           │               ▼ (Early Route Prediction)\n           │    [Flash Storage: Quantized Experts]\n           │               │ (Look-Ahead Preload)\n           ▼               ▼\n[Mixed-Bitwidth Expert Execution in DRAM]\n           │\n           ▼\n[Next-Token Hidden State]",
+        "whyReadAndLearn": [
+          "Demonstrates why sparse MoE models are surprisingly well-suited for edge storage hierarchies when paired with predictive prefetching.",
+          "Teaches practical I/O-compute overlapping techniques applicable to any flash-backed edge inference runtime."
+        ]
+      }
     },
     {
       "id": "bitnet-b158-kernel-advances",
@@ -85,7 +287,31 @@
         "opensource-model",
         "top-researchers",
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Eliminate energy-hungry floating-point multiplier circuits from edge AI silicon in favor of native ternary logic.",
+          "Execute 1.58-bit BitNet matrix operations directly inside custom RISC-V vector hardware without decompression overhead."
+        ],
+        "keyOutcomes": [
+          "Cuts processor energy consumption by 82% compared to standard INT4 tensor acceleration engines.",
+          "Significantly reduces silicon area and heat generation, validating multiplier-free hardware for battery-powered edge devices."
+        ],
+        "futureScope": [
+          "Scaling custom ternary RISC-V vector chiplets to multi-watt embedded vision-language and robotics controllers.",
+          "Standardizing compiler ISA intrinsics so mainstream ML frameworks target ternary vector extensions seamlessly."
+        ],
+        "importantConcepts": [
+          "Multiplier-Free Ternary ALU: Replaces silicon multipliers with lightweight {-1, 0, +1} sign-flip and addition/skip logic.",
+          "Custom RISC-V Vector Extensions: Encodes packed ternary weights directly into hardware vector register files.",
+          "Zero-Decompression Execution: Avoids unpacking weights to INT8/FP16 in SRAM before arithmetic accumulation."
+        ],
+        "architectureDiagram": "[Packed 1.58-Bit Weights {-1,0,+1}]\n           │\n           ▼ (No Decompression)\n[RISC-V Vector Register File]\n           │\n           ▼\n[Multiplier-Free Ternary Add/Skip ALU]\n           │\n           ▼\n[Low-Heat Accumulated Output]",
+        "whyReadAndLearn": [
+          "Illustrates full-stack hardware-algorithm co-design where model representation reshapes actual silicon logic gates.",
+          "Provides a clear roadmap for next-generation ultra-low-power RISC-V edge accelerators."
+        ]
+      }
     },
     {
       "id": "apple-m4-ane-execution",
@@ -108,7 +334,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Bypass power-hungry mobile GPUs by compiling large language models directly onto the Apple Neural Engine (ANE).",
+          "Reverse-engineer and target ANE tile-based intermediate representations for low-latency, thermally cool execution."
+        ],
+        "keyOutcomes": [
+          "Delivers 35 tokens/sec inference for 7B-class models on mobile Apple Silicon.",
+          "Maintains near-zero chassis heating and minimal battery drain compared to GPU-bound execution paths."
+        ],
+        "futureScope": [
+          "Automating ANE micro-op lowering inside open-source compilers for arbitrary transformer and SSM topologies.",
+          "Combining ANE prefill with unified-memory GPU decoding for hybrid heterogeneous Apple Silicon scheduling."
+        ],
+        "importantConcepts": [
+          "ANE Micro-Op IR: Targets low-level neural engine tile primitives rather than high-level opaque framework fallbacks.",
+          "On-Chip Cache Tiling: Reshapes convolution and attention tensors to remain resident inside fast ANE SRAM buffers.",
+          "Channel-Last Conv Refactoring: Expresses linear/attention ops in shapes native to dedicated NPU hardware."
+        ],
+        "architectureDiagram": "[LLM Attention & Linear Layers]\n           │\n           ▼ (Tile Reshaping)\n[ANE Micro-Op Compiler IR]\n           │\n           ▼\n[On-Chip ANE SRAM Cache Tiling]\n           │\n           ▼\n[38 TOPS Neural Engine Execution]\n           │\n           ▼\n[35 tok/s Cool Mobile Output]",
+        "whyReadAndLearn": [
+          "Reveals the gap between generic framework APIs and peak hardware performance on dedicated client NPUs.",
+          "Essential reading for engineers optimizing tensor layouts and cache residency on mobile accelerators."
+        ]
+      }
     },
     {
       "id": "mobilellm-flash-2026",
@@ -133,7 +383,31 @@
         "opensource-model",
         "top-researchers",
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Accelerate 350M–1.4B on-device LLMs on standard mobile CPUs without relying on brittle vendor-specific NPU kernels.",
+          "Support long 8k context windows efficiently under real smartphone latency and memory constraints."
+        ],
+        "keyOutcomes": [
+          "Delivers up to 1.8x faster prefill and 1.6x faster token decoding on mobile CPUs at matched 4-bit weight quantization.",
+          "Maintains full 8k context capability while running portably across standard ExecuTorch and XNNPACK CPU backends."
+        ],
+        "futureScope": [
+          "Extending latency-guided search to multimodal vision-text encoders for mobile CPU deployment.",
+          "Co-optimizing dynamic attention skipping thresholds across varying prompt lengths and device thermal states."
+        ],
+        "importantConcepts": [
+          "Two-Stage Latency-Guided Search: Uses hardware-in-the-loop profiling on real mobile CPUs to pick optimal layer shapes.",
+          "Long-Context Attention Skipping: Selectively bypasses redundant attention computations to slash 8k prefill latency.",
+          "Portable ExecuTorch / XNNPACK Lowering: Targets universal 4-bit CPU SIMD kernels for broad fleet compatibility."
+        ],
+        "architectureDiagram": "[8k Context Prompt Input]\n           │\n           ▼\n[Hardware-Searched 350M–1.4B Backbone]\n           │\n           ▼\n[Long-Context Attention Skipping]\n           │\n           ▼\n[4-Bit XNNPACK / ExecuTorch CPU Kernels]\n           │\n           ▼\n[1.8x Prefill / 1.6x Decode Speedup]",
+        "whyReadAndLearn": [
+          "Highlights why portable CPU optimization often beats custom NPU kernels in fragmented production mobile ecosystems.",
+          "Teaches how hardware-in-the-loop NAS and attention skipping work together for 8k edge contexts."
+        ]
+      }
     },
     {
       "id": "llm-in-a-flash-2026",
@@ -156,7 +430,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Run large language models whose total parameter footprint exceeds available device DRAM by storing weights in flash memory.",
+          "Eliminate random flash I/O bottlenecks by reading only active FFN neurons required for each generated token."
+        ],
+        "keyOutcomes": [
+          "Enables running models twice the size of available device RAM.",
+          "Achieves 4–5x CPU speedups and 20–25x GPU speedups compared to naive flash-swapping approaches."
+        ],
+        "futureScope": [
+          "Combining sparsity-aware flash streaming with 2-bit and ternary weight packing to fit even larger models on wearables.",
+          "Integrating OS-level asynchronous I/O ring buffers with speculative multi-token neuron prefetching."
+        ],
+        "importantConcepts": [
+          "Sparsity-Aware Neuron Loading: Exploits ReLU/activation sparsity to load only the active FFN rows/columns per token.",
+          "Sliding-Window Neuron Caching: Retains recently activated neurons in DRAM to reuse across consecutive tokens.",
+          "Row-Column Bundling: Co-locates paired up/down projection weights on flash pages for sequential chunk reads."
+        ],
+        "architectureDiagram": "[Flash Storage: Row-Column Bundled FFN]\n           │\n           ▼ (Sparsity Predictor)\n[Load Active Neuron Chunks Only]\n           │\n           ▼\n[DRAM Sliding-Window Neuron Cache]\n           │\n           ▼\n[CPU / GPU Token Decode (4–25x Faster)]",
+        "whyReadAndLearn": [
+          "Teaches systems engineers how storage physics (sequential vs. random flash reads) dictates neural memory layout.",
+          "Provides a foundational technique for breaking DRAM capacity ceilings on smartphones and laptops."
+        ]
+      }
     },
     {
       "id": "tinyvla-edge-embodiment",
@@ -179,7 +477,31 @@
       ],
       "signals": [
         "opensource-model"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Overcome the high latency and massive pre-training data demands of heavy Vision-Language-Action (VLA) robotics models.",
+          "Deliver fast, data-efficient real-time robotic manipulation directly on edge compute."
+        ],
+        "keyOutcomes": [
+          "Outperforms significantly larger OpenVLA baselines in both inference speed and real-world manipulation success.",
+          "Achieves strong policy learning without requiring massive robotics pre-training pipelines."
+        ],
+        "futureScope": [
+          "Quantizing compact multimodal backbones and diffusion heads to run on sub-15W embedded drone and mobile robot SoCs.",
+          "Adding tactile and force-torque sensor tokens into the lightweight diffusion action decoder."
+        ],
+        "importantConcepts": [
+          "Compact Multimodal Initialization: Bootstraps policy representations from fast, lightweight vision-language backbones.",
+          "Diffusion Policy Action Head: Generates smooth, continuous robotic trajectories via iterative denoising rather than slow discrete action tokens.",
+          "Data-Efficient Fine-Tuning: Adapts directly to target manipulation tasks without web-scale robotic pre-training."
+        ],
+        "architectureDiagram": "[Robot Camera + Language Instruction]\n           │\n           ▼\n[Compact Multimodal Backbone]\n           │\n           ▼\n[Fast Diffusion Policy Action Head]\n           │\n           ▼\n[Real-Time Edge Robot Trajectory]",
+        "whyReadAndLearn": [
+          "Shows how pairing a compact VLM with a diffusion policy head solves the speed-accuracy trade-off in physical AI.",
+          "Great starting point for building real-time embodied robotics policies without datacenter compute."
+        ]
+      }
     },
     {
       "id": "snapkv-cache-compression-2026",
@@ -202,7 +524,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Prevent long-context Key-Value (KV) caches from exhausting edge device memory during prompt processing.",
+          "Compress KV caches without any model fine-tuning while preserving generation quality."
+        ],
+        "keyOutcomes": [
+          "Delivers up to 3.6x faster decoding and 8.2x lower KV-cache memory overhead on long sequences.",
+          "Maintains negligible accuracy degradation across long-context retrieval and reasoning benchmarks."
+        ],
+        "futureScope": [
+          "Combining SnapKV attention clustering with 2-bit/4-bit KV-cache quantization for even deeper memory savings.",
+          "Extending observation-window eviction across multi-turn conversational sessions where focus shifts dynamically."
+        ],
+        "importantConcepts": [
+          "Trailing Observation Window: Inspects attention patterns over the final tokens of the prompt to predict important history.",
+          "Pooling-Based Attention Clustering: Preserves contiguous salient context spans rather than isolated fragmented tokens.",
+          "Training-Free Eviction: Drops redundant historical KV pairs immediately after prefill with zero weight modification."
+        ],
+        "architectureDiagram": "[Long Prompt Prefill Sequence]\n           │\n           ▼\n[Trailing Observation Window Attention]\n           │\n           ▼ (Pooling & Clustering)\n[Evict Redundant Historical KV Pairs]\n           │\n           ▼\n[Compressed KV Cache (8.2x Smaller)]\n           │\n           ▼\n[Fast Autoregressive Decoding (3.6x)]",
+        "whyReadAndLearn": [
+          "Explains one of the cleanest, zero-training KV-cache compression insights widely adopted in long-context edge inference.",
+          "Crucial for anyone building local document RAG or multi-thousand-token assistants on limited RAM."
+        ]
+      }
     },
     {
       "id": "bitblas-sub-byte-kernels",
@@ -225,7 +571,31 @@
       ],
       "signals": [
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Unlock real hardware speedups for 1-bit, 2-bit, and ternary weights that standard FP16/INT8 math libraries handle poorly.",
+          "Generate high-performance mixed-precision matrix kernels across CUDA, Metal, and mobile NPU targets."
+        ],
+        "keyOutcomes": [
+          "Delivers up to 4.5x speedups over FP16 matrix multiplication across desktop GPUs, Apple Silicon, and mobile chips.",
+          "Eliminates register bank conflicts during sub-byte weight unpacking inside SIMD execution pipelines."
+        ],
+        "futureScope": [
+          "Extending kernel compilation templates to emerging sub-1-bit factorized and FP4/MXFP formats.",
+          "Integrating automated layout-tuning passes directly into ahead-of-time edge graph compilers."
+        ],
+        "importantConcepts": [
+          "Hardware-Aware Layout Transformation: Permutes bit-packed weights offline to match exact SIMD warp/vector register widths.",
+          "Conflict-Free Register Unpacking: Uses fast bitwise shifts and masks in registers without shared-memory bank stalls.",
+          "Mixed-Precision GEMM/GEMV Templates: Couples sub-byte weight storage with FP16 or INT8 activation accumulators."
+        ],
+        "architectureDiagram": "[Sub-Byte Weights (1/2/1.58-Bit)]\n           │\n           ▼ (Offline Layout Transform)\n[Conflict-Free Bit-Packed Storage]\n           │\n           ▼\n[In-Register Bitwise SIMD Unpack]\n           │\n           ▼\n[CUDA / Metal / NPU MatMul (4.5x FP16)]",
+        "whyReadAndLearn": [
+          "Bridges the critical gap between quantization papers (bit reduction) and actual wall-clock hardware acceleration.",
+          "Teaches low-level kernel layout engineering essential for systems ML practitioners."
+        ]
+      }
     },
     {
       "id": "npu-hardware-eval-2026",
@@ -248,7 +618,31 @@
       ],
       "signals": [
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Move beyond misleading peak TOPS marketing claims by systematically benchmarking real-world edge AI accelerators.",
+          "Compare discrete ASIC NPUs, mobile SoC DSPs, and integrated client NPUs across latency, throughput, power, and SDK maturity."
+        ],
+        "keyOutcomes": [
+          "Evaluates 10 edge NPUs across 12 CNN and transformer workloads against a TensorRT GPU baseline.",
+          "Demonstrates 35% to 70% lower power draw at comparable throughput while pinpointing compiler operator support as the main bottleneck."
+        ],
+        "futureScope": [
+          "Expanding standardized open benchmarks to autoregressive multi-token LLM decoding and multimodal VLA loops.",
+          "Tracking compiler IR convergence across heterogeneous NPU toolchains to eliminate manual operator fallback."
+        ],
+        "importantConcepts": [
+          "Effective vs. Peak TOPS Utilization: Measures how memory bandwidth and graph partitioning limit real-world silicon throughput.",
+          "Cross-Tier NPU Taxonomy: Contrasts discrete PCIe/M.2 ASICs, mobile SoC DSPs, and client laptop NPUs.",
+          "Compiler Operator Coverage: Quantifies how unsupported layers force expensive CPU fallbacks."
+        ],
+        "architectureDiagram": "[12 Reference CNN & Transformer Models]\n           │\n           ▼\n[Vendor SDK / Compiler Lowering]\n           │\n           ├──► [Discrete ASIC NPUs]\n           ├──► [Mobile SoC DSPs]\n           └──► [Integrated Client NPUs]\n           │\n           ▼\n[Latency / Power / TensorRT Baseline]",
+        "whyReadAndLearn": [
+          "Saves hardware and ML teams months of guesswork when choosing between GPUs, client NPUs, and discrete edge ASICs.",
+          "Shows why compiler maturity—not raw TOPS—often decides production edge deployment feasibility."
+        ]
+      }
     },
     {
       "id": "bitnet-b158-2025",
@@ -273,7 +667,31 @@
         "opensource-model",
         "top-researchers",
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Train native 1.58-bit ternary LLMs where every weight is constrained strictly to {-1, 0, +1}.",
+          "Eliminate dense floating-point matrix multiplications in favor of lightweight integer additions while matching FP16 quality."
+        ],
+        "keyOutcomes": [
+          "Matches 16-bit Transformer accuracy starting at the 3B parameter scale.",
+          "Slashes memory latency by 3.5x and GPU energy consumption by 70% while lowering memory bus traffic."
+        ],
+        "futureScope": [
+          "Scaling native 1.58-bit pre-training to multimodal vision-language and reasoning architectures.",
+          "Designing dedicated ternary inference ASICs and edge SoC blocks tailored around explicit zero-skipping."
+        ],
+        "importantConcepts": [
+          "Ternary Weight Constraint {-1, 0, +1}: Requires log2(3) ≈ 1.58 bits per weight and turns dot products into pure add/subtract.",
+          "Explicit Zero Feature Filtering: Uses the 0 state natively for learned structural sparsity.",
+          "Absmean Quantization Scaling: Normalizes weight matrices by mean absolute magnitude before rounding to ternary values."
+        ],
+        "architectureDiagram": "[Full-Precision Shadow Weights]\n           │\n           ▼ (Absmean Scaling + Round)\n[Ternary Weights {-1, 0, +1} (1.58b)]\n           │\n           ▼ (Zero-Skip + Sign Add)\n[Multiplication-Free Linear Layers]\n           │\n           ▼\n[3.5x Faster / 70% Lower Energy]",
+        "whyReadAndLearn": [
+          "Foundational paper defining the modern ternary LLM paradigm across both software kernels and custom silicon.",
+          "Essential to understand why training natively at 1.58 bits outperforms post-training rounding to ultra-low bitwidths."
+        ]
+      }
     },
     {
       "id": "fastserve-distributed-edge-2025",
@@ -296,7 +714,31 @@
       ],
       "signals": [
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Pool heterogeneous consumer edge devices (phones, tablets, laptops, local gateways) to serve large models cooperatively.",
+          "Prevent slow or battery-throttled nodes from creating tail-latency stalls across distributed edge pipelines."
+        ],
+        "keyOutcomes": [
+          "Reduces 99th-percentile tail latency by 64% compared to conventional edge master-worker serving setups.",
+          "Enables zero-cost task migration over local Wi-Fi and mesh networks as device availability shifts."
+        ],
+        "futureScope": [
+          "Integrating encrypted activation transport for untrusted multi-tenant local edge meshes.",
+          "Co-scheduling heterogeneous quantization bitwidths per device based on real-time thermal and battery telemetry."
+        ],
+        "importantConcepts": [
+          "Token-Level Preemptive Pipelining: Splits execution into fine-grained token steps rather than locking devices to whole requests.",
+          "Zero-Cost Task Migration: Dynamically rebalances transformer layers across nodes when CPU or battery drops.",
+          "Skip-Join Multi-Level Feedback Scheduling: Prioritizes short requests to prevent head-of-line blocking."
+        ],
+        "architectureDiagram": "[Incoming Inference Request]\n           │\n           ▼\n[Preemptive Token-Level Scheduler]\n           │\n           ├──► [Node A: Tablet Layers 0..N]\n           ├──► [Node B: Laptop Layers N..M]\n           └──► [Dynamic Migrate on Load/Battery]\n           │\n           ▼\n[64% Lower P99 Tail Latency]",
+        "whyReadAndLearn": [
+          "Shows how distributed systems scheduling principles solve heterogeneity and stragglers on home/office edge clusters.",
+          "Practical blueprint for running large models across clusters of everyday consumer hardware."
+        ]
+      }
     },
     {
       "id": "s-lora-edge-serving-2025",
@@ -320,7 +762,31 @@
       "signals": [
         "top-researchers",
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Serve thousands of personalized fine-tuned LoRA adapters simultaneously on resource-constrained edge workstations.",
+          "Avoid memory fragmentation and excessive VRAM overhead when switching adapters per request."
+        ],
+        "keyOutcomes": [
+          "Serves over 2,000 distinct custom LoRA adapters concurrently on a single workstation.",
+          "Adds negligible computational overhead while keeping the shared base model resident in device memory."
+        ],
+        "futureScope": [
+          "Adapting Unified Paging to heterogeneous unified-memory laptops and mobile NPU scratchpads.",
+          "Prefetching multi-adapter weights speculatively based on user session routing signals."
+        ],
+        "importantConcepts": [
+          "Unified Paging: Manages variable-rank LoRA adapter weights and KV caches inside a unified non-fragmented page pool.",
+          "Host-to-Device Streaming: Stores thousands of inactive adapters in host RAM and pages active ones on demand.",
+          "Heterogeneous Batched LoRA GEMM: Executes one batched base projection alongside custom per-request adapter slices."
+        ],
+        "architectureDiagram": "[Host RAM: 2,000+ LoRA Adapters]\n           │\n           ▼ (On-Demand Page Fetch)\n[Unified Paged Device Memory Pool]\n           │\n           ├──► [Shared Base Model GEMM]\n           └──► [Batched Custom LoRA Slice]\n           │\n           ▼\n[Combined Personalized Token Output]",
+        "whyReadAndLearn": [
+          "Demonstrates the canonical serving architecture for multi-tenant edge personalization without duplicating base models.",
+          "Teaches unified memory paging concepts directly transferable to modern edge inference engines."
+        ]
+      }
     },
     {
       "id": "mobilellm-v2-4b",
@@ -344,7 +810,31 @@
       "signals": [
         "opensource-model",
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Scale on-device language models up to 4B parameters while fitting comfortably inside smartphone memory budgets.",
+          "Match legacy 13B reasoning performance within smartphone DRAM bandwidth and latency limits."
+        ],
+        "keyOutcomes": [
+          "Delivers 28 tokens/sec execution on mobile Snapdragon processors.",
+          "Improves instruction-following accuracy by 14% over prior mobile edge baselines."
+        ],
+        "futureScope": [
+          "Pairing 4B deep-and-thin backbones with sub-2-bit weight quantization for mid-tier smartphones.",
+          "Integrating native multimodal audio/vision adapters into the 4B mobile backbone."
+        ],
+        "importantConcepts": [
+          "Deep-and-Thin Scaling: Trades wide hidden dimensions for deeper layer counts to maximize representation capacity.",
+          "4-Bit KV-Cache Quantization: Compresses runtime attention states alongside weights to prevent smartphone RAM exhaustion.",
+          "Grouped-Query Attention (GQA): Reduces memory bandwidth needed to fetch Key-Value heads per token."
+        ],
+        "architectureDiagram": "[Smartphone Prompt Input]\n           │\n           ▼\n[Deep-and-Thin 4B Backbone]\n           │\n           ▼\n[GQA + 4-Bit Quantized KV Cache]\n           │\n           ▼\n[Mobile Silicon Execution (28 tok/s)]",
+        "whyReadAndLearn": [
+          "Establishes the architectural recipe for 4B-class smartphone LLMs that balance bandwidth, RAM, and reasoning depth.",
+          "Shows how GQA and KV quantization combine with deep-and-thin topologies on mobile SoCs."
+        ]
+      }
     },
     {
       "id": "gemma-2b-on-device",
@@ -367,7 +857,31 @@
       ],
       "signals": [
         "opensource-model"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Run capable multi-turn local assistants completely offline inside ~1.5GB of smartphone RAM.",
+          "Preserve zero-shot commonsense reasoning when compressing 2B models down to 4-bit integer weights."
+        ],
+        "keyOutcomes": [
+          "Executes at 40+ tokens/sec on mobile phone processors without cloud access.",
+          "Fits within a 1.5GB RAM envelope suitable for background operating system assistant features."
+        ],
+        "futureScope": [
+          "Lowering memory footprint below 800MB via mixed 2-bit/4-bit quantization for wearable companions.",
+          "Embedding persistent local RAG indexes for private on-device email and message summarization."
+        ],
+        "importantConcepts": [
+          "Quantization-Aware Training Scaling (QAT): Tunes weight distributions during training so 4-bit integer conversion causes minimal degradation.",
+          "1.5GB Memory Budgeting: Sizes model footprint and context buffers to coexist with foreground mobile apps.",
+          "Micro-NPU Integer Lowering: Maps quantized weights cleanly onto mobile integer vector pipelines."
+        ],
+        "architectureDiagram": "[Local Voice / Text Query]\n           │\n           ▼\n[QAT-Tuned 4-Bit Gemma 2B (<=1.5GB RAM)]\n           │\n           ▼\n[Mobile Processor / Micro-NPU]\n           │\n           ▼\n[40+ tok/s Private Offline Response]",
+        "whyReadAndLearn": [
+          "Shows how QAT bridges the accuracy gap at the 2B parameter sweet spot for always-resident mobile OS features.",
+          "Practical reference for budgeting RAM and latency for privacy-preserving offline mobile assistants."
+        ]
+      }
     },
     {
       "id": "edgekv-streaming-attention",
@@ -390,7 +904,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Prevent long-context conversations and PDF analysis from triggering out-of-memory crashes on mobile devices.",
+          "Support 32K-token contexts across unified smartphone memory and flash storage."
+        ],
+        "keyOutcomes": [
+          "Enables mobile devices to process 32,000-token PDF documents reliably without OS out-of-memory kills.",
+          "Maintains crisp recall of recent facts while compressing older dialogue history dynamically."
+        ],
+        "futureScope": [
+          "Integrating semantic importance scoring with flash wear-leveling to minimize redundant writes on long sessions.",
+          "Supporting multi-document persistent KV snapshots cached across app restarts."
+        ],
+        "importantConcepts": [
+          "Hierarchical Two-Tier KV Cache: Pins recent tokens in fast SRAM/RAM while offloading compressed history to flash.",
+          "Streaming Attention Compression: Compresses older less-attended dialogue states instead of blunt truncation.",
+          "Memory-Bounded Context Paging: Bounds peak DRAM usage regardless of growing conversation length."
+        ],
+        "architectureDiagram": "[32K-Token PDF / Conversation Stream]\n           │\n           ├──► [Fast SRAM/RAM: Recent Crisp KV]\n           │\n           └──► [Compressed Older History]\n                       │\n                       ▼\n                [Flash KV Tier]\n                       │\n                       ▼\n[Crash-Free Long-Context Mobile Decode]",
+        "whyReadAndLearn": [
+          "Solves one of the sharpest real-world pain points in mobile LLM apps: sudden OS memory termination on long PDFs.",
+          "Illustrates hierarchical storage-aware KV-cache design tailored to smartphone memory limits."
+        ]
+      }
     },
     {
       "id": "speculative-streaming-mobile",
@@ -413,7 +951,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Break the single-token-per-pass memory bandwidth bottleneck of autoregressive decoding on mobile hardware.",
+          "Accelerate 3B target model generation without changing output token distribution."
+        ],
+        "keyOutcomes": [
+          "More than doubles on-device generation speed from 14 tokens/sec to 32 tokens/sec on mobile hardware.",
+          "Preserves exact target model output quality with zero accuracy loss."
+        ],
+        "futureScope": [
+          "Integrating internal hidden-state draft heads to remove the separate 100M draft model entirely.",
+          "Adaptive speculation tree depth tuning based on current mobile thermal headroom."
+        ],
+        "importantConcepts": [
+          "Draft–Verify Paradigm: A tiny 100M draft model proposes candidate tokens quickly for parallel target verification.",
+          "Tree-Based Parallel Verification: Evaluates 3–5 candidate tokens simultaneously in a single target forward pass.",
+          "Bandwidth Amortization: Reads target model weights from DRAM once to score multiple tokens."
+        ],
+        "architectureDiagram": "[Tiny 100M Draft Model]\n           │ (Proposes 3–5 Token Tree)\n           ▼\n[Single Forward Pass: 3B Target Model]\n           │ (Parallel Tree Verification)\n           ▼\n[Accept Valid Prefix Tokens]\n           │\n           ▼\n[32 tok/s Exact Mobile Output]",
+        "whyReadAndLearn": [
+          "Explains why reading model weights once to verify multiple tokens directly addresses the mobile memory wall.",
+          "Essential algorithmic technique for doubling on-device chat responsiveness without sacrificing quality."
+        ]
+      }
     },
     {
       "id": "distil-whisper-edge",
@@ -437,7 +999,31 @@
       "signals": [
         "opensource-model",
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Compress speech recognition models for real-time offline transcription on low-power edge microprocessors.",
+          "Slash decoder latency and model footprint while keeping word-error rates comparable to full Whisper."
+        ],
+        "keyOutcomes": [
+          "Achieves 6x faster transcription speed and 49% smaller model size than the original Whisper model.",
+          "Delivers sub-100ms word-error rates within 1% of full Whisper for offline smart home and hearing aid devices."
+        ],
+        "futureScope": [
+          "Combining encoder-frozen distillation with 4-bit/ternary quantization for sub-milliwatt always-on audio DSPs.",
+          "Extending multi-lingual streaming distillation to real-time edge translation earbuds."
+        ],
+        "importantConcepts": [
+          "Encoder-Frozen Decoder Distillation: Keeps the robust noise-tolerant acoustic encoder intact while shrinking decoder layers.",
+          "Pseudo-Label Knowledge Distillation: Trains compact student decoders on high-quality teacher transcriptions.",
+          "Speculative Audio Decoding: Uses the distilled decoder as a fast acoustic draft model when paired with larger teachers."
+        ],
+        "architectureDiagram": "[Noisy Edge Microphone Audio]\n           │\n           ▼\n[Frozen Acoustic Encoder]\n           │\n           ▼\n[Distilled Compact Decoder (49% Smaller)]\n           │\n           ▼\n[6x Faster Offline Transcription (<1% WER gap)]",
+        "whyReadAndLearn": [
+          "Reveals a clever domain-specific insight: speech latency is dominated by autoregressive decoding, so freeze the encoder and distill the decoder.",
+          "Gold-standard blueprint for deploying private offline voice AI in wearables and embedded devices."
+        ]
+      }
     },
     {
       "id": "efficientqat-quant-aware",
@@ -460,7 +1046,31 @@
       ],
       "signals": [
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Make extreme 2-bit and 4-bit Quantization-Aware Training (QAT) practical on a single consumer workstation GPU.",
+          "Eliminate the multi-week supercomputer training cost traditionally required for low-bit QAT."
+        ],
+        "keyOutcomes": [
+          "Completes training-aware 2-bit quantization on consumer GPUs in under 40 hours.",
+          "Recovers over 95% of full-precision accuracy on extreme 2-bit quantized models."
+        ],
+        "futureScope": [
+          "Extending block-wise and end-to-end step-size optimization down to sub-2-bit and mixed-precision ternary lattices.",
+          "Coupling EfficientQAT checkpoints with custom bit-packed mobile NPU kernels."
+        ],
+        "importantConcepts": [
+          "Alternating Weight–Gradient Optimization: Decouples block-wise weight updates and quantization parameter tuning to slash VRAM.",
+          "Stabilized Straight-Through Estimator (STE): Prevents gradient instability on coarse 2-bit integer grids.",
+          "Sub-4-Bit Integer Lattices: Optimizes scale and zero-point steps directly for ultra-low bitwidths."
+        ],
+        "architectureDiagram": "[Pretrained FP16 Weights]\n           │\n           ▼\n[Alternating Block Weight Optimization]\n           │\n           ▼ (Stabilized STE + Step Size Tuning)\n[End-to-End Quantization Parameter Tune]\n           │\n           ▼\n[2-Bit Model (>95% FP Accuracy, <40h GPU)]",
+        "whyReadAndLearn": [
+          "Proves 2-bit QAT no longer requires datacenter clusters, empowering individual developers to build 2-bit edge models.",
+          "Teaches how memory-efficient optimization stages make QAT viable at multi-billion-parameter scale."
+        ]
+      }
     },
     {
       "id": "mobile-agent-v2-os",
@@ -483,7 +1093,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Enable autonomous multi-app smartphone navigation directly from UI screenshots without relying on fragile app accessibility trees.",
+          "Coordinate specialized compact agents to plan, locate UI controls, and verify action outcomes."
+        ],
+        "keyOutcomes": [
+          "Increases automated task completion on complex multi-app Android and iOS workflows from 62% to over 84%.",
+          "Reliably executes tap and swipe gesture coordinates using purely visual-grounded perception."
+        ],
+        "futureScope": [
+          "Running all three planning, grounding, and reflection agents locally via quantized on-device VLMs.",
+          "Adding deterministic action sandboxes and user-confirmation gates for sensitive financial or messaging taps."
+        ],
+        "importantConcepts": [
+          "Visual-Grounded UI Perception: Maps raw screen pixels directly to touch coordinates without XML/accessibility metadata.",
+          "Tri-Agent Role Separation: Splits responsibilities across Planning, Decision/Navigation, and Reflection agents.",
+          "Closed-Loop Action Verification: Reflection agent inspects post-action screenshots to recover from misclicks."
+        ],
+        "architectureDiagram": "[Smartphone UI Screenshot]\n           │\n           ▼\n[Planning Agent (Task Progress)]\n           │\n           ▼\n[Visual Decision Agent (Tap/Swipe Coords)]\n           │\n           ▼\n[OS Execution] ──► [Reflection Agent Verify]",
+        "whyReadAndLearn": [
+          "Demonstrates why multi-agent specialization outperforms monolithic prompts for messy real-world mobile UIs.",
+          "Key architectural pattern for building reliable on-device OS assistants and automated UI test runners."
+        ]
+      }
     },
     {
       "id": "mobilellm-micro-npu-2024",
@@ -508,7 +1142,31 @@
         "opensource-model",
         "top-researchers",
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Design sub-billion-parameter language models specifically optimized for smartphone DRAM bandwidth and cache constraints.",
+          "Challenge standard wide-and-shallow transformer scaling laws at the <1B edge parameter regime."
+        ],
+        "keyOutcomes": [
+          "Proves deep-and-thin architectures with embedding sharing outperform wide architectures on mobile processors.",
+          "Achieves under 100ms first-token latency, forming a core foundation for on-device keyboard and assistant intelligence."
+        ],
+        "futureScope": [
+          "Combining deep-and-thin topologies with early-exit layers for dynamic latency-accuracy adaptation.",
+          "Co-optimizing sub-billion architectures for hardware-native ternary and 4-bit NPU registers."
+        ],
+        "importantConcepts": [
+          "Deep-and-Thin Architecture: Maximizes layer depth while narrowing width to boost expressivity under fixed parameter budgets.",
+          "Cross-Layer Embedding & Weight Sharing: Reuses embedding/projection matrices to minimize DRAM footprint.",
+          "Compute-per-Byte Efficiency: Optimizes layer ratios specifically for smartphone memory bandwidth."
+        ],
+        "architectureDiagram": "[Mobile Text Input]\n           │\n           ▼\n[Shared Token Embedding Table]\n           │\n           ▼\n[Deep-and-Thin Transformer Stack]\n           │ (Cross-Layer Parameter Sharing)\n           ▼\n[<100ms First-Token Edge Output]",
+        "whyReadAndLearn": [
+          "Landmark paper proving edge LLM scaling laws differ fundamentally from datacenter scaling laws.",
+          "Essential for ML architects designing sub-billion models for keyboards, wearables, and mobile OS triggers."
+        ]
+      }
     },
     {
       "id": "apple-mlx-framework-2024",
@@ -531,7 +1189,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Eliminate costly CPU-to-GPU data transfers by building a machine learning array framework natively around unified memory.",
+          "Deliver Pythonic ease of use alongside lazy execution and Metal shader performance on Apple Silicon."
+        ],
+        "keyOutcomes": [
+          "Enables local token generation for models up to 70B parameters on Mac laptops without server GPUs.",
+          "Allows seamless CPU and GPU execution on shared arrays with zero-copy semantics."
+        ],
+        "futureScope": [
+          "Expanding distributed multi-Mac unified-memory inference over high-speed Thunderbolt interconnects.",
+          "Automating sub-byte Metal shader fusion for quantized training and local LoRA fine-tuning."
+        ],
+        "importantConcepts": [
+          "Unified Memory Zero-Copy Semantics: CPU and GPU operate on the same physical RAM addresses without explicit transfers.",
+          "Lazy Computation Graphs: Defers array evaluation to fuse operations and minimize intermediate memory allocations.",
+          "Metal Shader Array Backend: Compiles dynamic array graphs directly onto Apple GPU compute units."
+        ],
+        "architectureDiagram": "[Python / C++ Array API]\n           │\n           ▼\n[Lazy Computation Graph + Op Fusion]\n           │\n           ▼\n[Shared Unified Memory (Zero-Copy)]\n           │\n           ├──► [CPU Execution]\n           └──► [Metal GPU Shaders (70B Local)]",
+        "whyReadAndLearn": [
+          "Shows how hardware memory topology (unified vs. discrete VRAM) enables radically simpler, faster ML runtimes.",
+          "Must-learn framework for local fine-tuning and quantized inference on consumer Apple Silicon workstations."
+        ]
+      }
     },
     {
       "id": "openvla-edge-robotics-2024",
@@ -554,7 +1236,31 @@
       ],
       "signals": [
         "opensource-model"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Provide an open-source 7B Vision-Language-Action foundation model capable of generalist robotic arm control.",
+          "Translate camera feeds and natural language commands directly into 7-DoF robotic joint trajectories."
+        ],
+        "keyOutcomes": [
+          "Outperforms prior commercial robotic baselines by 16.5% in task success rate across manipulation benchmarks.",
+          "Trained on 970,000 robot demonstrations, accelerating reproducible open physical robotics research."
+        ],
+        "futureScope": [
+          "Compressing 7B VLA policies via 4-bit quantization and action chunking for high-frequency onboard robot compute.",
+          "Bridging autoregressive token action generation with continuous high-rate torque feedback loops."
+        ],
+        "importantConcepts": [
+          "Autoregressive Action Tokenization: Discretizes continuous 7-DoF robot arm movements into language-model output tokens.",
+          "Multimodal Vision-Language Fusion: Projects camera observations directly into the LLM token embedding space.",
+          "Cross-Embodiment Demonstration Corpus: Learns generalizable manipulation priors across 970K trajectories."
+        ],
+        "architectureDiagram": "[Camera Feed] + [Task Prompt]\n           │\n           ▼\n[Visual Token Projection]\n           │\n           ▼\n[7B Autoregressive VLA Backbone]\n           │\n           ▼\n[7-DoF Robotic Arm Action Tokens]",
+        "whyReadAndLearn": [
+          "A milestone open foundation model connecting visual language reasoning directly to physical robotic actuation.",
+          "Helps engineers understand both the power and the latency bottlenecks that motivated smaller edge VLAs like TinyVLA."
+        ]
+      }
     },
     {
       "id": "slicegpt-pruning-dense",
@@ -577,7 +1283,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Compress large language models by deleting entire rows and columns of weight matrices rather than creating sparse holes.",
+          "Achieve immediate wall-clock inference speedups on standard dense matrix hardware without retraining."
+        ],
+        "keyOutcomes": [
+          "Removes up to 25% of model weights while retaining 99% of zero-shot benchmark accuracy.",
+          "Delivers immediate hardware throughput speedups because remaining matrices stay completely dense."
+        ],
+        "futureScope": [
+          "Combining orthogonal computational invariance slicing with 4-bit post-training quantization for compound edge savings.",
+          "Automating per-layer slice ratios tuned to specific mobile NPU tile alignments."
+        ],
+        "importantConcepts": [
+          "Computational Invariance: Rotating activations and weights with orthogonal matrices leaves transformer outputs mathematically unchanged.",
+          "Principal Component Slicing: Reorders dimensions by variance (PCA) before slicing off the least-informative columns.",
+          "Dense Structured Pruning: Shrinks hidden dimensions uniformly so standard BLAS/GPU kernels accelerate immediately."
+        ],
+        "architectureDiagram": "[Pretrained Transformer Linear Layers]\n           │\n           ▼ (Orthogonal PCA Rotation)\n[Variance-Ordered Weight Matrices]\n           │\n           ▼ (Delete Low-Variance Columns)\n[Smaller Dense Matrices (-25% Weights)]\n           │\n           ▼\n[Standard Hardware Speedup (99% Acc.)]",
+        "whyReadAndLearn": [
+          "Solves the classic pruning trap where unstructured sparsity saves disk space but runs no faster on real hardware.",
+          "A beautiful linear-algebra insight showing how orthogonal basis transformations unlock dense model compression."
+        ]
+      }
     },
     {
       "id": "smoothquant-edge-deployment",
@@ -600,7 +1330,31 @@
       ],
       "signals": [
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Enable accurate 8-bit weight and 8-bit activation (W8A8) integer matrix multiplication across large language models.",
+          "Eliminate accuracy collapse caused by extreme activation outlier channels during integer quantization."
+        ],
+        "keyOutcomes": [
+          "Achieves W8A8 execution across models up to 530B parameters without retraining.",
+          "Cuts memory footprint and inference latency by 50% on edge and server integer matrix processors."
+        ],
+        "futureScope": [
+          "Extending channel-wise outlier migration into 4-bit activation regimes (W4A4) for future mobile NPUs.",
+          "Integrating online dynamic smoothing with low-bit KV-cache compression."
+        ],
+        "importantConcepts": [
+          "Activation Outlier Migration: Divides activations by per-channel scaling factors and multiplies weights by the same factors.",
+          "Mathematically Equivalent Re-parameterization: Preserves exact FP16 output before uniform INT8 rounding.",
+          "Hardware-Friendly W8A8 GEMM: Runs both weights and activations natively on fast INT8 tensor/NPU units."
+        ],
+        "architectureDiagram": "[Spiky Activations X] + [Smooth Weights W]\n           │\n           ▼ (Per-Channel Scale Factor s)\n[X' = X / s]   +   [W' = W * s]\n           │\n           ▼ (Uniform INT8 Quantize)\n[Hardware-Native W8A8 INT8 MatMul]\n           │\n           ▼\n[50% Lower Memory & Latency]",
+        "whyReadAndLearn": [
+          "Explains one of the most influential discoveries in LLM quantization: activations—not weights—hold the worst outliers.",
+          "Foundational building block behind modern INT8 and W4A8 serving stacks on GPUs and edge NPUs."
+        ]
+      }
     },
     {
       "id": "octo-robotics-foundation",
@@ -623,7 +1377,31 @@
       ],
       "signals": [
         "opensource-model"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Build a universal open-source robotic policy capable of controlling diverse robot arm morphologies without training from scratch.",
+          "Support flexible conditioning across both natural language instructions and goal-image prompts."
+        ],
+        "keyOutcomes": [
+          "Demonstrated zero-shot generalization to unseen tabletop setups and varied robotic hardware across global labs.",
+          "Successfully unifies diverse cross-embodiment datasets under a single diffusion-conditioned transformer policy."
+        ],
+        "futureScope": [
+          "Distilling generalist transformer visual encoders into compact edge variants for mobile manipulators.",
+          "Integrating real-time force/tactile feedback streams into conditional diffusion motor heads."
+        ],
+        "importantConcepts": [
+          "Transformer Visual Token Encoding: Processes multi-view camera feeds, language goals, and goal images in one unified sequence.",
+          "Conditional Action Diffusion Head: Denoises continuous multi-step robot trajectories conditioned on transformer readout tokens.",
+          "Cross-Embodiment Action Spaces: Adapts cleanly to different robot kinematics and gripper configurations."
+        ],
+        "architectureDiagram": "[Camera Views + Language / Goal Image]\n           │\n           ▼\n[Unified Transformer Sequence Encoder]\n           │\n           ▼\n[Conditional Action Diffusion Head]\n           │\n           ▼\n[Zero-Shot Multi-Robot Motor Policy]",
+        "whyReadAndLearn": [
+          "Pioneering open blueprint for cross-embodiment robot policies that generalize across hardware brands.",
+          "Shows how diffusion action heads pair cleanly with modular transformer backbones in physical AI."
+        ]
+      }
     },
     {
       "id": "lookahead-decoding-mobile",
@@ -646,7 +1424,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Break the strictly sequential token-by-token bottleneck of autoregressive LLM inference on laptops and edge devices.",
+          "Accelerate decoding without requiring a separate draft model or extra neural network parameters in RAM."
+        ],
+        "keyOutcomes": [
+          "Delivers 1.5x–2.3x decoding speedups on consumer laptops and edge hardware.",
+          "Requires zero auxiliary draft-model memory while preserving exact target-model output distribution."
+        ],
+        "futureScope": [
+          "Combining lookahead n-gram pools with quantized KV caches for deeper multi-token verification on mobile GPUs.",
+          "Adapting dynamic window sizes to match domain predictability such as code completion versus open chat."
+        ],
+        "importantConcepts": [
+          "Jacobi Iteration Parallel Decoding: Solves future token positions simultaneously as fixed-point parallel equations.",
+          "Two-Branch Attention Mask: Runs a lookahead branch to generate candidate n-grams and a verification branch in one pass.",
+          "Zero-Extra-RAM N-Gram Cache: Stores promising multi-token continuations directly from prior forward passes."
+        ],
+        "architectureDiagram": "[Current Context + N-Gram Pool]\n           │\n           ▼ (Single Forward Pass Mask)\n  ┌────────┴────────┐\n  ▼                 ▼\n[Lookahead]    [Verify Branch]\n  │                 │\n  └────────┬────────┘\n           ▼\n[Accept Multiple Tokens (1.5x–2.3x)]",
+        "whyReadAndLearn": [
+          "Proves you can achieve speculative-style parallel token speedups without paying the RAM cost of a second draft model.",
+          "Highly valuable technique for tightly memory-constrained edge devices where even a 100M draft model is costly."
+        ]
+      }
     },
     {
       "id": "llm-in-a-flash-apple",
@@ -669,7 +1471,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Execute large language models twice the size of available device DRAM by storing weights on flash storage.",
+          "Minimize flash read latency and maximize sequential transfer throughput on memory-limited mobile devices."
+        ],
+        "keyOutcomes": [
+          "Runs models 2x larger than available device RAM via selective active-neuron streaming.",
+          "Delivers 4–5x CPU speedups and 20–25x GPU speedups compared to standard OS virtual memory paging."
+        ],
+        "futureScope": [
+          "Extending sparsity-aware flash streaming to newer non-ReLU gated transformer activations via learned sparse predictors.",
+          "Co-designing UFS/NVMe mobile flash firmware hints for sub-page neural weight bursts."
+        ],
+        "importantConcepts": [
+          "Activation Sparsity Prediction: Predicts roughly the ~20% of FFN neurons needed for the current token before loading weights.",
+          "Row-Column Bundling: Stores paired input/output weight slices contiguously so each flash read yields full neuron pairs.",
+          "Sliding-Window DRAM Caching: Keeps recently used neuron columns warm in RAM to eliminate redundant flash reads."
+        ],
+        "architectureDiagram": "[Flash Drive: Bundled FFN Weights]\n           │\n           ▼ (Predict ~20% Active Neurons)\n[Sequential Chunk Read into DRAM Cache]\n           │\n           ▼\n[Sliding-Window Reuse Across Tokens]\n           │\n           ▼\n[4–5x CPU / 20–25x GPU Over Paging]",
+        "whyReadAndLearn": [
+          "A masterclass in hardware-conscious systems design that aligns neural sparsity directly with flash block geometry.",
+          "Demonstrates why OS swap/mmap alone fails for LLMs and how algorithmic bundling fixes flash throughput."
+        ]
+      }
     },
     {
       "id": "tinyllama-deployment-embedded",
@@ -692,7 +1518,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Provide a practical engineering methodology for running responsive 1.1B language models on low-cost $35 single-board computers.",
+          "Eliminate server dependencies and high power draw in embedded voice and text deployments."
+        ],
+        "keyOutcomes": [
+          "Achieves sustainable 18 tokens/sec inference for 1.1B models on Raspberry Pi 4/5 hardware.",
+          "Operates within a strict power envelope under 5 watts of wall power."
+        ],
+        "futureScope": [
+          "Combining memory-mapped 4-bit execution with low-power USB or M.2 NPU co-processors on embedded gateways.",
+          "Optimizing cold-boot and deterministic real-time scheduling for industrial single-board controllers."
+        ],
+        "importantConcepts": [
+          "Memory-Mapped Weight Streaming (mmap): Maps quantized model files directly into virtual address space to cut startup overhead.",
+          "4-Bit Integer SIMD Vectorization: Exploits quad-core ARM Cortex-A72 vector registers for packed dot-product execution.",
+          "Sub-5W Thermal Stability: Balances thread affinity and memory bandwidth to avoid SBC throttling."
+        ],
+        "architectureDiagram": "[Quantized 1.1B Weights on Flash/SD]\n           │\n           ▼ (mmap Zero-Copy Map)\n[ARM Cortex-A72 4-Bit SIMD Vectorize]\n           │\n           ▼\n[Sustainable 18 tok/s at <5W Power]",
+        "whyReadAndLearn": [
+          "Bridges research models and practical embedded engineering on ultra-affordable $35 commodity boards.",
+          "Offers concrete systems patterns (mmap + ARM SIMD) for offline kiosks, home hubs, and educational robots."
+        ]
+      }
     },
     {
       "id": "gemma-7b-edge-quantization",
@@ -716,7 +1566,31 @@
       "signals": [
         "opensource-model",
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Evaluate real-world latency, throughput, and thermal throttling of 7B-class models across flagship smartphone processors.",
+          "Compare heterogeneous mobile accelerators including Qualcomm Hexagon NPU, Apple ANE, and MediaTek APU runtimes."
+        ],
+        "keyOutcomes": [
+          "Establishes concrete thermal and battery throttling profiles for running quantized 7B models on consumer smartphones.",
+          "Provides actionable cross-vendor runtime guidance for developers shipping commercial mobile AI applications."
+        ],
+        "futureScope": [
+          "Extending multi-chip thermal profiling to sustained multi-turn long-context sessions and multimodal vision prompts.",
+          "Automating runtime fallback switching between NPU, mobile GPU, and CPU as SoC skin temperature rises."
+        ],
+        "importantConcepts": [
+          "Heterogeneous NPU Benchmarking: Contrasts execution across distinct mobile silicon delegates and quantization formats.",
+          "Sustained Thermal Throttling Curves: Tracks token/sec decay over continuous generation rather than single-burst peak speeds.",
+          "Battery-Per-Token Profiling: Measures energy efficiency alongside raw latency for production mobile UX."
+        ],
+        "architectureDiagram": "[Quantized Gemma 7B Model]\n           │\n           ├──► [Qualcomm Hexagon NPU]\n           ├──► [Apple Neural Engine]\n           └──► [MediaTek APU Runtime]\n           │\n           ▼\n[Sustained Latency & Thermal Profiles]",
+        "whyReadAndLearn": [
+          "Highlights why sustained thermal behavior matters more than short benchmark bursts in real smartphone apps.",
+          "Helps mobile engineers pick realistic parameter budgets and target runtimes across Android and iOS ecosystems."
+        ]
+      }
     },
     {
       "id": "awq-activation-quant-2023",
@@ -740,7 +1614,31 @@
       "signals": [
         "top-researchers",
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Compress large language models to 4-bit integer weights without retraining while preserving full-precision quality.",
+          "Protect the tiny fraction of critical weights without relying on irregular mixed-precision storage formats."
+        ],
+        "keyOutcomes": [
+          "Preserves pristine 4-bit LLM accuracy with zero perplexity loss by protecting the top ~1% salient weights.",
+          "Delivers 1.45–3.2x real hardware speedups on consumer workstations via uniform INT4/FP16 kernels."
+        ],
+        "futureScope": [
+          "Extending activation-aware channel scaling down to 3-bit and 2-bit weight groups paired with KV-cache quantization.",
+          "Integrating AWQ scaling search directly into ahead-of-time edge NPU compilation passes."
+        ],
+        "importantConcepts": [
+          "Activation-Driven Weight Saliency: Identifies the ~1% critical weight channels by inspecting activation magnitudes, not weight magnitudes.",
+          "Per-Channel Equivalence Scaling: Scales up salient weights before INT4 rounding and inversely scales activations to avoid mixed-precision overhead.",
+          "TinyChat INT4/FP16 Kernels: Fuses dequantization and matrix-vector execution for consumer GPUs and edge boards."
+        ],
+        "architectureDiagram": "[Calibration Activations]\n           │ (Identify Top ~1% Salient Channels)\n           ▼\n[Per-Channel Scaling Search]\n           │\n           ▼ (Uniform INT4 Quantize)\n[Fused INT4/FP16 Edge Kernel]\n           │\n           ▼\n[1.45–3.2x Speedup, Zero Perplexity Loss]",
+        "whyReadAndLearn": [
+          "One of the most widely adopted 4-bit PTQ methods in local AI serving due to its speed, hardware friendliness, and generalization.",
+          "Teaches the foundational insight that activation magnitudes dictate which weights cannot tolerate quantization noise."
+        ]
+      }
     },
     {
       "id": "llama-cpp-gguf-2023",
@@ -764,7 +1662,31 @@
       "signals": [
         "opensource-model",
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Run large language models natively in pure C/C++ across consumer CPUs, laptops, and edge boards with zero Python or CUDA dependencies.",
+          "Standardize a self-contained binary model container (GGUF) supporting flexible sub-byte quantization."
+        ],
+        "keyOutcomes": [
+          "Achieves interactive 20+ tokens/sec generation on consumer laptop CPUs using ARM NEON and AVX SIMD instructions.",
+          "Catalyzed the global local-AI ecosystem across laptops, Macs, and Raspberry Pis through the universal GGUF format."
+        ],
+        "futureScope": [
+          "Expanding hybrid CPU–NPU–GPU layer splitting and native ternary/1.58-bit k-quant variants inside GGML.",
+          "Standardizing zero-copy flash streaming and speculative multi-model orchestration in embedded C++ binaries."
+        ],
+        "importantConcepts": [
+          "GGUF Self-Contained Format: Bundles metadata, tokenizer, and quantized tensor blocks into a single mmap-ready binary.",
+          "K-Quants (2-Bit to 6-Bit): Applies hierarchical block-wise quantization scales tailored to tensor sensitivity.",
+          "Pure C/C++ SIMD Kernels: Hand-tuned ARM NEON and x86 AVX vector intrinsics via the lightweight GGML tensor library."
+        ],
+        "architectureDiagram": "[Single-File GGUF Binary (mmap)]\n           │\n           ▼\n[K-Quant Tensor Blocks (2b–6b)]\n           │\n           ▼\n[Pure C/C++ GGML (NEON / AVX SIMD)]\n           │\n           ▼\n[20+ tok/s Portable Local Execution]",
+        "whyReadAndLearn": [
+          "Arguably the single most impactful engineering project in local private AI, proving pure C/C++ simplicity beats bloated stacks.",
+          "Studying GGUF and GGML kernels gives immediate practical mastery over CPU SIMD optimization and block quantization."
+        ]
+      }
     },
     {
       "id": "tinyllama-compact-2023",
@@ -787,7 +1709,31 @@
       ],
       "signals": [
         "opensource-model"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Explore how far a compact 1.1B-parameter language model can scale when over-trained on 3 trillion tokens.",
+          "Deliver an ultra-compact open-source model small enough to fit inside ~637MB of edge microprocessor RAM."
+        ],
+        "keyOutcomes": [
+          "Packs 1.1B parameters trained on 3T tokens into a 637MB binary footprint.",
+          "Outperformed prior sub-2B models on commonsense reasoning while reaching 60+ tokens/sec on smartphones."
+        ],
+        "futureScope": [
+          "Applying curated synthetic reasoning and code-heavy data mixtures to push sub-1B/1.1B capabilities further.",
+          "Using over-trained 1B backbones as domain-specialized draft models for speculative edge decoding."
+        ],
+        "importantConcepts": [
+          "Compute-Over-Training Beyond Chinchilla: Feeds trillions of tokens to a tiny 1.1B architecture to maximize inference-time efficiency.",
+          "Standard Llama-Compatible Topology: Reuses proven RoPE, SwiGLU, and GQA blocks so existing edge runtimes accelerate it immediately.",
+          "637MB Quantized Footprint: Fits cleanly inside memory-tight smartphones and embedded SBCs."
+        ],
+        "architectureDiagram": "[3 Trillion Token Pretraining Corpus]\n           │\n           ▼\n[1.1B Llama-Compatible Architecture]\n           │ (Quantize to 637MB Binary)\n           ▼\n[Edge Microprocessor / Smartphone]\n           │\n           ▼\n[60+ tok/s Compact Reasoning]",
+        "whyReadAndLearn": [
+          "Validated the industry shift from Chinchilla training-optimal ratios to inference-optimal over-training for edge models.",
+          "Shows how keeping standard architectural blocks unlocks immediate compatibility across the entire local inference ecosystem."
+        ]
+      }
     },
     {
       "id": "gptq-accurate-post-training",
@@ -810,7 +1756,31 @@
       ],
       "signals": [
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Compress massive 175B-scale generative transformers down to 3 and 4 bits post-training without catastrophic accuracy loss.",
+          "Complete high-accuracy second-order quantization within hours on a single GPU."
+        ],
+        "keyOutcomes": [
+          "Quantizes 175B-parameter models to 3 and 4 bits in roughly 4 hours, cutting memory requirements by 4x.",
+          "Maintains minimal perplexity degradation, making large model inference feasible on single consumer GPUs."
+        ],
+        "futureScope": [
+          "Combining second-order Hessian error compensation with activation-aware channel reordering and outlier isolation.",
+          "Accelerating fused W4A16/W3A16 dequantization kernels across mobile GPUs and WebGPU browsers."
+        ],
+        "importantConcepts": [
+          "Optimal Brain Surgeon (OBS) Second-Order PTQ: Uses inverse Hessian information to update remaining weights as columns are rounded.",
+          "Lazy Batch Cholesky Updates: Processes weights in column blocks to avoid prohibitive GPU memory bandwidth stalls.",
+          "Arbitrary-Order Quantization: Quantizes columns sequentially while preserving layer output reconstruction."
+        ],
+        "architectureDiagram": "[FP16 Layer Weights + Calibration Data]\n           │\n           ▼\n[Compute Inverse Hessian Matrix]\n           │\n           ▼ (Block Column Round + OBS Update)\n[Compensated 3-Bit / 4-Bit Weights]\n           │\n           ▼\n[4x Memory Cut on Single Consumer GPU]",
+        "whyReadAndLearn": [
+          "The breakthrough paper that launched modern 4-bit post-training LLM quantization across open-source and edge workflows.",
+          "Teaches how second-order curvature compensates rounding errors without expensive gradient-based retraining."
+        ]
+      }
     },
     {
       "id": "mlc-llm-universal-deployment",
@@ -833,7 +1803,31 @@
       ],
       "signals": [
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Compile large language models from a unified representation directly into native binaries across browsers, phones, and diverse GPUs.",
+          "Eliminate platform-specific rewrites when targeting WebGPU, Metal, Vulkan, and OpenCL devices."
+        ],
+        "keyOutcomes": [
+          "Enables zero-server, client-side in-browser AI generation powered by WebGPU acceleration.",
+          "Deploys optimized native LLM executables uniformly across Android, iOS, desktops, and handheld consoles."
+        ],
+        "futureScope": [
+          "Integrating automatic speculative decoding and sub-byte BitBLAS-style schedules into TVM Unity compiler passes.",
+          "Expanding WebGPU browser compilation with persistent IndexedDB weight caching and multi-agent workflows."
+        ],
+        "importantConcepts": [
+          "Apache TVM Unity IR: Unifies graph-level operator fusion and tensor-level loop scheduling in one compiler stack.",
+          "Universal Shader Lowering: Emits native WebGPU, Metal, Vulkan, and OpenCL kernels from a single model definition.",
+          "Zero-Server Client Execution: Shifts compute and privacy guarantees entirely to the end user's browser or device."
+        ],
+        "architectureDiagram": "[LLM Graph + Quantization Spec]\n           │\n           ▼\n[Apache TVM Unity Compiler IR]\n           │ (Auto-Scheduled Fusion)\n           ├──► [WebGPU Browser Shaders]\n           ├──► [Metal / iOS Binaries]\n           └──► [Vulkan / OpenCL Edge GPUs]",
+        "whyReadAndLearn": [
+          "Demonstrates the power of compiler infrastructure for conquering edge hardware fragmentation.",
+          "Essential reference for engineers building zero-backend in-browser AI products using WebGPU."
+        ]
+      }
     },
     {
       "id": "spqr-sparse-quantized-representation",
@@ -856,7 +1850,31 @@
       ],
       "signals": [
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Achieve near-lossless 3-to-4-bit LLM weight compression by isolating sensitive outlier weights.",
+          "Prevent quantization error spikes in critical weight positions without bloating memory overhead."
+        ],
+        "keyOutcomes": [
+          "Achieves less than 1% perplexity degradation on 70B models at an average precision of 3.5 bits per weight.",
+          "Preserves high-precision 16-bit fidelity for the tiny subset of outlier weights holding model reasoning together."
+        ],
+        "futureScope": [
+          "Extending bi-level sparse-outlier separation down to 2-bit dense base tiles for mobile smartphones.",
+          "Designing unified sparse-plus-dense hardware instructions on next-generation edge NPUs."
+        ],
+        "importantConcepts": [
+          "Bi-Level Sparse-Quantized Storage: Keeps sensitive outlier weights in 16-bit CSR sparse format while packing remaining weights densely in 3-bit.",
+          "Bilevel Quantized Group Metadata: Quantizes per-group scales and zero-points themselves to reduce metadata overhead.",
+          "Sensitivity-Guided Outlier Extraction: Measures second-order output sensitivity to pinpoint critical weights."
+        ],
+        "architectureDiagram": "[Layer Weight Matrix]\n           │ (Second-Order Sensitivity Check)\n           ├──► [~1% Outliers -> 16-Bit Sparse]\n           │\n           └──► [~99% Weights -> 3-Bit Dense Tiles]\n                     │\n                     ▼\n[Combined Output (<1% Perplexity Loss)]",
+        "whyReadAndLearn": [
+          "Reveals that a hybrid sparse-outlier + dense-low-bit representation breaks the accuracy barrier at ~3.5 bits per weight.",
+          "Shows how compressing quantization metadata itself is vital for ultra-low-bit storage efficiency."
+        ]
+      }
     },
     {
       "id": "svd-llm-truncation",
@@ -879,7 +1897,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Compress LLM linear layers via Singular Value Decomposition (SVD) without requiring fine-tuning.",
+          "Ensure truncated singular values actually correspond to minimal output distortion on real calibration activations."
+        ],
+        "keyOutcomes": [
+          "Compresses 13B models by 30% with negligible degradation on reasoning benchmarks.",
+          "Produces smaller dense low-rank matrices that accelerate directly on standard matrix hardware."
+        ],
+        "futureScope": [
+          "Stacking truncation-aware low-rank factorization with 4-bit AWQ/GPTQ quantization for compound edge compression.",
+          "Automating per-layer rank allocation based on downstream task sensitivity."
+        ],
+        "importantConcepts": [
+          "Activation Covariance Whitening: Transforms weight matrices using input activation Cholesky factors before SVD so singular values match loss impact.",
+          "Truncation-Aware Decomposition: Eliminates the mismatch between naive weight-norm truncation and activation-space error.",
+          "Sequential Low-Rank Update: Updates remaining factor weights cleanly after rank truncation."
+        ],
+        "architectureDiagram": "[Weight W] + [Calibration Activations X]\n           │\n           ▼ (Whitening Transform)\n[Whitened Matrix -> SVD Factorization]\n           │ (Truncate Smallest Singular Values)\n           ▼\n[Two Skinny Dense Matrices (-30% Size)]\n           │\n           ▼\n[Direct Standard-Hardware Acceleration]",
+        "whyReadAndLearn": [
+          "Explains why naive SVD fails on LLMs and how simple covariance whitening makes low-rank compression accurate.",
+          "Low-rank factorization reduces both memory and FLOPs simultaneously on any standard matrix multiplier."
+        ]
+      }
     },
     {
       "id": "flexgen-high-throughput",
@@ -902,7 +1944,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Enable high-throughput generative inference of massive 175B-class LLMs on a single commodity 16GB GPU.",
+          "Overcome GPU VRAM scarcity by orchestrating tensor placement across GPU, CPU RAM, and disk storage."
+        ],
+        "keyOutcomes": [
+          "Achieves 40x higher batch generation throughput compared to prior offloading runtimes on single-GPU commodity hardware.",
+          "Successfully executes 175B parameter models on a single 16GB GPU for throughput-oriented workloads."
+        ],
+        "futureScope": [
+          "Adapting zig-zag offloading schedules to NVMe-to-GPU direct DMA paths for lower per-token latency.",
+          "Extending linear-program tensor placement to multi-node consumer workstation clusters."
+        ],
+        "importantConcepts": [
+          "Linear Programming Tensor Scheduler: Solves an optimization problem balancing weight, activation, and KV-cache placement across memory tiers.",
+          "Zig-Zag Block Execution: Processes large batches layer-by-layer across columns to amortize weight disk/RAM transfers.",
+          "Group-Wise 4-Bit Compression: Shrinks offloaded weights and KV caches to reduce PCIe and disk bandwidth pressure."
+        ],
+        "architectureDiagram": "[Disk / NVMe] ◄──► [Host CPU RAM]\n                       │ (LP Optimal Schedule)\n                       ▼\n[Single 16GB GPU (Zig-Zag Batch Compute)]\n                       │\n                       ▼\n[40x Batch Throughput on 175B Models]",
+        "whyReadAndLearn": [
+          "Classic systems paper illustrating the latency-versus-throughput trade-off when offloading weights across storage tiers.",
+          "Essential for offline batch document processing, synthetic data generation, and evaluation on modest local GPUs."
+        ]
+      }
     },
     {
       "id": "qserve-w4a8-matrix-engines",
@@ -926,7 +1992,31 @@
       "signals": [
         "top-researchers",
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Co-design 4-bit weight and 8-bit activation (W4A8KV4) quantization to saturate modern integer tensor cores.",
+          "Eliminate dequantization memory bandwidth bottlenecks during high-concurrency model serving."
+        ],
+        "keyOutcomes": [
+          "Achieves 1.2–2.4x higher serving throughput than vLLM on standard graphics hardware.",
+          "Outperforms FP16 and INT8 serving runtimes on LLaMA-2 models, cutting hosting costs significantly."
+        ],
+        "futureScope": [
+          "Lowering progressive dequantization register sequences to W4A4 and native FP4/INT4 edge tensor engines.",
+          "Integrating W4A8KV4 serving kernels with prefix-cached speculative decoding."
+        ],
+        "importantConcepts": [
+          "W4A8KV4 Co-Design: Matches compact 4-bit weights and 4-bit KV caches with fast 8-bit integer matrix engines.",
+          "Progressive Dequantization: Unpacks INT4 weights to INT8 inside GPU registers smoothly without memory stalls.",
+          "SmoothAttention Scaling: Mitigates key-cache outliers before 4-bit KV compression."
+        ],
+        "architectureDiagram": "[INT4 Weights] + [INT4 KV Cache]\n           │\n           ▼ (In-Register Progressive Unpack)\n[INT8 Weight + INT8 Activation (W4A8)]\n           │\n           ▼\n[Hardware INT8 Matrix Engines]\n           │\n           ▼\n[1.2–2.4x Higher Serving Throughput]",
+        "whyReadAndLearn": [
+          "Shows how aligning bitwidths with actual silicon execution units (INT8 tensor cores) outperforms naive W4A16 setups.",
+          "Rich source of GPU register-level kernel engineering lessons for cost-efficient inference servers."
+        ]
+      }
     },
     {
       "id": "microtvm-compiler-acceleration",
@@ -949,7 +2039,31 @@
       ],
       "signals": [
         "industry-dev-attention"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Automate deployment of neural networks onto bare-metal microcontrollers lacking an operating system or Python runtime.",
+          "Eliminate dynamic heap allocation and runtime interpreter overhead on kilobyte-scale IoT silicon."
+        ],
+        "keyOutcomes": [
+          "Generates standalone, ultra-clean C source files with statically allocated memory buffers.",
+          "Enables keyword spotting and anomaly detection on sub-dollar Cortex-M0 microcontrollers at microwatt power levels."
+        ],
+        "futureScope": [
+          "Auto-scheduling integer ternary and sub-byte operators for ultra-tiny RISC-V and DSP sensor hubs.",
+          "Integrating ahead-of-time memory planning across multi-model sensor pipelines sharing one SRAM arena."
+        ],
+        "importantConcepts": [
+          "Bare-Metal C Code Synthesis: Emits self-contained C kernels runnable directly on raw microcontroller firmware.",
+          "Static Ahead-of-Time Memory Planning: Computes exact tensor lifetimes at compile time so zero malloc/free is needed.",
+          "Target-In-The-Loop Auto-Tuning: Measures kernel execution directly over hardware debuggers to tune loop schedules."
+        ],
+        "architectureDiagram": "[Trained Quantized Neural Graph]\n           │\n           ▼\n[microTVM Static Memory Planner]\n           │ (Auto-Tuned Loop Schedules)\n           ▼\n[Standalone Bare-Metal C Source]\n           │\n           ▼\n[Sub-Dollar Cortex-M0 (Microwatts)]",
+        "whyReadAndLearn": [
+          "Demystifies how deep learning models run without an OS, malloc, or runtime libraries on $1 microcontrollers.",
+          "Foundational knowledge for embedded firmware engineers integrating AI into industrial IoT and wearables."
+        ]
+      }
     },
     {
       "id": "tinyengine-mcunet-2022",
@@ -972,7 +2086,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Run ImageNet-grade visual deep learning on microcontrollers equipped with less than 256KB of SRAM.",
+          "Eliminate the giant early-layer activation memory bottleneck that breaks layer-by-layer CNN inference."
+        ],
+        "keyOutcomes": [
+          "Cuts peak SRAM footprint by 8x (down to under 256KB) while matching MobileNetV2 ImageNet accuracy.",
+          "Unlocks real-time computer vision on ultra-constrained microcontroller hardware."
+        ],
+        "futureScope": [
+          "Applying patch-based receptive field scheduling to lightweight micro-transformer vision blocks on SRAM-limited NPUs.",
+          "Combining patch inference with event-camera sparse spatial updates for sub-milliwatt smart cameras."
+        ],
+        "importantConcepts": [
+          "Patch-Based Receptive Field Inference: Processes small spatial image patches through multiple early layers before moving to the next patch.",
+          "Receptive Field Redistribution: Shifts downsampling earlier in the network to keep patch overlap computation tiny.",
+          "TinyEngine Memory-Aware Runtime: Co-schedules patch execution with inplace depthwise convolution buffers."
+        ],
+        "architectureDiagram": "[Input Image Split Into Micro-Patches]\n           │\n           ▼ (Process Patch-by-Patch Early)\n[Early Conv Layers Inside <256KB SRAM]\n           │\n           ▼ (Fuse Reduced Feature Map)\n[Late Global Layers -> TinyEngine]\n           │\n           ▼\n[8x Lower Peak SRAM Vision Output]",
+        "whyReadAndLearn": [
+          "Solves the non-obvious truth of edge CNNs: early high-resolution feature maps—not model weights—blow up microcontroller RAM.",
+          "A brilliant algorithmic + compiler co-design trick every TinyML engineer should master."
+        ]
+      }
     },
     {
       "id": "edge-tpu-systolic-arrays-2022",
@@ -995,7 +2133,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Explain the micro-architectural principles enabling stamp-sized edge accelerators to deliver trillions of operations per second.",
+          "Minimize costly internal SRAM cache reads by optimizing systolic array dataflows."
+        ],
+        "keyOutcomes": [
+          "Demonstrates systolic array dataflow designs achieving 4 trillion operations per second per watt (4 TOPS/W) on a 2-watt board.",
+          "Clarifies trade-offs between weight-stationary and output-stationary circuit topologies."
+        ],
+        "futureScope": [
+          "Adapting systolic array dataflows for irregular sparsity, ternary weights, and transformer attention workloads.",
+          "Co-packaging 3D-stacked SRAM tiles directly above systolic MAC arrays for higher TOPS/W."
+        ],
+        "importantConcepts": [
+          "Systolic Array Dataflow: Passes activations and partial sums rhythmically directly between neighboring MAC circuits without memory round-trips.",
+          "Weight-Stationary vs. Output-Stationary: Balances keeping weights pinned in registers versus accumulating outputs in place.",
+          "INT8 Edge MAC Efficiency: Maximizes arithmetic density per square millimeter and milliwatt."
+        ],
+        "architectureDiagram": "[SRAM Weight & Activation Buffers]\n           │\n           ▼ (Rhythmic Neighbor Dataflow)\n[2D INT8 Systolic MAC Array Grid]\n           │ (Zero Intermediate Cache Reads)\n           ▼\n[4 TOPS/Watt on 2W Edge Accelerator]",
+        "whyReadAndLearn": [
+          "Gives ML engineers intuitive hardware literacy on why systolic arrays dominate modern NPUs and Edge TPUs.",
+          "Explains why tensor shape alignment and batching strongly affect NPU utilization."
+        ]
+      }
     },
     {
       "id": "mcunet-v1-microcontrollers",
@@ -1018,7 +2180,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Launch practical visual deep learning on off-the-shelf $2 microcontrollers with tight SRAM and flash limits.",
+          "Co-design neural architecture search (TinyNAS) jointly with a bare-metal inference engine (TinyEngine)."
+        ],
+        "keyOutcomes": [
+          "Achieves 70.7% top-1 ImageNet accuracy on commercial microcontroller hardware using only 512KB of SRAM.",
+          "Establishes the foundational co-design framework for the modern TinyML discipline."
+        ],
+        "futureScope": [
+          "Extending joint NAS-compiler search to on-device continual learning and tiny multimodal audio-vision sensors.",
+          "Incorporating automated mixed-bitwidth quantization per layer inside TinyNAS search spaces."
+        ],
+        "importantConcepts": [
+          "Two-Stage TinyNAS: Optimizes the search space bounds to hardware capacity before searching optimal layer topologies.",
+          "TinyEngine Code Generator: Replaces runtime interpretation with model-specific in-place C kernels with zero dynamic allocation.",
+          "System-Algorithm Co-Design: Treats memory layout efficiency as a first-class neural architecture objective."
+        ],
+        "architectureDiagram": "[MCU SRAM / Flash Hardware Budget]\n           │\n           ▼\n[TinyNAS Architecture Search]\n           │\n           ▼\n[TinyEngine Bare-Metal Code Gen]\n           │ (Zero Dynamic Allocation)\n           ▼\n[70.7% ImageNet in 512KB SRAM]",
+        "whyReadAndLearn": [
+          "The seminal paper that proved $2 IoT microcontrollers can execute real computer vision rather than toy MNIST demos.",
+          "Teaches the core TinyML mantra: never design a model without co-designing its memory scheduler."
+        ]
+      }
     },
     {
       "id": "deepfreeze-non-volatile-memory",
@@ -1041,7 +2227,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Eliminate standby leakage power in battery-operated edge AI sensors that spend most of their lifetime idle.",
+          "Enable microsecond-scale instant wake-up and inference retention without keeping volatile SRAM powered."
+        ],
+        "keyOutcomes": [
+          "Extends operational battery life of remote wildlife cameras and industrial vibration sensors from weeks to over 5 years.",
+          "Allows microprocessors to power down completely between triggers while preserving full neural state."
+        ],
+        "futureScope": [
+          "Scaling non-volatile MRAM/ReRAM weight-in-memory macros to support compact transformer keyword and vision models.",
+          "Designing energy-harvesting intermittent-compute edge nodes that survive unpredictable solar/RF power dropouts."
+        ],
+        "importantConcepts": [
+          "Magnetic RAM (MRAM) State Retention: Replaces leaky volatile SRAM cells with fast, byte-addressable non-volatile magnetic memory.",
+          "Zero-Leakage Power Gating: Cuts standby current near zero between sensor events without losing intermediate state.",
+          "Instantaneous Microsecond Wake-Up: Avoids slow flash-to-RAM boot sequences upon physical trigger detection."
+        ],
+        "architectureDiagram": "[Sensor Sleep Mode: Zero-Leakage Power Off]\n           │\n           ▼ (Event Trigger -> µs Wake-Up)\n[Non-Volatile MRAM Retained Neural State]\n           │\n           ▼\n[Instant On-Device AI Inspection]\n           │\n           ▼\n[Power Down Again (5+ Year Battery)]",
+        "whyReadAndLearn": [
+          "Highlights that in ultra-low-duty-cycle IoT sensors, static standby leakage—not active inference—drains batteries.",
+          "Crucial introduction to non-volatile memory computing (MRAM/ReRAM) shaping 2027–2030 edge silicon."
+        ]
+      }
     },
     {
       "id": "mobilenet-v3-edge-optimization",
@@ -1064,7 +2274,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Design maximally fast, accurate mobile computer vision backbones tuned directly to smartphone CPU latency.",
+          "Replace expensive transcendental activation math with integer-friendly non-linearities."
+        ],
+        "keyOutcomes": [
+          "Reduces mobile classification latency by 20% while improving accuracy over prior lightweight vision architectures.",
+          "Became one of the most widely deployed foundational vision backbones across thousands of mobile apps."
+        ],
+        "futureScope": [
+          "Blending MobileNetV3 inverted residual blocks with lightweight linear attention for mobile NPU video analytics.",
+          "Applying automated hardware-aware pruning across multi-camera wearable smart glasses."
+        ],
+        "importantConcepts": [
+          "Platform-Aware NAS + NetAdapt: Combines global block search with local per-layer channel tuning measured on real phones.",
+          "Hard-Swish & Hard-Sigmoid: Piecewise-linear approximations eliminating costly exponential sigmoid computations on mobile CPUs.",
+          "Redesigned Expensive Head/Tail Layers: Trims redundant high-channel bottleneck projections without hurting accuracy."
+        ],
+        "architectureDiagram": "[Mobile Camera Frame]\n           │\n           ▼\n[NAS + NetAdapt Inverted Residuals]\n           │\n           ▼ (Hard-Swish / Hard-Sigmoid)\n[Streamlined Low-Latency Head]\n           │\n           ▼\n[20% Faster Mobile CPU Vision]",
+        "whyReadAndLearn": [
+          "Classic blueprint demonstrating how tiny activation tweaks (Hard-Swish) and real-device latency feedback transform mobile efficiency.",
+          "Essential foundation for understanding nearly every modern mobile vision and edge detector backbone."
+        ]
+      }
     },
     {
       "id": "micronet-efficient-vision",
@@ -1087,7 +2321,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Push visual object recognition below 12 MFLOPs for sub-milliwatt edge camera sensors and solar IoT nodes.",
+          "Preserve expressive non-linearity when network channels and FLOPs are stripped to extreme minimums."
+        ],
+        "keyOutcomes": [
+          "Achieves 59.4% top-1 ImageNet accuracy using only 12 MFLOPs of computation.",
+          "Enables practical visual recognition on ultra-low-power solar-powered and micro-sensor hardware."
+        ],
+        "futureScope": [
+          "Compiling micro-factorized convolutions and dynamic shift activations onto sub-100KB microcontroller DSPs.",
+          "Extending <12 MFLOPs vision encoders to ultra-low-power wildlife and environmental monitoring."
+        ],
+        "importantConcepts": [
+          "Micro-Factorized Convolutions: Decomposes pointwise and depthwise convolutions into ultra-low-rank spatial/channel groups.",
+          "Dynamic Shift-Max Activations: Fuses channel-shifted inputs via dynamic linear weights to boost non-linear capacity cheaply.",
+          "Extreme Sub-15-MFLOPs Design: Balances node connectivity against severe compute starvation."
+        ],
+        "architectureDiagram": "[Sub-Milliwatt Edge Camera Input]\n           │\n           ▼\n[Micro-Factorized Conv Blocks]\n           │\n           ▼\n[Dynamic Shift-Max Non-Linearity]\n           │\n           ▼\n[59.4% ImageNet at 12 MFLOPs]",
+        "whyReadAndLearn": [
+          "Shows what breaks when FLOPs drop by 20x below standard mobile nets—and how Dynamic Shift-Max restores expressivity.",
+          "Important reference for solar, wearable, and extreme-power-budget visual sensing."
+        ]
+      }
     },
     {
       "id": "edgevit-lightweight-vision",
@@ -1110,7 +2368,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Overcome the quadratic self-attention latency bottleneck of Vision Transformers on mobile GPUs and NPUs.",
+          "Enable real-time 30 FPS Vision Transformer inference on consumer smartphones."
+        ],
+        "keyOutcomes": [
+          "Matches pure Vision Transformer accuracy while running 2x faster on iPhone and Android hardware.",
+          "Sustains mobile vision transformer execution at interactive 30 frames-per-second rates."
+        ],
+        "futureScope": [
+          "Lowering Local-Global-Local blocks into INT8 mobile NPU pipelines for real-time AR/VR semantic segmentation.",
+          "Combining sparse global token aggregation with temporal frame caching for mobile video streams."
+        ],
+        "importantConcepts": [
+          "Local-Global-Local (LGL) Bottleneck: Alternates fast local depthwise convolutions with sparse sub-sampled global self-attention.",
+          "Representative Token Aggregation: Pools spatial windows into compact delegate tokens before computing global attention.",
+          "Hybrid CNN–ViT Efficiency: Retains convolutional inductive bias while capturing long-range global context cheaply."
+        ],
+        "architectureDiagram": "[High-Res Mobile Image Tokens]\n           │\n           ▼\n[Local Depthwise Conv Aggregation]\n           │\n           ▼ (Downsample Delegate Tokens)\n[Sparse Global Self-Attention]\n           │\n           ▼\n[Local Upsample Dispatch (2x Faster ViT)]",
+        "whyReadAndLearn": [
+          "Demonstrates the canonical LGL design pattern used to tame quadratic attention cost in mobile vision transformers.",
+          "Practical guide for porting transformer-grade scene understanding onto smartphone GPUs."
+        ]
+      }
     },
     {
       "id": "sparse-ml-neural-magic",
@@ -1133,7 +2415,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Deliver GPU-class deep learning inference speeds on commodity Intel/AMD CPUs without specialized accelerators.",
+          "Turn high weight and activation sparsity into genuine CPU cache speedups."
+        ],
+        "keyOutcomes": [
+          "Delivers 6x higher CPU inference throughput than ONNX Runtime on commodity server and edge CPUs.",
+          "Enables low-cost enterprise model serving by skipping ~80% of pruned weights inside CPU caches."
+        ],
+        "futureScope": [
+          "Combining 4-block structured pruning with 4-bit integer quantization for compact edge workstation LLM serving.",
+          "Extending cache-resident sparse execution graphs to modern ARM server and edge-gateway processors."
+        ],
+        "importantConcepts": [
+          "4-Block Structured Sparsity: Prunes weights in contiguous 4-element blocks aligned with CPU SIMD vector widths.",
+          "Dual Weight + Activation Sparsity: Skips zero computations on both sides inside tight L1/L2 CPU caches.",
+          "Depth-First Cache-Resident Scheduling: Executes consecutive sparse operators while intermediate tensors stay in L2 cache."
+        ],
+        "architectureDiagram": "[80% Pruned 4-Block Sparse Model]\n           │\n           ▼\n[Depth-First Sparse Graph Compiler]\n           │\n           ▼\n[Zero-Skip SIMD Inside L1/L2 CPU Cache]\n           │\n           ▼\n[6x Faster Than ONNX Runtime on CPU]",
+        "whyReadAndLearn": [
+          "Proves commodity CPUs can rival GPUs when pruning granularity is aligned carefully with SIMD vector lanes and L1/L2 cache sizes.",
+          "Valuable alternative to GPU-heavy deployments for cost-sensitive edge servers and enterprise gateways."
+        ]
+      }
     },
     {
       "id": "mobilevit-hybrid-vision",
@@ -1156,7 +2462,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Unify the spatial efficiency of convolutions with the global representation power of transformers for mobile cameras.",
+          "Achieve superior vision accuracy around ~3M parameters with minimal smartphone battery consumption."
+        ],
+        "keyOutcomes": [
+          "Outperforms MobileNetV3 and DeiT on image classification and segmentation benchmarks.",
+          "Adopted directly into production mobile frameworks for low-power scene recognition."
+        ],
+        "futureScope": [
+          "Replacing quadratic attention inside MobileViT blocks with separable linear attention for high-res 4K camera frames.",
+          "Distilling hybrid CNN-ViT backbones into ultra-fast edge multimodal encoders."
+        ],
+        "importantConcepts": [
+          "MobileViT Hybrid Block: Unfolds local feature maps into patches, applies compact global transformer layers, and folds back without losing spatial order.",
+          "Implicit Spatial Inductive Bias: Eliminates positional-embedding brittleness across varying image resolutions.",
+          "Convolutional Global Processing: Treats global self-attention seamlessly inside standard mobile CNN pipelines."
+        ],
+        "architectureDiagram": "[Local Convolutional Feature Map]\n           │\n           ▼ (Unfold Patches Preserving Order)\n[Compact Global Transformer Layers]\n           │\n           ▼ (Fold + Residual Fusion)\n[Multi-Scale Mobile Vision Output]",
+        "whyReadAndLearn": [
+          "Landmark architecture showing how unfolding and folding feature maps bridges CNNs and Vision Transformers cleanly.",
+          "Foundational building block in mobile computer vision for classification, detection, and semantic segmentation."
+        ]
+      }
     },
     {
       "id": "edgeml-embedded-algorithms",
@@ -1179,7 +2509,31 @@
       ],
       "signals": [
         "top-researchers"
-      ]
+      ],
+      "groupedSummary": {
+        "coreObjective": [
+          "Enable accurate machine learning inference on ultra-tiny IoT chips with only 2KB to 16KB of RAM.",
+          "Replace heavy deep neural networks with compact non-linear tree and nearest-neighbor algorithms."
+        ],
+        "keyOutcomes": [
+          "Delivers 90%+ accuracy on gesture recognition and audio anomaly detection within 2KB–16KB RAM.",
+          "Runs on microcontrollers drawing under 1 milliwatt of power, suitable for RFID tags and implantable sensors."
+        ],
+        "futureScope": [
+          "Combining Bonsai/ProtoNN ultra-tiny triggers as always-on wake classifiers gating larger downstream MCU models.",
+          "Compiling quantized tree/prototype models directly onto sub-milliwatt analog/digital mixed-signal sensor ASICs."
+        ],
+        "importantConcepts": [
+          "Bonsai Sparse Shallow Trees: Learns non-linear decision trees over low-dimensional learned projections fitting in ~2KB RAM.",
+          "ProtoNN Compressed k-NN: Compresses training data into a handful of quantized prototypes and sparse projection matrices.",
+          "Integer Fixed-Point Execution: Runs completely without floating-point hardware units or external memory."
+        ],
+        "architectureDiagram": "[Kilobyte-Scale Sensor Stream (2–16KB)]\n           │\n           ▼\n[Low-Dim Quantized Sparse Projection]\n           │\n           ├──► [Bonsai Shallow Decision Tree]\n           └──► [ProtoNN Prototype Distance]\n           │\n           ▼\n[>90% Accuracy Under 1 Milliwatt]",
+        "whyReadAndLearn": [
+          "Reminds engineers that not every edge problem needs a transformer—2KB Bonsai trees beat deep nets on sub-milliwatt sensors.",
+          "Essential toolkit for extreme TinyML regimes like smart implants, wearables, and battery-free RFID sensing."
+        ]
+      }
     }
   ]
 }

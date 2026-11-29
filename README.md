@@ -15,7 +15,8 @@ A minimalist knowledge portal tracking advancements in Artificial Intelligence, 
 5. **AI Security, Safety & Trustworthy Systems:** Prompt-injection defenses, mechanistic interpretability, multi-agent oversight, and confidential GPU inference.
 6. **AI for Science, Bio & Formal Math:** Biomolecular structure & protein design, neural Earth-system weather forecasting, materials discovery, and Lean 4 formal theorem proving.
 7. **Popular Open-Source Repos & ML Tools (10-Year Index):** Actively maintained GitHub frameworks, LLM serving engines, GPU kernels, RL post-training, vector/RAG infra, robotics simulators, and MLOps (2016–2026).
-8. **Top ML & EdgeAI Use Cases:** Active production deployments across industry sectors and ML/EdgeAI areas (with obsolete/expired patterns excluded).
+8. **Top AI, ML & EdgeAI Use Cases:** Active & future-demand deployments spanning general ML, enterprise AI, EdgeAI, industry future focus, and cited company whitepapers/engineering articles.
+9. **Most Demanding Skills for Jobs & High-Investment Sectors:** Credible-source-backed skill guide across corporate, tech infra, startups, interdisciplinary sectors, university labs, and research institutions (What, Why, How, Q&A, and Learning Roadmaps).
 
 ---
 
@@ -58,7 +59,7 @@ This verification also runs automatically as a CI quality gate in GitHub Actions
 
 This repository utilizes a modular data architecture:
 * Static viewer shell (`index.html`, `css/style.css`, `js/app.js`)
-* Segmented data collections (`data/ai.json`, `data/edge.json`, `data/transport.json`, `data/enterprise.json`, `data/security.json`, `data/science.json`, `data/repos.json`, `data/usecases.json`)
+* Segmented data collections (`data/ai.json`, `data/edge.json`, `data/transport.json`, `data/enterprise.json`, `data/security.json`, `data/science.json`, `data/repos.json`, `data/usecases.json`, `data/skills.json`)
 * Master execution context and update protocol: refer to [GEMINI.md](GEMINI.md)
 * Complete on-demand site update runbook: refer to [UPDATE.md](UPDATE.md)
 * Mention `/updatesite` in chat while operating in this repository to trigger on-demand updates.

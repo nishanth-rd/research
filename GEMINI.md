@@ -24,7 +24,8 @@ The application separates the static user interface from content data to optimiz
 * `data/security.json` - AI security, prompt-injection defense, interpretability, and confidential compute.
 * `data/science.json` - AI for science, structural biology, weather, materials, and Lean 4 formal math.
 * `data/repos.json` - 10-year index of actively maintained open-source repositories & ML tools.
-* `data/usecases.json` - Active ML & EdgeAI industry use cases by sector and area.
+* `data/usecases.json` - Active & future-demand AI, ML & EdgeAI use cases by sector, focus pill, and industry citations.
+* `data/skills.json` - Most demanding skills for corporate, startup, tech, interdisciplinary, and research careers (credible sources only).
 * `.github/workflows/deploy.yml` - Automated GitHub Pages deployment pipeline with CI test gate.
 
 ---

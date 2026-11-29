@@ -4,8 +4,10 @@ const cache = {};
 let currentSearch = '';
 let selectedYear = 'all';
 let selectedSignal = 'all';
+let selectedUsecaseFocus = 'all';
 let selectedCategory = 'all';
 let selectedArea = 'all';
+const collapsedSections = {};
 
 // DOM Elements
 const contentContainer = document.getElementById('content-container');
@@ -13,14 +15,16 @@ const tabButtons = document.querySelectorAll('.tab-tile');
 const searchInput = document.getElementById('search-input');
 const yearFilterBar = document.getElementById('year-filter-bar');
 const signalFilterBar = document.getElementById('signal-filter-bar');
+const usecaseFocusBar = document.getElementById('usecase-focus-bar');
 const categoryFilterBar = document.getElementById('category-filter-bar');
 const areaFilterBar = document.getElementById('area-filter-bar');
 const modalOverlay = document.getElementById('modal-overlay');
+const modalBox = document.getElementById('modal-box');
 const modalCloseBtn = document.getElementById('modal-close-btn');
 const modalTitle = document.getElementById('modal-title');
 const modalMeta = document.getElementById('modal-meta');
 const modalWarningBox = document.getElementById('modal-warning-box');
-const modalPointsList = document.getElementById('modal-points-list');
+const modalBody = document.getElementById('modal-body');
 const modalPaperLink = document.getElementById('modal-paper-link');
 
 // Tab Configuration Mapping
@@ -32,7 +36,8 @@ const TABS = {
   security: { file: './data/security.json' },
   science: { file: './data/science.json' },
   repos: { file: './data/repos.json' },
-  usecases: { file: './data/usecases.json' }
+  usecases: { file: './data/usecases.json' },
+  skills: { file: './data/skills.json' }
 };
 
 // Cross-Tab Signal Filter Definitions
@@ -62,6 +67,7 @@ function setupEventListeners() {
       currentTab = tabId;
       currentSearch = '';
       selectedSignal = 'all';
+      selectedUsecaseFocus = 'all';
       selectedCategory = 'all';
       selectedArea = 'all';
       if (searchInput) searchInput.value = '';
@@ -101,7 +107,8 @@ function getTabItems(data) {
   return (data.papers || [])
     .concat(data.paradigms || [])
     .concat(data.repos || [])
-    .concat(data.usecases || []);
+    .concat(data.usecases || [])
+    .concat(data.skills || []);
 }
 
 function matchesSearch(item) {
@@ -114,16 +121,35 @@ function matchesSearch(item) {
   const matchArea = (item.areaLabel || '').toLowerCase().includes(currentSearch);
   const matchDeploy = (item.deploymentMode || '').toLowerCase().includes(currentSearch);
   const matchYear = String(item.year || '').includes(currentSearch);
-  return matchTitle || matchTeaser || matchTags || matchAuthors || matchSlug || matchArea || matchDeploy || matchYear;
+  const matchSources = Array.isArray(item.credibleSources)
+    && item.credibleSources.some(s => (s.name || '').toLowerCase().includes(currentSearch));
+  const matchCitations = Array.isArray(item.citations)
+    && item.citations.some(c =>
+      (c.source || '').toLowerCase().includes(currentSearch)
+      || (c.title || '').toLowerCase().includes(currentSearch)
+    );
+  return (
+    matchTitle || matchTeaser || matchTags || matchAuthors
+    || matchSlug || matchArea || matchDeploy || matchYear
+    || matchSources || matchCitations
+  );
 }
 
 function matchesSignal(item, signalId = selectedSignal) {
   if (signalId === 'all') return true;
+  if (currentTab === 'skills') {
+    return Array.isArray(item.skillFocuses) && item.skillFocuses.includes(signalId);
+  }
   return Array.isArray(item.signals) && item.signals.includes(signalId);
 }
 
+function matchesUsecaseFocus(item, focusId = selectedUsecaseFocus) {
+  if (currentTab !== 'usecases' || focusId === 'all') return true;
+  return Array.isArray(item.usecaseTypes) && item.usecaseTypes.includes(focusId);
+}
+
 function matchesYear(item) {
-  if (selectedYear === 'all') return true;
+  if (currentTab === 'skills' || selectedYear === 'all') return true;
   return String(item.year) === selectedYear;
 }
 
@@ -139,6 +165,7 @@ function matchesArea(item, areaId = selectedArea) {
 
 function refreshFilterBars() {
   renderSignalPills();
+  renderUsecaseFocusPills();
   renderCategoryPills();
   renderAreaPills();
 }
@@ -155,9 +182,10 @@ async function loadTab(tabId) {
       cache[tabId] = await response.json();
     }
     const items = getTabItems(cache[tabId]);
-    const availableYears = [...new Set(items.map(p => p.year))].sort((a, b) => b - a);
-    // Default to All Years on Repos and Use Cases tabs, or latest year on research tabs
-    selectedYear = (tabId === 'repos' || tabId === 'usecases')
+    const availableYears = [...new Set(items.map(p => p.year).filter(Boolean))].sort((a, b) => b - a);
+
+    // Default to All Years on Repos, Use Cases, and Skills tabs, or latest year on research tabs
+    selectedYear = (tabId === 'repos' || tabId === 'usecases' || tabId === 'skills')
       ? 'all'
       : (availableYears.length > 0 ? String(availableYears[0]) : 'all');
 
@@ -175,14 +203,21 @@ async function loadTab(tabId) {
   }
 }
 
-// Render Year Navigation Filter Bar
+// Render Year Navigation Filter Bar (Hidden on Skills tab)
 function renderYearPills() {
   if (!yearFilterBar) return;
+  if (currentTab === 'skills') {
+    yearFilterBar.style.display = 'none';
+    yearFilterBar.innerHTML = '';
+    return;
+  }
+
   const data = cache[currentTab];
   if (!data) return;
 
+  yearFilterBar.style.display = 'flex';
   const items = getTabItems(data);
-  const availableYears = [...new Set(items.map(p => p.year))].sort((a, b) => b - a);
+  const availableYears = [...new Set(items.map(p => p.year).filter(Boolean))].sort((a, b) => b - a);
 
   let pillsHtml = `
     <button class="year-pill ${selectedYear === 'all' ? 'active' : ''}" data-year="all" type="button">
@@ -212,35 +247,52 @@ function renderYearPills() {
   });
 }
 
-// Render Cross-Tab Signal Filter Bar
+// Render Cross-Tab Signal or Skills Demand Filter Bar
 function renderSignalPills() {
   if (!signalFilterBar) return;
   const data = cache[currentTab];
   if (!data) return;
 
   const baseItems = getTabItems(data).filter(item =>
-    matchesYear(item) && matchesCategory(item) && matchesArea(item) && matchesSearch(item)
+    matchesYear(item) && matchesUsecaseFocus(item) && matchesCategory(item) && matchesArea(item) && matchesSearch(item)
   );
 
-  let html = '<span class="filter-bar-label">Focus:</span>';
-  SIGNAL_FILTERS.forEach(sig => {
-    const count = sig.id === 'all'
-      ? baseItems.length
-      : baseItems.filter(item => matchesSignal(item, sig.id)).length;
-    html += `
-      <button class="signal-pill ${selectedSignal === sig.id ? 'active' : ''}" data-signal="${sig.id}" type="button">
-        ${escapeHtml(sig.label)} (${count})
+  if (currentTab === 'skills' && Array.isArray(data.skillFocuses)) {
+    let html = `<span class="filter-bar-label">Demand:</span>
+      <button class="signal-pill ${selectedSignal === 'all' ? 'active' : ''}" data-signal="all" type="button">
+        All Skills (${baseItems.length})
       </button>
     `;
-  });
-
-  signalFilterBar.innerHTML = html;
+    data.skillFocuses.forEach(focus => {
+      const count = baseItems.filter(item => matchesSignal(item, focus.id)).length;
+      html += `
+        <button class="signal-pill ${selectedSignal === focus.id ? 'active' : ''}" data-signal="${escapeHtml(focus.id)}" type="button">
+          ${escapeHtml(focus.label)} (${count})
+        </button>
+      `;
+    });
+    signalFilterBar.innerHTML = html;
+  } else {
+    let html = '<span class="filter-bar-label">Focus:</span>';
+    SIGNAL_FILTERS.forEach(sig => {
+      const count = sig.id === 'all'
+        ? baseItems.length
+        : baseItems.filter(item => matchesSignal(item, sig.id)).length;
+      html += `
+        <button class="signal-pill ${selectedSignal === sig.id ? 'active' : ''}" data-signal="${sig.id}" type="button">
+          ${escapeHtml(sig.label)} (${count})
+        </button>
+      `;
+    });
+    signalFilterBar.innerHTML = html;
+  }
 
   signalFilterBar.querySelectorAll('.signal-pill').forEach(pill => {
     pill.addEventListener('click', () => {
       selectedSignal = pill.getAttribute('data-signal');
       signalFilterBar.querySelectorAll('.signal-pill').forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
+      renderUsecaseFocusPills();
       renderCategoryPills();
       renderAreaPills();
       renderCurrentTab();
@@ -248,11 +300,60 @@ function renderSignalPills() {
   });
 }
 
-// Render Category / Industry Sector Filter Bar (Repos & Use Cases Tabs)
+// Render Use Case Focus Filter Bar (Use Cases Tab Only)
+function renderUsecaseFocusPills() {
+  if (!usecaseFocusBar) return;
+  const data = cache[currentTab];
+  if (!data || currentTab !== 'usecases' || !Array.isArray(data.usecaseFocuses)) {
+    usecaseFocusBar.style.display = 'none';
+    usecaseFocusBar.innerHTML = '';
+    return;
+  }
+
+  usecaseFocusBar.style.display = 'flex';
+  const baseItems = getTabItems(data).filter(item =>
+    matchesYear(item) && matchesSignal(item) && matchesCategory(item) && matchesArea(item) && matchesSearch(item)
+  );
+
+  let html = `<span class="filter-bar-label">Use Case Type:</span>
+    <button class="category-pill ${selectedUsecaseFocus === 'all' ? 'active' : ''}" data-usecase-focus="all" type="button">
+      All Use Cases (${baseItems.length})
+    </button>
+  `;
+
+  data.usecaseFocuses.forEach(focus => {
+    const count = baseItems.filter(item => matchesUsecaseFocus(item, focus.id)).length;
+    html += `
+      <button class="category-pill ${selectedUsecaseFocus === focus.id ? 'active' : ''}" data-usecase-focus="${escapeHtml(focus.id)}" type="button">
+        ${escapeHtml(focus.title)} (${count})
+      </button>
+    `;
+  });
+
+  usecaseFocusBar.innerHTML = html;
+
+  usecaseFocusBar.querySelectorAll('.category-pill[data-usecase-focus]').forEach(pill => {
+    pill.addEventListener('click', () => {
+      selectedUsecaseFocus = pill.getAttribute('data-usecase-focus');
+      usecaseFocusBar.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      renderSignalPills();
+      renderCategoryPills();
+      renderAreaPills();
+      renderCurrentTab();
+    });
+  });
+}
+
+// Render Category / Industry Sector / Skill Arena Filter Bar
 function renderCategoryPills() {
   if (!categoryFilterBar) return;
   const data = cache[currentTab];
-  if (!data || (currentTab !== 'repos' && currentTab !== 'usecases') || !Array.isArray(data.categories)) {
+  if (
+    !data
+    || (currentTab !== 'repos' && currentTab !== 'usecases' && currentTab !== 'skills')
+    || !Array.isArray(data.categories)
+  ) {
     categoryFilterBar.style.display = 'none';
     categoryFilterBar.innerHTML = '';
     return;
@@ -260,11 +361,18 @@ function renderCategoryPills() {
 
   categoryFilterBar.style.display = 'flex';
   const baseItems = getTabItems(data).filter(item =>
-    matchesYear(item) && matchesSignal(item) && matchesArea(item) && matchesSearch(item)
+    matchesYear(item) && matchesSignal(item) && matchesUsecaseFocus(item) && matchesArea(item) && matchesSearch(item)
   );
 
-  const label = currentTab === 'usecases' ? 'Sector:' : 'Group:';
-  const allLabel = currentTab === 'usecases' ? 'All Sectors' : 'All Categories';
+  let label = 'Group:';
+  let allLabel = 'All Categories';
+  if (currentTab === 'usecases') {
+    label = 'Sector:';
+    allLabel = 'All Sectors';
+  } else if (currentTab === 'skills') {
+    label = 'Arena:';
+    allLabel = 'All Arenas';
+  }
 
   let html = `<span class="filter-bar-label">${label}</span>
     <button class="category-pill ${selectedCategory === 'all' ? 'active' : ''}" data-category="all" type="button">
@@ -289,6 +397,7 @@ function renderCategoryPills() {
       categoryFilterBar.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
       renderSignalPills();
+      renderUsecaseFocusPills();
       renderAreaPills();
       renderCurrentTab();
     });
@@ -307,7 +416,7 @@ function renderAreaPills() {
 
   areaFilterBar.style.display = 'flex';
   const baseItems = getTabItems(data).filter(item =>
-    matchesYear(item) && matchesSignal(item) && matchesCategory(item) && matchesSearch(item)
+    matchesYear(item) && matchesSignal(item) && matchesUsecaseFocus(item) && matchesCategory(item) && matchesSearch(item)
   );
 
   let html = `<span class="filter-bar-label">Area:</span>
@@ -333,10 +442,65 @@ function renderAreaPills() {
       areaFilterBar.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
       renderSignalPills();
+      renderUsecaseFocusPills();
       renderCategoryPills();
       renderCurrentTab();
     });
   });
+}
+
+// Collapse / Expand Helpers
+function getSectionStorageKey(sectionId) {
+  return `${currentTab}::${sectionId}`;
+}
+
+function isSectionCollapsed(sectionId, groupIndex) {
+  if (currentSearch !== '') return false;
+  const key = getSectionStorageKey(sectionId);
+  if (Object.prototype.hasOwnProperty.call(collapsedSections, key)) {
+    return collapsedSections[key];
+  }
+  // Keep first 3 groups expanded, later groups collapsed by default
+  return groupIndex >= 3;
+}
+
+function renderSectionToolbar(sectionIds) {
+  if (!sectionIds || sectionIds.length < 2) return '';
+  return `
+    <div class="section-toolbar">
+      <span class="section-toolbar-info">
+        Showing ${sectionIds.length} topic groups (first 3 expanded by default)
+      </span>
+      <div class="section-toolbar-actions">
+        <button class="toolbar-btn" type="button" data-toolbar-action="expand-all">Expand All</button>
+        <button class="toolbar-btn" type="button" data-toolbar-action="collapse-all">Collapse All</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderCollapsibleSection({ sectionId, title, count, subtitleHtml = '', bodyHtml, groupIndex }) {
+  const collapsed = isSectionCollapsed(sectionId, groupIndex);
+  const countHtml = count !== null && count !== undefined
+    ? `<span class="year-count-badge">${count}</span>`
+    : '';
+  const btnText = collapsed ? '▸ Expand' : '▾ Collapse';
+
+  return `
+    <section class="year-section" id="sec-${escapeHtml(sectionId)}">
+      <h3 class="year-heading year-heading--collapsible" data-section-toggle="${escapeHtml(sectionId)}" aria-expanded="${!collapsed}">
+        <span>${escapeHtml(title)}</span>
+        ${countHtml}
+        <button class="section-collapse-btn" type="button" aria-label="Toggle ${escapeHtml(title)}">
+          ${btnText}
+        </button>
+      </h3>
+      <div class="section-body ${collapsed ? 'collapsed' : ''}" data-section-body="${escapeHtml(sectionId)}">
+        ${subtitleHtml}
+        ${bodyHtml}
+      </div>
+    </section>
+  `;
 }
 
 // Render Current Tab Based on Type
@@ -350,26 +514,56 @@ function renderCurrentTab() {
     renderReposTab(data);
   } else if (currentTab === 'usecases') {
     renderUseCasesTab(data);
+  } else if (currentTab === 'skills') {
+    renderSkillsTab(data);
   } else {
     renderStandardResearchTab(data);
   }
 }
 
-// Render Standard Tabs (AI, Edge, Transport)
+// Render Hero Cards (Macro Trends + Most Happening & Industry-Seek Concepts)
+function renderHeroCards(data, latestYearStr = '') {
+  const showByFilter =
+    selectedSignal === 'all'
+    && selectedUsecaseFocus === 'all'
+    && selectedCategory === 'all'
+    && selectedArea === 'all'
+    && (
+      currentTab === 'repos'
+      || currentTab === 'usecases'
+      || currentTab === 'skills'
+      || selectedYear === 'all'
+      || selectedYear === latestYearStr
+    );
+
+  if (!showByFilter && !currentSearch) return '';
+
+  const cards = [];
+  if (
+    data.macroTrends
+    && (!currentSearch || `${data.macroTrends.title} ${data.macroTrends.teaser || ''} macro trends capital investment`.toLowerCase().includes(currentSearch))
+  ) {
+    cards.push(renderMacroTrendsCard(data.macroTrends));
+  }
+
+  if (
+    data.spotlightConcepts
+    && (!currentSearch || `${data.spotlightConcepts.title} ${data.spotlightConcepts.teaser || ''} happening concepts learn grow`.toLowerCase().includes(currentSearch))
+  ) {
+    cards.push(renderSpotlightConceptsCard(data.spotlightConcepts));
+  }
+
+  if (cards.length === 0) return '';
+  return `<div class="hero-cards-grid">${cards.join('')}</div>`;
+}
+
+// Render Standard Tabs (AI, Edge, Transport, Security, Science)
 function renderStandardResearchTab(data) {
-  let html = '';
   const items = getTabItems(data);
   const availableYears = [...new Set(items.map(p => p.year))].sort((a, b) => b - a);
   const latestYearStr = availableYears.length > 0 ? String(availableYears[0]) : '';
 
-  if (
-    data.macroTrends &&
-    (selectedYear === 'all' || selectedYear === latestYearStr) &&
-    selectedSignal === 'all' &&
-    (!currentSearch || 'macro trends industry capital investment'.includes(currentSearch))
-  ) {
-    html += renderMacroTrendsCard(data.macroTrends);
-  }
+  let html = renderHeroCards(data, latestYearStr);
 
   const filteredPapers = (data.papers || []).filter(p =>
     matchesYear(p) && matchesSignal(p) && matchesSearch(p)
@@ -378,55 +572,55 @@ function renderStandardResearchTab(data) {
   if (filteredPapers.length === 0) {
     html += '<div style="text-align:center; padding: 3rem 1rem; color: #64748b;">No research articles match your active filters or search query.</div>';
     contentContainer.innerHTML = html;
-    attachCardListeners(data);
+    attachCardListeners(data, []);
     return;
   }
 
   const years = [...new Set(filteredPapers.map(p => p.year))].sort((a, b) => b - a);
+  const sectionIds = years.map(y => `year-${y}`);
+  html += renderSectionToolbar(sectionIds);
 
-  years.forEach(year => {
+  years.forEach((year, idx) => {
     const yearPapers = filteredPapers.filter(p => p.year === year);
-    html += `
-      <section class="year-section" id="year-${year}">
-        <h3 class="year-heading">
-          <span>${year} Research Milestones</span>
-          <span class="year-count-badge">${yearPapers.length}</span>
-        </h3>
-        <div class="articles-stack">
-          ${yearPapers.map(paper => renderArticleTile(paper)).join('')}
-        </div>
-      </section>
-    `;
+    html += renderCollapsibleSection({
+      sectionId: `year-${year}`,
+      title: `${year} Research Milestones`,
+      count: yearPapers.length,
+      bodyHtml: `<div class="articles-stack">${yearPapers.map(paper => renderArticleTile(paper)).join('')}</div>`,
+      groupIndex: idx
+    });
   });
 
   contentContainer.innerHTML = html;
-  attachCardListeners(data);
+  attachCardListeners(data, sectionIds);
 }
 
-// Render Special Tab 4 (AI-Driven Engineering & Applied R&D)
+// Render Enterprise Tab (AI-Driven Engineering & Applied R&D)
 function renderEnterpriseTab(data) {
-  let html = '';
   const items = getTabItems(data);
   const availableYears = [...new Set(items.map(p => p.year))].sort((a, b) => b - a);
   const latestYearStr = availableYears.length > 0 ? String(availableYears[0]) : '';
 
-  if (
-    data.macroTrends &&
-    (selectedYear === 'all' || selectedYear === latestYearStr) &&
-    selectedSignal === 'all' &&
-    (!currentSearch || 'macro trends industry enterprise r&d'.includes(currentSearch))
-  ) {
-    html += renderMacroTrendsCard(data.macroTrends);
-  }
+  let html = renderHeroCards(data, latestYearStr);
+
+  const sections = [];
+  let groupIndex = 0;
 
   if (data.pipelineDiagram && (selectedYear === 'all' || selectedYear === latestYearStr) && selectedSignal === 'all' && !currentSearch) {
-    html += `
-      <div class="diagram-container">
-        <div class="diagram-title">${escapeHtml(data.pipelineDiagram.title)}</div>
-        <div class="diagram-desc">${escapeHtml(data.pipelineDiagram.description)}</div>
-        <pre class="diagram-pre">${escapeHtml(data.pipelineDiagram.textualFlow)}</pre>
-      </div>
-    `;
+    const id = 'enterprise-pipeline';
+    sections.push(id);
+    html += renderCollapsibleSection({
+      sectionId: id,
+      title: data.pipelineDiagram.title,
+      count: null,
+      bodyHtml: `
+        <div class="diagram-container" style="margin-bottom:0;">
+          <div class="diagram-desc">${escapeHtml(data.pipelineDiagram.description)}</div>
+          <pre class="diagram-pre">${escapeHtml(data.pipelineDiagram.textualFlow)}</pre>
+        </div>
+      `,
+      groupIndex: groupIndex++
+    });
   }
 
   const filteredParadigms = (data.paradigms || []).filter(p =>
@@ -435,29 +629,43 @@ function renderEnterpriseTab(data) {
 
   if (filteredParadigms.length > 0) {
     const years = [...new Set(filteredParadigms.map(p => p.year))].sort((a, b) => b - a);
+    const yearIds = years.map(y => `ent-year-${y}`);
+    const extraIds = [];
+    if (data.trendingRoles && (selectedYear === 'all' || selectedYear === latestYearStr) && selectedSignal === 'all' && !currentSearch) extraIds.push('ent-roles');
+    if (data.emergingStandards && (selectedYear === 'all' || selectedYear === latestYearStr) && selectedSignal === 'all' && !currentSearch) extraIds.push('ent-standards');
+
+    const allIds = sections.concat(yearIds, extraIds);
+    // Prepend toolbar right after hero cards when multiple sections exist
+    const toolbarHtml = renderSectionToolbar(allIds);
+    if (toolbarHtml && sections.length === 0) {
+      html += toolbarHtml;
+    }
+
     years.forEach(year => {
       const yearItems = filteredParadigms.filter(p => p.year === year);
-      html += `
-        <section class="year-section">
-          <h3 class="year-heading">
-            <span>${year} Engineering Paradigms & Practices</span>
-            <span class="year-count-badge">${yearItems.length}</span>
-          </h3>
-          <div class="articles-stack">
-            ${yearItems.map(p => renderArticleTile(p)).join('')}
-          </div>
-        </section>
-      `;
+      const id = `ent-year-${year}`;
+      sections.push(id);
+      html += renderCollapsibleSection({
+        sectionId: id,
+        title: `${year} Engineering Paradigms & Practices`,
+        count: yearItems.length,
+        bodyHtml: `<div class="articles-stack">${yearItems.map(p => renderArticleTile(p)).join('')}</div>`,
+        groupIndex: groupIndex++
+      });
     });
   } else {
     html += '<div style="text-align:center; padding: 2.5rem 1rem; color: #64748b;">No engineering paradigms match your active filters or search query.</div>';
   }
 
   if (data.trendingRoles && (selectedYear === 'all' || selectedYear === latestYearStr) && selectedSignal === 'all' && !currentSearch) {
-    html += `
-      <section class="year-section">
-        <h3 class="year-heading">High-Impact Technical Roles in Industry R&D</h3>
-        <div class="roles-grid">
+    const id = 'ent-roles';
+    sections.push(id);
+    html += renderCollapsibleSection({
+      sectionId: id,
+      title: 'High-Impact Technical Roles in Industry R&D',
+      count: data.trendingRoles.length,
+      bodyHtml: `
+        <div class="roles-grid" style="margin-bottom:0;">
           ${data.trendingRoles.map(r => `
             <div class="role-card">
               <div class="role-title">${escapeHtml(r.role)}</div>
@@ -468,15 +676,20 @@ function renderEnterpriseTab(data) {
             </div>
           `).join('')}
         </div>
-      </section>
-    `;
+      `,
+      groupIndex: groupIndex++
+    });
   }
 
   if (data.emergingStandards && (selectedYear === 'all' || selectedYear === latestYearStr) && selectedSignal === 'all' && !currentSearch) {
-    html += `
-      <section class="year-section">
-        <h3 class="year-heading">Emerging Open Standards Shaping the Next Era</h3>
-        <div class="roles-grid">
+    const id = 'ent-standards';
+    sections.push(id);
+    html += renderCollapsibleSection({
+      sectionId: id,
+      title: 'Emerging Open Standards Shaping the Next Era',
+      count: data.emergingStandards.length,
+      bodyHtml: `
+        <div class="roles-grid" style="margin-bottom:0;">
           ${data.emergingStandards.map(s => `
             <div class="role-card">
               <div class="role-title" style="color: var(--accent-blue);">${escapeHtml(s.name)}</div>
@@ -485,26 +698,18 @@ function renderEnterpriseTab(data) {
             </div>
           `).join('')}
         </div>
-      </section>
-    `;
+      `,
+      groupIndex: groupIndex++
+    });
   }
 
   contentContainer.innerHTML = html;
-  attachCardListeners(data);
+  attachCardListeners(data, sections);
 }
 
-// Render Tab 5: Popular Open-Source Repos & ML Tools (Grouped by Category)
+// Render Popular Open-Source Repos & ML Tools (Grouped by Category)
 function renderReposTab(data) {
-  let html = '';
-
-  if (
-    data.macroTrends &&
-    selectedCategory === 'all' &&
-    selectedSignal === 'all' &&
-    (!currentSearch || 'macro trends open source github ecosystem'.includes(currentSearch))
-  ) {
-    html += renderMacroTrendsCard(data.macroTrends);
-  }
+  let html = renderHeroCards(data);
 
   const filteredRepos = (data.repos || []).filter(r =>
     matchesYear(r) && matchesSignal(r) && matchesCategory(r) && matchesSearch(r)
@@ -513,98 +718,160 @@ function renderReposTab(data) {
   if (filteredRepos.length === 0) {
     html += '<div style="text-align:center; padding: 3rem 1rem; color: #64748b;">No open-source repositories or ML tools match your active filters.</div>';
     contentContainer.innerHTML = html;
-    attachCardListeners(data);
+    attachCardListeners(data, []);
     return;
   }
 
   const categories = Array.isArray(data.categories) ? data.categories : [];
-  categories.forEach(cat => {
+  const activeCats = categories.filter(cat => filteredRepos.some(r => r.category === cat.id));
+  const sectionIds = activeCats.map(cat => `cat-${cat.id}`);
+  html += renderSectionToolbar(sectionIds);
+
+  activeCats.forEach((cat, idx) => {
     const catRepos = filteredRepos
       .filter(r => r.category === cat.id)
       .sort((a, b) => (b.year - a.year));
-    if (catRepos.length === 0) return;
 
-    html += `
-      <section class="year-section" id="cat-${escapeHtml(cat.id)}">
-        <h3 class="year-heading">
-          <span>${escapeHtml(cat.title)}</span>
-          <span class="year-count-badge">${catRepos.length}</span>
-        </h3>
-        <p class="repos-category-desc">${escapeHtml(cat.description)}</p>
-        <div class="repos-grid">
-          ${catRepos.map(repo => renderRepoTile(repo)).join('')}
-        </div>
-      </section>
-    `;
+    html += renderCollapsibleSection({
+      sectionId: `cat-${cat.id}`,
+      title: cat.title,
+      count: catRepos.length,
+      subtitleHtml: `<p class="repos-category-desc">${escapeHtml(cat.description)}</p>`,
+      bodyHtml: `<div class="repos-grid">${catRepos.map(repo => renderRepoTile(repo)).join('')}</div>`,
+      groupIndex: idx
+    });
   });
 
   contentContainer.innerHTML = html;
-  attachCardListeners(data);
+  attachCardListeners(data, sectionIds);
 }
 
-// Render Tab 6: Top ML & EdgeAI Use Cases (Grouped by Industry Sector)
+// Render Top AI, ML & EdgeAI Use Cases (Grouped by Industry Sector)
 function renderUseCasesTab(data) {
-  let html = '';
-
-  if (
-    data.macroTrends &&
-    selectedCategory === 'all' &&
-    selectedArea === 'all' &&
-    selectedSignal === 'all' &&
-    (!currentSearch || 'macro trends edgeai ml use cases industry'.includes(currentSearch))
-  ) {
-    html += renderMacroTrendsCard(data.macroTrends);
-  }
+  let html = renderHeroCards(data);
 
   const filteredUseCases = (data.usecases || []).filter(uc =>
-    matchesYear(uc) && matchesSignal(uc) && matchesCategory(uc) && matchesArea(uc) && matchesSearch(uc)
+    matchesYear(uc)
+    && matchesSignal(uc)
+    && matchesUsecaseFocus(uc)
+    && matchesCategory(uc)
+    && matchesArea(uc)
+    && matchesSearch(uc)
   );
 
   if (filteredUseCases.length === 0) {
-    html += '<div style="text-align:center; padding: 3rem 1rem; color: #64748b;">No active ML / EdgeAI use cases match your selected sector, area, or search filters.</div>';
+    html += '<div style="text-align:center; padding: 3rem 1rem; color: #64748b;">No AI / ML / EdgeAI use cases match your selected filters or search query.</div>';
     contentContainer.innerHTML = html;
-    attachCardListeners(data);
+    attachCardListeners(data, []);
     return;
   }
 
   const sectors = Array.isArray(data.categories) ? data.categories : [];
-  sectors.forEach(sector => {
+  const activeSectors = sectors.filter(s => filteredUseCases.some(uc => uc.category === s.id));
+  const sectionIds = activeSectors.map(s => `sector-${s.id}`);
+  html += renderSectionToolbar(sectionIds);
+
+  activeSectors.forEach((sector, idx) => {
     const sectorItems = filteredUseCases
       .filter(uc => uc.category === sector.id)
       .sort((a, b) => Number(b.isRecommended) - Number(a.isRecommended));
-    if (sectorItems.length === 0) return;
 
-    html += `
-      <section class="year-section" id="sector-${escapeHtml(sector.id)}">
-        <h3 class="year-heading">
-          <span>${escapeHtml(sector.title)}</span>
-          <span class="year-count-badge">${sectorItems.length}</span>
-        </h3>
-        <p class="repos-category-desc">${escapeHtml(sector.description)}</p>
-        <div class="repos-grid">
-          ${sectorItems.map(uc => renderUseCaseTile(uc)).join('')}
-        </div>
-      </section>
-    `;
+    html += renderCollapsibleSection({
+      sectionId: `sector-${sector.id}`,
+      title: sector.title,
+      count: sectorItems.length,
+      subtitleHtml: `<p class="repos-category-desc">${escapeHtml(sector.description)}</p>`,
+      bodyHtml: `<div class="repos-grid">${sectorItems.map(uc => renderUseCaseTile(uc)).join('')}</div>`,
+      groupIndex: idx
+    });
   });
 
   contentContainer.innerHTML = html;
-  attachCardListeners(data);
+  attachCardListeners(data, sectionIds);
+}
+
+// Render Most Demanding Skills Tab (Grouped by Sector / Arena)
+function renderSkillsTab(data) {
+  let html = renderHeroCards(data);
+
+  const filteredSkills = (data.skills || []).filter(sk =>
+    matchesSignal(sk) && matchesCategory(sk) && matchesSearch(sk)
+  );
+
+  if (filteredSkills.length === 0) {
+    html += '<div style="text-align:center; padding: 3rem 1rem; color: #64748b;">No demanding skills match your selected arena, demand filter, or search query.</div>';
+    contentContainer.innerHTML = html;
+    attachCardListeners(data, []);
+    return;
+  }
+
+  const arenas = Array.isArray(data.categories) ? data.categories : [];
+  const activeArenas = arenas.filter(a => filteredSkills.some(sk => sk.category === a.id));
+  const sectionIds = activeArenas.map(a => `arena-${a.id}`);
+  html += renderSectionToolbar(sectionIds);
+
+  activeArenas.forEach((arena, idx) => {
+    const arenaSkills = filteredSkills
+      .filter(sk => sk.category === arena.id)
+      .sort((a, b) => Number(b.isRecommended) - Number(a.isRecommended));
+
+    html += renderCollapsibleSection({
+      sectionId: `arena-${arena.id}`,
+      title: arena.title,
+      count: arenaSkills.length,
+      subtitleHtml: `<p class="repos-category-desc">${escapeHtml(arena.description)}</p>`,
+      bodyHtml: `<div class="repos-grid">${arenaSkills.map(sk => renderSkillTile(sk)).join('')}</div>`,
+      groupIndex: idx
+    });
+  });
+
+  contentContainer.innerHTML = html;
+  attachCardListeners(data, sectionIds);
 }
 
 // Render Macro Trends Hero Card
 function renderMacroTrendsCard(trends) {
+  const previewText = trends.teaser
+    || (Array.isArray(trends.groups) && trends.groups[0]?.points?.[0])
+    || (Array.isArray(trends.points) && trends.points[0])
+    || '';
+
   return `
     <div class="macro-trends-card" data-action="macro-trends">
-      <div class="macro-trends-header">
-        <div class="macro-trends-title">
-          <span>⚡</span>
-          <span>${escapeHtml(trends.title)}</span>
+      <div>
+        <div class="macro-trends-header">
+          <div class="macro-trends-title">
+            <span>⚡</span>
+            <span>${escapeHtml(trends.title)}</span>
+          </div>
+          <span class="macro-trends-timeframe">${escapeHtml(trends.timeframe)}</span>
         </div>
-        <span class="macro-trends-timeframe">${escapeHtml(trends.timeframe)}</span>
+        <p class="macro-trends-teaser">${escapeHtml(previewText)}</p>
       </div>
-      <p class="macro-trends-teaser">${escapeHtml(trends.points[0])}</p>
-      <span class="click-hint">Click for full executive investment breakdown &rarr;</span>
+      <span class="click-hint">Open full grouped scroll analysis (3+ pages) &rarr;</span>
+    </div>
+  `;
+}
+
+// Render Most Happening & Industry-Seek Concepts Hero Card
+function renderSpotlightConceptsCard(concepts) {
+  const previewText = concepts.teaser
+    || (Array.isArray(concepts.groups) && concepts.groups[0]?.points?.[0])
+    || '';
+
+  return `
+    <div class="spotlight-concepts-card" data-action="spotlight-concepts">
+      <div>
+        <div class="macro-trends-header">
+          <div class="macro-trends-title">
+            <span>🔥</span>
+            <span>${escapeHtml(concepts.title)}</span>
+          </div>
+          <span class="macro-trends-timeframe">${escapeHtml(concepts.timeframe)}</span>
+        </div>
+        <p class="macro-trends-teaser">${escapeHtml(previewText)}</p>
+      </div>
+      <span class="click-hint">Explore happening concepts to learn & grow (3+ pages) &rarr;</span>
     </div>
   `;
 }
@@ -686,10 +953,14 @@ function renderRepoTile(item) {
   `;
 }
 
-// Render ML / EdgeAI Use Case Tile
+// Render ML / AI / EdgeAI Use Case Tile
 function renderUseCaseTile(item) {
   const badgeHtml = item.isRecommended
     ? `<span class="badge-recommended">★ High Adoption</span>`
+    : '';
+  const citationCount = Array.isArray(item.citations) ? item.citations.length : 0;
+  const citationBadge = citationCount > 0
+    ? `<span class="citation-count-badge">📄 ${citationCount} Industry Ref${citationCount > 1 ? 's' : ''}</span>`
     : '';
 
   return `
@@ -703,6 +974,7 @@ function renderUseCaseTile(item) {
           <span class="area-badge">${escapeHtml(item.areaLabel || item.area)}</span>
           <span class="repo-slug-badge">${escapeHtml(item.deploymentMode)}</span>
           <span class="repo-status-badge">Active • ${escapeHtml(String(item.year))}</span>
+          ${citationBadge}
         </div>
         ${renderSignalBadges(item)}
         <div class="article-authors">${escapeHtml(item.authors || '')}</div>
@@ -720,12 +992,63 @@ function renderUseCaseTile(item) {
   `;
 }
 
-// Attach Event Listeners to Cards & Clickable Tag Pills
-function attachCardListeners(data) {
+// Render Demanding Skill Tile (Non-Paper Concept/Skill Card)
+function renderSkillTile(item) {
+  const badgeHtml = item.isRecommended
+    ? `<span class="badge-recommended">★ High-Investment Priority</span>`
+    : '';
+
+  const focusBadges = (item.skillFocuses || []).slice(0, 3).map(f => {
+    const labelMap = {
+      'high-investment': 'High Investment',
+      'corporate-core': 'Corporate Core',
+      'startup-velocity': 'Startup Velocity',
+      'research-critical': 'Research Critical',
+      'interdisciplinary-bridge': 'Interdisciplinary'
+    };
+    return `<span class="area-badge">${escapeHtml(labelMap[f] || f)}</span>`;
+  }).join('');
+
+  const sourceNames = Array.isArray(item.credibleSources)
+    ? item.credibleSources.slice(0, 3).map(s => s.name).join(' • ')
+    : '';
+
+  return `
+    <div class="article-tile repo-card skill-tile" data-item-id="${escapeHtml(item.id)}">
+      <div>
+        <div class="article-tile-header">
+          <h4 class="article-title">${escapeHtml(item.title)}</h4>
+          ${badgeHtml}
+        </div>
+        <div class="repo-meta-row">
+          ${focusBadges}
+        </div>
+        ${sourceNames ? `<div class="skill-sources-line">Credible Sources: ${escapeHtml(sourceNames)}</div>` : ''}
+        <p class="article-teaser">${escapeHtml(item.teaser)}</p>
+      </div>
+      <div class="article-footer">
+        <div class="tags-list">
+          ${item.tags.map(t => `<span class="tag-pill" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</span>`).join('')}
+        </div>
+        <span class="tile-link-out">What • Why • How • Q&amp;A • Learn &rarr;</span>
+      </div>
+    </div>
+  `;
+}
+
+// Attach Event Listeners to Cards, Collapsible Headers, Toolbar & Tag Pills
+function attachCardListeners(data, sectionIds = []) {
   const macroCard = contentContainer.querySelector('[data-action="macro-trends"]');
   if (macroCard && data.macroTrends) {
     macroCard.addEventListener('click', () => {
-      openMacroTrendsModal(data.macroTrends);
+      openLongScrollModal(data.macroTrends, { isMacroTrends: true });
+    });
+  }
+
+  const spotlightCard = contentContainer.querySelector('[data-action="spotlight-concepts"]');
+  if (spotlightCard && data.spotlightConcepts) {
+    spotlightCard.addEventListener('click', () => {
+      openLongScrollModal(data.spotlightConcepts, { isMacroTrends: false });
     });
   }
 
@@ -734,7 +1057,12 @@ function attachCardListeners(data) {
     tile.addEventListener('click', () => {
       const id = tile.getAttribute('data-item-id');
       const item = getTabItems(data).find(p => p.id === id);
-      if (item) openPaperModal(item);
+      if (!item) return;
+      if (currentTab === 'skills') {
+        openSkillModal(item);
+      } else {
+        openPaperModal(item);
+      }
     });
   });
 
@@ -750,41 +1078,200 @@ function attachCardListeners(data) {
       }
     });
   });
+
+  // Per-Header Collapse / Expand Toggle
+  contentContainer.querySelectorAll('[data-section-toggle]').forEach(heading => {
+    heading.addEventListener('click', () => {
+      const sectionId = heading.getAttribute('data-section-toggle');
+      const body = contentContainer.querySelector(`[data-section-body="${sectionId}"]`);
+      const btn = heading.querySelector('.section-collapse-btn');
+      if (!body) return;
+
+      const willCollapse = !body.classList.contains('collapsed');
+      collapsedSections[getSectionStorageKey(sectionId)] = willCollapse;
+      body.classList.toggle('collapsed', willCollapse);
+      heading.setAttribute('aria-expanded', String(!willCollapse));
+      if (btn) btn.textContent = willCollapse ? '▸ Expand' : '▾ Collapse';
+    });
+  });
+
+  // Expand All / Collapse All Toolbar Actions
+  contentContainer.querySelectorAll('[data-toolbar-action]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const action = btn.getAttribute('data-toolbar-action');
+      const collapseAll = action === 'collapse-all';
+      sectionIds.forEach(sectionId => {
+        collapsedSections[getSectionStorageKey(sectionId)] = collapseAll;
+        const body = contentContainer.querySelector(`[data-section-body="${sectionId}"]`);
+        const heading = contentContainer.querySelector(`[data-section-toggle="${sectionId}"]`);
+        const toggleBtn = heading ? heading.querySelector('.section-collapse-btn') : null;
+        if (body) body.classList.toggle('collapsed', collapseAll);
+        if (heading) heading.setAttribute('aria-expanded', String(!collapseAll));
+        if (toggleBtn) toggleBtn.textContent = collapseAll ? '▸ Expand' : '▾ Collapse';
+      });
+    });
+  });
 }
 
-// Open Macro Trends Modal (with Red Warning)
-function openMacroTrendsModal(trends) {
-  modalTitle.textContent = trends.title;
-  modalMeta.textContent = `Capital Allocation Horizon: ${trends.timeframe}`;
+// Helper to Format Bullet Points with Bold Prefix
+function renderFormattedPoints(points) {
+  if (!Array.isArray(points) || points.length === 0) return '';
+  return `
+    <ul class="modal-points-list">
+      ${points.map(pt => {
+        const idx = pt.indexOf(': ');
+        if (idx > 0 && idx < 80) {
+          const prefix = pt.slice(0, idx);
+          const rest = pt.slice(idx + 2);
+          return `<li class="modal-point-item"><strong>${escapeHtml(prefix)}:</strong> ${escapeHtml(rest)}</li>`;
+        }
+        return `<li class="modal-point-item">${escapeHtml(pt)}</li>`;
+      }).join('')}
+    </ul>
+  `;
+}
 
-  modalWarningBox.style.display = 'block';
-  modalWarningBox.textContent = trends.disclaimer;
+// Open Long-Scroll Modal (Macro Trends & Spotlight Concepts)
+function openLongScrollModal(payload, { isMacroTrends }) {
+  modalBox.classList.add('modal-box--long');
+  modalTitle.textContent = payload.title;
+  modalMeta.textContent = isMacroTrends
+    ? `Capital & Industry Horizon: ${payload.timeframe}`
+    : `Learning & Attention Horizon: ${payload.timeframe}`;
 
-  modalPointsList.innerHTML = trends.points.map(pt => `
-    <li class="modal-point-item">${escapeHtml(pt)}</li>
-  `).join('');
+  if (isMacroTrends && payload.disclaimer) {
+    modalWarningBox.style.display = 'block';
+    modalWarningBox.textContent = payload.disclaimer;
+  } else {
+    modalWarningBox.style.display = 'none';
+  }
+
+  if (Array.isArray(payload.groups) && payload.groups.length > 0) {
+    const totalPoints = payload.groups.reduce((acc, g) => acc + (g.points ? g.points.length : 0), 0);
+    const navHtml = payload.groups.map((grp, idx) => `
+      <button class="modal-scroll-jump" type="button" data-jump-target="modal-group-${idx}">
+        ${escapeHtml(grp.title)}
+      </button>
+    `).join('');
+
+    const groupsHtml = payload.groups.map((grp, idx) => {
+      const subText = grp.summary || grp.whyLearn || '';
+      return `
+        <section class="modal-group-card" id="modal-group-${idx}">
+          <h4 class="modal-group-title">${escapeHtml(grp.title)}</h4>
+          ${subText ? `<p class="modal-group-summary">${escapeHtml(subText)}</p>` : ''}
+          ${renderFormattedPoints(grp.points)}
+        </section>
+      `;
+    }).join('');
+
+    modalBody.innerHTML = `
+      <div class="modal-scroll-hint">
+        <span>📜 Long-Form Scroll Read • ${payload.groups.length} Grouped Sections • ${totalPoints} Insights</span>
+        <span>Scroll vertically to read all groups</span>
+      </div>
+      <div class="modal-scroll-nav">${navHtml}</div>
+      ${groupsHtml}
+    `;
+
+    modalBody.querySelectorAll('[data-jump-target]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('data-jump-target'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  } else {
+    modalBody.innerHTML = renderFormattedPoints(payload.points || []);
+  }
 
   modalPaperLink.style.display = 'none';
   modalOverlay.classList.add('active');
+  modalBox.scrollTop = 0;
 }
 
-// Open Standard Paper, Repo, or Use Case Modal
+// Open Standard Paper, Paradigm, Repo, or Use Case Modal
 function openPaperModal(item) {
+  modalBox.classList.remove('modal-box--long');
   modalTitle.textContent = item.title;
   const metaSuffix = item.repoSlug
     ? ` • ${item.repoSlug}`
     : (item.deploymentMode ? ` • ${item.deploymentMode}` : '');
   modalMeta.textContent = `${item.year} • ${item.authors || ''}${metaSuffix}`;
-
   modalWarningBox.style.display = 'none';
 
-  modalPointsList.innerHTML = item.summaryPoints.map(pt => {
-    const parts = pt.split(': ');
-    if (parts.length > 1) {
-      return `<li class="modal-point-item"><strong>${escapeHtml(parts[0])}:</strong> ${escapeHtml(parts.slice(1).join(': '))}</li>`;
+  let bodyHtml = '';
+
+  if (item.groupedSummary) {
+    const gs = item.groupedSummary;
+    const sections = [
+      { key: 'coreObjective', title: '🎯 Core Objective', cls: 'objective', points: gs.coreObjective },
+      { key: 'keyOutcomes', title: '📊 Outcomes & Empirical Results', cls: 'outcomes', points: gs.keyOutcomes },
+      { key: 'futureScope', title: '🔭 Future Scope of Research', cls: 'future', points: gs.futureScope },
+      { key: 'importantConcepts', title: '🧩 Important Concepts Used', cls: 'concepts', points: gs.importantConcepts }
+    ];
+
+    sections.forEach(sec => {
+      if (Array.isArray(sec.points) && sec.points.length > 0) {
+        bodyHtml += `
+          <div class="modal-section-block modal-section-block--${sec.cls}">
+            <div class="modal-section-heading">${sec.title}</div>
+            ${renderFormattedPoints(sec.points)}
+          </div>
+        `;
+      }
+    });
+
+    if (gs.architectureDiagram) {
+      bodyHtml += `
+        <div class="modal-section-block modal-section-block--architecture">
+          <div class="modal-section-heading">🏗️ Core Architecture / Design (Vertical Flow)</div>
+          <div class="modal-diagram-scroll">
+            <pre class="diagram-pre">${escapeHtml(gs.architectureDiagram)}</pre>
+          </div>
+          <div class="diagram-scroll-hint">↕ Vertical scroll diagram — inspect layers top-to-bottom</div>
+        </div>
+      `;
     }
-    return `<li class="modal-point-item">${escapeHtml(pt)}</li>`;
-  }).join('');
+
+    if (Array.isArray(gs.whyReadAndLearn) && gs.whyReadAndLearn.length > 0) {
+      bodyHtml += `
+        <div class="modal-section-block modal-section-block--why">
+          <div class="modal-section-heading">💡 Why Read &amp; Learn This</div>
+          ${renderFormattedPoints(gs.whyReadAndLearn)}
+        </div>
+      `;
+    }
+  } else {
+    bodyHtml = renderFormattedPoints(item.summaryPoints || []);
+  }
+
+  // Citations apply ONLY to the Use Cases tab
+  if (currentTab === 'usecases' && Array.isArray(item.citations) && item.citations.length > 0) {
+    bodyHtml += `
+      <div class="modal-section-block modal-section-block--citations">
+        <div class="modal-section-heading">📚 Cited Industry Articles &amp; Whitepapers</div>
+        <div class="citations-list">
+          ${item.citations.map(cit => `
+            <div class="citation-card">
+              <div>
+                <div class="citation-title">${escapeHtml(cit.title)}</div>
+                <div class="citation-meta-row">
+                  <span class="citation-type-badge">${escapeHtml(cit.type || 'Industry Article')}</span>
+                  <span>${escapeHtml(cit.source)}</span>
+                  ${cit.year ? `<span>• ${escapeHtml(String(cit.year))}</span>` : ''}
+                </div>
+              </div>
+              <a href="${escapeHtml(cit.url)}" class="tile-link-out" target="_blank" rel="noopener noreferrer">
+                Read Reference &nearr;
+              </a>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  modalBody.innerHTML = bodyHtml;
 
   if (item.paperUrl) {
     modalPaperLink.style.display = 'inline-flex';
@@ -801,6 +1288,112 @@ function openPaperModal(item) {
   }
 
   modalOverlay.classList.add('active');
+  modalBox.scrollTop = 0;
+}
+
+// Open Demanding Skill Modal (What, Why, How, Q&A, How to Learn, Credible Sources)
+function openSkillModal(item) {
+  modalBox.classList.remove('modal-box--long');
+  modalTitle.textContent = item.title;
+  const arenaLabel = (cache.skills?.categories || []).find(c => c.id === item.category)?.title || item.category;
+  modalMeta.textContent = `Skill & Capability Domain • ${arenaLabel}`;
+  modalWarningBox.style.display = 'none';
+
+  let bodyHtml = '';
+
+  if (Array.isArray(item.what) && item.what.length > 0) {
+    bodyHtml += `
+      <div class="modal-section-block modal-section-block--objective">
+        <div class="modal-section-heading">📘 What It Is</div>
+        ${renderFormattedPoints(item.what)}
+      </div>
+    `;
+  }
+
+  if (Array.isArray(item.why) && item.why.length > 0) {
+    bodyHtml += `
+      <div class="modal-section-block modal-section-block--outcomes">
+        <div class="modal-section-heading">📈 Why Industry, Startups &amp; Labs Demand It</div>
+        ${renderFormattedPoints(item.why)}
+      </div>
+    `;
+  }
+
+  if (Array.isArray(item.how) && item.how.length > 0) {
+    bodyHtml += `
+      <div class="modal-section-block modal-section-block--architecture">
+        <div class="modal-section-heading">⚙️ How It Is Applied in Practice</div>
+        ${renderFormattedPoints(item.how)}
+        ${item.workflowDiagram ? `
+          <div class="modal-diagram-scroll" style="margin-top:0.75rem;">
+            <pre class="diagram-pre">${escapeHtml(item.workflowDiagram)}</pre>
+          </div>
+          <div class="diagram-scroll-hint">↕ Vertical workflow — inspect execution stages top-to-bottom</div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  if (Array.isArray(item.qa) && item.qa.length > 0) {
+    bodyHtml += `
+      <div class="modal-section-block modal-section-block--qa">
+        <div class="modal-section-heading">❓ Essential Questions &amp; Answers</div>
+        <div class="qa-list">
+          ${item.qa.map((pair, idx) => `
+            <div class="qa-item">
+              <div class="qa-question">Q${idx + 1}. ${escapeHtml(pair.q)}</div>
+              <div class="qa-answer">${escapeHtml(pair.a)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  if (item.howToLearn) {
+    const roadmap = Array.isArray(item.howToLearn.roadmap) ? item.howToLearn.roadmap : [];
+    const resources = Array.isArray(item.howToLearn.resources) ? item.howToLearn.resources : [];
+    bodyHtml += `
+      <div class="modal-section-block modal-section-block--learn">
+        <div class="modal-section-heading">🧭 How to Learn This Skill</div>
+        <div class="learning-roadmap">
+          ${roadmap.map(step => `<div class="learning-stage">${escapeHtml(step)}</div>`).join('')}
+        </div>
+        ${resources.length > 0 ? `
+          <div class="resource-links-row">
+            ${resources.map(res => `
+              <a href="${escapeHtml(res.url)}" class="resource-chip" target="_blank" rel="noopener noreferrer">
+                ${escapeHtml(res.title)} &nearr;
+              </a>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  if (Array.isArray(item.credibleSources) && item.credibleSources.length > 0) {
+    bodyHtml += `
+      <div class="modal-section-block modal-section-block--sources">
+        <div class="modal-section-heading">🏛️ Credible Sources &amp; Workforce Benchmarks</div>
+        <div class="credible-sources-list">
+          ${item.credibleSources.map(src => `
+            <div class="credible-source-item">
+              <span><strong>${escapeHtml(src.name)}</strong> — ${escapeHtml(src.note || '')}</span>
+              <a href="${escapeHtml(src.url)}" class="tile-link-out" target="_blank" rel="noopener noreferrer">
+                Verify Source &nearr;
+              </a>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  modalBody.innerHTML = bodyHtml;
+  modalPaperLink.style.display = 'none';
+  modalOverlay.classList.add('active');
+  modalBox.scrollTop = 0;
 }
 
 // Close Modal
