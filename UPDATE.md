@@ -1,111 +1,49 @@
 # Research & Systems Pulse: On-Demand Update Guide
 
-This runbook documents how to update the **Research & Systems Pulse** static knowledge portal ([https://nishanth-rd.github.io/research/](https://nishanth-rd.github.io/research/)).
+This runbook documents how to update the **Tech & AI Research Hub** VitePress portal ([https://nishanth-rd.github.io/research/](https://nishanth-rd.github.io/research/)).
 
-The update procedure is **on-demand and time-agnostic**. It is designed to be executed as-needed at any point in time—whether tomorrow, after a few weeks, months, or years into the future.
+The update procedure is **on-demand and time-agnostic**.
 
 ---
 
 ## 1. Quick Update via Trigger Command: `/updatesite`
 
-When operating inside `nishanth-rd/research`, mentioning `/updatesite` in chat triggers the automated repository-scoped skill (`.agents/skills/updatesite/SKILL.md`).
-
-This repository-scoped trigger executes the complete update sequence:
-1. Queries remote atomic time servers.
-2. Audits all existing research entries without unnecessary paraphrasing.
-3. Sources any newly recognized top-tier research advancements.
-4. Enforces vendor-neutral git commit hygiene.
-5. Runs pre-commit guardrails and deploys via GitHub Actions.
+When operating inside `nishanth-rd/research`, mentioning `/updatesite` in chat triggers `.agents/skills/updatesite/SKILL.md`:
+1. Queries remote atomic time servers (`node scripts/get_remote_time.js`).
+2. Audits existing domain Markdown pages without unnecessary paraphrasing.
+3. Adds newly recognized top-tier research entries to `src/<domain>/` while keeping every `.md` file `< 300` lines.
+4. Enforces vendor-neutral git commit hygiene (`node validate.js --check-commit "<msg>"`).
+5. Runs `node validate.js` and deploys via GitHub Actions.
 
 ---
 
 ## 2. Step-by-Step Manual Update Procedure
 
 ### Step 1: Remote Time Synchronization
-Do not rely on local workstation clocks. Always fetch verified atomic time from authoritative remote servers:
 ```bash
 node scripts/get_remote_time.js
 ```
-
-The script queries NTP servers via UDP port 123 in priority order:
-1. `time.cloudflare.com`
-2. `time.google.com`
-3. `time.aws.com`
-4. `pool.ntp.org`
-*(with automated fallback to verified HTTPS date endpoints if NTP is filtered)*.
-
-Update the `data-publish-utc` attribute and label in `index.html`:
-```html
-<div class="version-badge" data-publish-utc="YYYY-MM-DDTHH:MM:SSZ">
-  Published: YYYY-MM-DDTHH:MM:SSZ
-</div>
+Update the `Published:` badge in `src/index.md`:
+```markdown
+<Badge type="info" text="Published: YYYY-MM-DDTHH:MM:SSZ" />
 ```
 
----
+### Step 2: Add or Update Markdown Content
+Edit the appropriate domain folder under `src/` (`ai`, `edge`, `transport`, `enterprise`, `security`, `science`, `repos`, `usecases`, `skills`):
+- Keep every `.md` file strictly **under 300 lines**.
+- Place paper/paradigm entries in `src/<domain>/<year>/q1.md`..`q4.md` (or `general.md`), `repos` in `src/repos/<year>.md`, `usecases` in `src/usecases/<sector>.md`, and `skills` in `src/skills/<arena>.md`.
+- If adding an entry pushes a file to 300+ lines, split into `-a.md` / `-b.md`, add a link in `src/<domain>/index.md`, and register it in `src/.vitepress/config.mts`.
+- Use `<Badge>` pills for metadata and `::: details Summary & Deep Dive` blocks for long-form notes.
+- Ensure all external URLs use `https://` and all diagrams are inside fenced ```` ```text ```` blocks.
 
-### Step 2: Content Audit & Integrity Check
-Verify that all existing records across the 9 domains remain valid (no fixed per-tab record cap):
-* `data/ai.json` - Artificial Intelligence, Foundations & Inference Infra
-* `data/edge.json` - Edge Computing & Micro-Inference
-* `data/transport.json` - Autonomous Mobility & Physical Robotics
-* `data/enterprise.json` - AI-Driven Engineering & Applied R&D Paradigms
-* `data/security.json` - AI Security, Safety & Trustworthy Systems
-* `data/science.json` - AI for Science, Bio & Formal Math
-* `data/repos.json` - Popular Open-Source Repos & ML Tools (10-Year Index)
-* `data/usecases.json` - Top AI, ML & EdgeAI Use Cases (with `usecaseTypes` pills and `citations` to industry whitepapers/articles)
-* `data/skills.json` - Most Demanding Skills for Jobs & High-Investment Sectors (with `what`, `why`, `how`, `qa`, `howToLearn`, and `credibleSources`)
-
-Ensure all research/repo/usecase records adhere to the `groupedSummary` schema (`coreObjective`, `keyOutcomes`, `futureScope`, `importantConcepts`, vertical `architectureDiagram`, `whyReadAndLearn`), and that `macroTrends.groups` and `spotlightConcepts.groups` maintain grouped 5-point scroll sections.
-
----
-
-### Step 3: Gap Analysis & Sourcing New Research (Strictly No Paraphrasing)
-* **Strict Rule:** Avoid arbitrary paraphrasing or rewriting of already valid content.
-* **When to Update:** Only update an entry if:
-  1. A newly recognized breakthrough paper from top researchers has gained widespread acceptance across the community.
-  2. A previous entry had outdated preprint or placeholder links requiring factual correction.
-  3. A new calendar year has commenced and new breakthrough milestones need to be indexed.
-* All URLs must point to authentic, verified HTTPS sources (arXiv preprints, official research documentation).
-
----
-
-### Step 4: Neutral Git Commit Hygiene
-**Strict Policy:** Never highlight or mention any company or university names in git commit messages.
-
-* ❌ **Forbidden:** `feat: add Google, Meta, and Stanford research papers`
-* ❌ **Forbidden:** `fix: update OpenAI Codex and DeepMind AlphaCode`
-* ✅ **Approved:** `feat(data): update research catalogue and synchronize publish timestamp`
-* ✅ **Approved:** `fix(sourcing): upgrade formal verification and compiler synthesis publications`
-
-Validate your proposed commit message before staging:
+### Step 3: Verify Guardrails & Build
 ```bash
-node validate.js --check-commit "feat(data): update research catalogue and synchronize publish timestamp"
+node validate.js --check-commit "feat(docs): update research catalogue and synchronize publish timestamp"
+npm run docs:build
 ```
 
----
-
-### Step 5: Pre-Commit Validation & Guardrails
-Run the automated guardrail suite:
+### Step 4: Commit & Push
+Keep commit messages strictly vendor-neutral (no company or university names):
 ```bash
-node validate.js
+git add . && git commit -m "feat(docs): update research catalogue and synchronize publish timestamp" && git push origin main
 ```
-The validator enforces:
-* All viewer files exist and are non-empty.
-* `index.html` has a valid ISO 8601 UTC timestamp.
-* No prohibited placeholder markers or synthetic arXiv IDs.
-* No personal system absolute paths (requires GitHub repository references or relative paths).
-* All IDs are unique across the catalogue.
-* All URLs use HTTPS.
-* Commit message neutrality rules.
-
----
-
-### Step 6: Commit and Deploy
-Once validation passes with zero errors:
-```bash
-git add .
-git commit -m "feat(data): update research catalogue and synchronize publish timestamp"
-git push origin main
-```
-
-GitHub Actions automatically executes the two-job deployment pipeline (`validate-and-build` $\rightarrow$ `deploy`) and publishes the changes to GitHub Pages within 20 seconds.
