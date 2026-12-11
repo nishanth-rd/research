@@ -15,10 +15,11 @@ case "${1:-docker}" in
     echo "Stopped."
     ;;
   dev)
-    if [[ ! -d node_modules ]]; then
-      npm install
+    if ! command -v mdbook >/dev/null 2>&1; then
+      echo "mdbook not found in PATH. Install mdBook (e.g. cargo install mdbook) and retry."
+      exit 1
     fi
-    npm run docs:dev -- --port "${PORT}"
+    mdbook serve --port "${PORT}" --dest-dir /tmp/research
     ;;
   docker|"")
     echo "Building ${IMAGE_NAME}..."

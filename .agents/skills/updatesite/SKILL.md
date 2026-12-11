@@ -19,22 +19,22 @@ Use this procedure whenever the user mentions `/updatesite` in chat while operat
    ```bash
    node scripts/get_remote_time.js
    ```
-   Extract the verified atomic UTC date/time and update the `Published:` badge in `src/index.md`.
+   Extract the verified atomic UTC date/time and update the `Published:` badge in `src/01_index.md`.
 
 2. **Integrity Audit:**
    Review target domain folders under `src/` (`ai`, `edge`, `transport`, `enterprise`, `security`, `science`, `repos`, `usecases`, `skills`) without arbitrary paraphrasing of already valid content.
 
-3. **Add New Entries (`< 300` lines/file):**
-   Append new entries in the relevant Year → Quarter (`src/<domain>/<year>/q1.md`..`q4.md` / `general.md`), Year (`src/repos/<year>.md`), Sector (`src/usecases/<sector>.md`), or Arena (`src/skills/<arena>.md`) file using `<Badge>` pills and `::: details` blocks. If adding an entry would exceed 299 lines, split into `-a.md` / `-b.md`, link it in `src/<domain>/index.md`, and add it under the collapsed group in `src/.vitepress/config.mts`.
+3. **Add New Entries (`< 2000` lines/file):**
+   Append new entries in the relevant Year (`src/<domain>/<NN>_<year>.md` under `## Q1`..`## Q4` / `## General`), `repos` (`src/repos/<NN>_<year>.md`), Sector (`src/usecases/<NN>_<sector>.md`), or Arena (`src/skills/<NN>_<arena>.md`) file using inline code pills (`` `...` ``) and `<details><summary>...</summary>` blocks. Keep one file per year/sector/arena without `-a`/`-b` splits. When creating a new file, link it in `src/<domain>/01_index.md` and add it in `src/SUMMARY.md`.
 
 4. **Verify Commit Hygiene & Guardrails:**
    ```bash
    node validate.js --check-commit "feat(docs): update research catalogue and synchronize publish timestamp"
    ```
 
-5. **Build Check (if VitePress is installed locally):**
+5. **Build Check (if mdBook is installed locally):**
    ```bash
-   npm run docs:build
+   mdbook build --dest-dir /tmp/research
    ```
 
 6. **Commit and Deploy (Strictly Neutral Commit Message):**

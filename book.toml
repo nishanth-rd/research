@@ -1,0 +1,16 @@
+[book]
+title = "Tech & AI Research Hub"
+description = "Curated research milestones, hardware architectures, AI-driven development paradigms, and open-source ML tooling."
+src = "src"
+
+[build]
+build-dir = "/tmp/research"
+
+[output.html]
+default-theme = "ayu"
+preferred-dark-theme = "ayu"
+site-url = "/research/"
+
+[output.html.fold]
+enable = true
+level = 0

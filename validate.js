@@ -1,18 +1,14 @@
 #!/usr/bin/env node
 
 /**
- * Automated Content Guardrails & Integrity Validator (VitePress Markdown)
+ * Automated Content Guardrails & Integrity Validator (mdBook Markdown)
  * Checks Markdown line limits (<300), placeholder tokens, personal paths,
  * HTTPS URLs, synthetic arXiv links, AI disclaimers, publish timestamp,
  * and vendor-neutral commit messages.
  */
 
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const fs = require('node:fs');
+const path = require('node:path');
 
 const ROOT_DIR = __dirname;
 const SRC_DIR = path.join(ROOT_DIR, 'src');
@@ -27,7 +23,7 @@ const EXPECTED_DOMAINS = [
   'usecases',
   'skills'
 ];
-const MAX_MD_LINES = 300;
+const MAX_MD_LINES = 2000;
 
 console.log('🔍 Running Pre-Commit & CI Markdown Guardrails...\n');
 
@@ -122,9 +118,9 @@ function checkUrls(text, context) {
 
 // 1. Core Files
 const requiredCoreFiles = [
-  'package.json',
-  'src/.vitepress/config.mts',
-  'src/index.md',
+  'book.toml',
+  'src/SUMMARY.md',
+  'src/01_index.md',
   'LICENSE',
   'README.md',
   'GEMINI.md',
@@ -143,7 +139,7 @@ for (const file of requiredCoreFiles) {
       error(`Required file is empty: ${file}`);
     } else {
       const content = fs.readFileSync(filePath, 'utf-8');
-      if (!file.endsWith('.js') && !file.endsWith('.mts') && !file.endsWith('.json')) {
+      if (!file.endsWith('.js') && !file.endsWith('.toml')) {
         checkProhibitedTokens(content, file);
       } else {
         checkProhibitedPaths(content, file);
@@ -151,34 +147,34 @@ for (const file of requiredCoreFiles) {
     }
   }
 }
-success('Core VitePress & repository files verified.');
+success('Core mdBook & repository files verified.');
 
-// 2. Publish UTC timestamp in src/index.md
-const indexMdPath = path.join(SRC_DIR, 'index.md');
+// 2. Publish UTC timestamp in src/01_index.md
+const indexMdPath = path.join(SRC_DIR, '01_index.md');
 if (fs.existsSync(indexMdPath)) {
   const indexContent = fs.readFileSync(indexMdPath, 'utf-8');
   if (!/Published:\s*\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z/.test(indexContent)) {
-    error('src/index.md missing valid "Published: YYYY-MM-DDTHH:MM:SSZ" UTC timestamp.');
+    error('src/01_index.md missing valid "Published: YYYY-MM-DDTHH:MM:SSZ" UTC timestamp.');
   } else {
-    success('Publish UTC timestamp verified in src/index.md.');
+    success('Publish UTC timestamp verified in src/01_index.md.');
   }
 }
 
 // 3. Domain folders & AI disclaimers
 for (const domain of EXPECTED_DOMAINS) {
   const domainDir = path.join(SRC_DIR, domain);
-  const domainIndex = path.join(domainDir, 'index.md');
+  const domainIndex = path.join(domainDir, '01_index.md');
   if (!fs.existsSync(domainIndex)) {
-    error(`Missing domain overview: src/${domain}/index.md`);
+    error(`Missing domain overview: src/${domain}/01_index.md`);
     continue;
   }
   const indexContent = fs.readFileSync(domainIndex, 'utf-8');
   if (!indexContent.includes('AI-Generated')) {
-    error(`src/${domain}/index.md missing required AI-Generated disclaimer.`);
+    error(`src/${domain}/01_index.md missing required AI-Generated disclaimer.`);
   }
   const mdFiles = fs.readdirSync(domainDir).filter(f => f.endsWith('.md'));
   if (mdFiles.length < 2) {
-    error(`src/${domain}/ must contain index.md plus at least one content page.`);
+    error(`src/${domain}/ must contain 01_index.md plus at least one content page.`);
   }
 }
 success(`All ${EXPECTED_DOMAINS.length} domain folders & disclaimers verified.`);
@@ -188,7 +184,7 @@ function walkMdFiles(dir) {
   const results = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory() && entry.name !== '.vitepress') {
+    if (entry.isDirectory()) {
       results.push(...walkMdFiles(full));
     } else if (entry.isFile() && entry.name.endsWith('.md')) {
       results.push(full);

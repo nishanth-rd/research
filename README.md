@@ -1,6 +1,6 @@
 # Tech & AI Research Hub
 
-A minimalist VitePress knowledge portal tracking advancements in Artificial Intelligence, Edge Systems, Autonomous Mobility, AI Security, AI for Science, Open-Source ML Tooling, Production Use Cases, and High-Demand Skills.
+A minimalist mdBook knowledge portal tracking advancements in Artificial Intelligence, Edge Systems, Autonomous Mobility, AI Security, AI for Science, Open-Source ML Tooling, Production Use Cases, and High-Demand Skills.
 
 🌐 **Live Portal:** [https://nishanth-rd.github.io/research/](https://nishanth-rd.github.io/research/)
 
@@ -27,21 +27,19 @@ Using the included `run.sh` helper (Docker Nginx preview on port `8082` by defau
 ```bash
 ./run.sh        # Build and start Docker preview at http://localhost:8082/research/
 ./run.sh stop   # Stop the preview container
-./run.sh dev    # Run local VitePress dev server with Node
+./run.sh dev    # Run local mdBook dev server (builds to /tmp/research)
 ```
 
-Or directly with npm:
+Or directly with mdBook:
 
 ```bash
-npm install
-npm run docs:dev
+mdbook serve --dest-dir /tmp/research
 ```
 
-Build and preview the production static site:
+Build the production static site:
 
 ```bash
-npm run docs:build
-npm run docs:preview
+mdbook build --dest-dir /tmp/research
 ```
 
 ---
@@ -54,7 +52,7 @@ Run the automated Markdown & hygiene validator before committing:
 node validate.js
 ```
 
-Every Markdown page under `src/` must stay under **300 lines** (split large topics into subpages and register them in `src/.vitepress/config.mts`). This check and `npm run docs:build` run automatically in GitHub Actions on every push to `main`.
+Every Markdown page under `src/` must stay under **2000 lines** (no `-a`/`-b` file splitting needed). This check and `mdbook build` run automatically in GitHub Actions on every push to `main`.
 
 ---
 

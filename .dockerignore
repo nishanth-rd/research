@@ -1,4 +1,2 @@
-node_modules
-src/.vitepress/cache
-src/.vitepress/dist
+book
 .git
