@@ -1,6 +1,6 @@
 # AI for Science, Bio & Formal Math
 
-`10 curated entries` `Breakthrough Research & Lab Adoption (2024–2026) & Horizon (2027–2030)`
+`15 curated entries` `Breakthrough Research & Lab Adoption (2024–2026) & Horizon (2027–2030)`
 
 > [!WARNING]
 > ⚠️ Notice: AI-Generated synthesis covering peer-reviewed scientific models, formal theorem proving, and computational biology/climate milestones. Verify independently.
