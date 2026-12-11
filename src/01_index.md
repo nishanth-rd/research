@@ -4,7 +4,7 @@
 
 Research milestones, edge silicon, autonomous mobility, AI security, open-source ML tooling, and high-demand skills.
 
-`Published: 2026-12-04T18:47:39Z`
+`Published: 2026-12-11T20:29:55Z`
 
 ---
 

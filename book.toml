@@ -5,6 +5,7 @@ src = "src"
 
 [build]
 build-dir = "/tmp/research"
+create-missing = false
 
 [output.html]
 default-theme = "ayu"
