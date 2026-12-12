@@ -1,6 +1,6 @@
 # Top AI, ML & EdgeAI Use Cases (Active & Future-Demand Adoption)
 
-`36 curated entries` `Active Production Adoption (2025–2026) & Future Demand (2027–2030)`
+`36 curated entries` `Active Production Adoption (2025–2026) & Future Demand (2027–2030)` `Verified: 2026-12-11`
 
 > [!WARNING]
 > ⚠️ Notice: AI-Generated synthesis curating actively deployed ML, AI, and EdgeAI use cases alongside industry engineering articles and whitepapers. Verify deployment benchmarks independently.

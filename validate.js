@@ -2,13 +2,15 @@
 
 /**
  * Automated Content Guardrails & Integrity Validator (mdBook Markdown)
- * Checks Markdown line limits (<300), placeholder tokens, personal paths,
- * HTTPS URLs, synthetic arXiv links, AI disclaimers, publish timestamp,
- * and vendor-neutral commit messages.
+ * Checks Markdown line limits (<2000), placeholder tokens, personal paths,
+ * HTTPS URLs, synthetic arXiv links, AI disclaimers, Verified/Published
+ * timestamps, SUMMARY.md coverage, vendor-neutral commit messages, and
+ * optional live DOI/HTTPS resolution (--check-links).
  */
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { runLinkCheck, formatMarkdownReport } = require('./scripts/check_links');
 
 const ROOT_DIR = __dirname;
 const SRC_DIR = path.join(ROOT_DIR, 'src');
@@ -23,7 +25,9 @@ const EXPECTED_DOMAINS = [
   'usecases',
   'skills'
 ];
+const DOMAIN_META_FILES = new Set(['01_index.md', '02_trends.md', '03_concepts.md']);
 const MAX_MD_LINES = 2000;
+const STALE_THRESHOLD_DAYS = 30;
 
 console.log('🔍 Running Pre-Commit & CI Markdown Guardrails...\n');
 
@@ -76,11 +80,6 @@ function validateCommitMessage(msg) {
   }
 }
 
-const checkCommitArgIdx = process.argv.indexOf('--check-commit');
-if (checkCommitArgIdx !== -1 && process.argv[checkCommitArgIdx + 1]) {
-  validateCommitMessage(process.argv[checkCommitArgIdx + 1]);
-}
-
 const PROHIBITED_TOKENS = [
   /\bTODO\b/i,
   /\bFIXME\b/i,
@@ -116,70 +115,64 @@ function checkUrls(text, context) {
   }
 }
 
-// 1. Core Files
-const requiredCoreFiles = [
-  'book.toml',
-  'src/SUMMARY.md',
-  'src/01_index.md',
-  'LICENSE',
-  'README.md',
-  'GEMINI.md',
-  'UPDATE.md',
-  'scripts/get_remote_time.js',
-  '.agents/skills/updatesite/SKILL.md'
-];
-
-for (const file of requiredCoreFiles) {
-  const filePath = path.join(ROOT_DIR, file);
-  if (!fs.existsSync(filePath)) {
-    error(`Required file missing: ${file}`);
-  } else {
-    const stat = fs.statSync(filePath);
-    if (stat.size === 0) {
-      error(`Required file is empty: ${file}`);
+function parseVerifiedDates(text, context) {
+  const matches = [...text.matchAll(/Verified:\s*([0-9]{4}-[0-9]{2}-[0-9]{2}(?:T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)?)/g)];
+  const dates = [];
+  for (const m of matches) {
+    const raw = m[1];
+    const parsed = new Date(raw.length === 10 ? `${raw}T00:00:00Z` : raw);
+    if (Number.isNaN(parsed.getTime())) {
+      error(`Invalid Verified timestamp "${raw}" in ${context}`);
     } else {
-      const content = fs.readFileSync(filePath, 'utf-8');
-      if (!file.endsWith('.js') && !file.endsWith('.toml')) {
-        checkProhibitedTokens(content, file);
-      } else {
-        checkProhibitedPaths(content, file);
-      }
+      dates.push({ raw, date: parsed });
     }
   }
-}
-success('Core mdBook & repository files verified.');
-
-// 2. Publish UTC timestamp in src/01_index.md
-const indexMdPath = path.join(SRC_DIR, '01_index.md');
-if (fs.existsSync(indexMdPath)) {
-  const indexContent = fs.readFileSync(indexMdPath, 'utf-8');
-  if (!/Published:\s*\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z/.test(indexContent)) {
-    error('src/01_index.md missing valid "Published: YYYY-MM-DDTHH:MM:SSZ" UTC timestamp.');
-  } else {
-    success('Publish UTC timestamp verified in src/01_index.md.');
-  }
+  return dates;
 }
 
-// 3. Domain folders & AI disclaimers
-for (const domain of EXPECTED_DOMAINS) {
-  const domainDir = path.join(SRC_DIR, domain);
-  const domainIndex = path.join(domainDir, '01_index.md');
-  if (!fs.existsSync(domainIndex)) {
-    error(`Missing domain overview: src/${domain}/01_index.md`);
-    continue;
-  }
-  const indexContent = fs.readFileSync(domainIndex, 'utf-8');
-  if (!indexContent.includes('AI-Generated')) {
-    error(`src/${domain}/01_index.md missing required AI-Generated disclaimer.`);
-  }
-  const mdFiles = fs.readdirSync(domainDir).filter(f => f.endsWith('.md'));
-  if (mdFiles.length < 2) {
-    error(`src/${domain}/ must contain 01_index.md plus at least one content page.`);
-  }
-}
-success(`All ${EXPECTED_DOMAINS.length} domain folders & disclaimers verified.`);
+function countEntryVerification(content) {
+  const lines = content.split('\n');
+  let entryCount = 0;
+  let verifiedEntries = 0;
 
-// 4. Walk all Markdown files under src/
+  for (let i = 0; i < lines.length; i++) {
+    if (!lines[i].startsWith('### ')) continue;
+    entryCount++;
+    const nextEntryIdx = lines.findIndex((l, idx) => idx > i && l.startsWith('### '));
+    const entryEnd = nextEntryIdx === -1 ? lines.length : nextEntryIdx;
+    const headerBlock = lines.slice(i, Math.min(i + 15, entryEnd)).join('\n');
+    if (/Verified:\s*\d{4}-\d{2}-\d{2}/.test(headerBlock)) {
+      verifiedEntries++;
+    }
+  }
+  return { entryCount, verifiedEntries };
+}
+
+function checkSummaryCoverage(allMdFiles) {
+  const summaryPath = path.join(SRC_DIR, 'SUMMARY.md');
+  if (!fs.existsSync(summaryPath)) return;
+
+  const summary = fs.readFileSync(summaryPath, 'utf-8');
+  const summaryLinks = [...summary.matchAll(/\(([^)]+\.md)\)/g)].map(m => m[1]);
+  const summarySet = new Set(summaryLinks);
+
+  for (const link of summaryLinks) {
+    const target = path.join(SRC_DIR, link);
+    if (!fs.existsSync(target)) {
+      error(`src/SUMMARY.md references missing file: ${link}`);
+    }
+  }
+
+  for (const filePath of allMdFiles) {
+    const relFromSrc = path.relative(SRC_DIR, filePath).split(path.sep).join('/');
+    if (relFromSrc === 'SUMMARY.md') continue;
+    if (!summarySet.has(relFromSrc)) {
+      error(`Markdown file under src/ is not registered in src/SUMMARY.md: ${relFromSrc}`);
+    }
+  }
+  success('src/SUMMARY.md link coverage verified.');
+}
+
 function walkMdFiles(dir) {
   const results = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -193,28 +186,183 @@ function walkMdFiles(dir) {
   return results;
 }
 
-const allMdFiles = fs.existsSync(SRC_DIR) ? walkMdFiles(SRC_DIR) : [];
-for (const filePath of allMdFiles) {
-  const rel = path.relative(ROOT_DIR, filePath);
-  const content = fs.readFileSync(filePath, 'utf-8');
-  const lines = content.split('\n').length - 1;
-  if (lines >= MAX_MD_LINES) {
-    error(`${rel} has ${lines} lines (must be < ${MAX_MD_LINES} lines).`);
+async function main() {
+  const checkCommitArgIdx = process.argv.indexOf('--check-commit');
+  if (checkCommitArgIdx !== -1 && process.argv[checkCommitArgIdx + 1]) {
+    validateCommitMessage(process.argv[checkCommitArgIdx + 1]);
   }
-  checkProhibitedTokens(content, rel);
-  checkUrls(content, rel);
+
+  const checkLinks = process.argv.includes('--check-links');
+  const failOnLinkWarn = process.argv.includes('--fail-on-link-warn');
+  const reportArgIdx = process.argv.indexOf('--audit-report');
+  const auditReportPath = reportArgIdx !== -1 ? process.argv[reportArgIdx + 1] : null;
+
+  // 1. Core Files
+  const requiredCoreFiles = [
+    'book.toml',
+    'src/SUMMARY.md',
+    'src/01_index.md',
+    'LICENSE',
+    'README.md',
+    'GEMINI.md',
+    'UPDATE.md',
+    'scripts/get_remote_time.js',
+    'scripts/check_links.js',
+    '.agents/skills/updatesite/SKILL.md',
+    '.github/workflows/deploy.yml',
+    '.github/workflows/weekly-audit.yml'
+  ];
+
+  for (const file of requiredCoreFiles) {
+    const filePath = path.join(ROOT_DIR, file);
+    if (!fs.existsSync(filePath)) {
+      error(`Required file missing: ${file}`);
+    } else {
+      const stat = fs.statSync(filePath);
+      if (stat.size === 0) {
+        error(`Required file is empty: ${file}`);
+      } else {
+        const content = fs.readFileSync(filePath, 'utf-8');
+        if (!file.endsWith('.js') && !file.endsWith('.toml') && !file.endsWith('.yml')) {
+          checkProhibitedTokens(content, file);
+        } else {
+          checkProhibitedPaths(content, file);
+        }
+      }
+    }
+  }
+  success('Core mdBook, workflow & repository files verified.');
+
+  // 2. Publish UTC timestamp in src/01_index.md
+  const indexMdPath = path.join(SRC_DIR, '01_index.md');
+  let publishedTimestamp = null;
+  if (fs.existsSync(indexMdPath)) {
+    const indexContent = fs.readFileSync(indexMdPath, 'utf-8');
+    const pubMatch = indexContent.match(/Published:\s*(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)/);
+    if (!pubMatch) {
+      error('src/01_index.md missing valid "Published: YYYY-MM-DDTHH:MM:SSZ" UTC timestamp.');
+    } else {
+      publishedTimestamp = pubMatch[1];
+      success(`Publish UTC timestamp verified in src/01_index.md (${publishedTimestamp}).`);
+    }
+  }
+
+  // 3. Domain folders, AI disclaimers & Verified timestamps
+  const stalePages = [];
+  const now = new Date();
+  for (const domain of EXPECTED_DOMAINS) {
+    const domainDir = path.join(SRC_DIR, domain);
+    const domainIndex = path.join(domainDir, '01_index.md');
+    if (!fs.existsSync(domainIndex)) {
+      error(`Missing domain overview: src/${domain}/01_index.md`);
+      continue;
+    }
+    const indexContent = fs.readFileSync(domainIndex, 'utf-8');
+    if (!indexContent.includes('AI-Generated')) {
+      error(`src/${domain}/01_index.md missing required AI-Generated disclaimer.`);
+    }
+    const indexVerified = parseVerifiedDates(indexContent, `src/${domain}/01_index.md`);
+    if (indexVerified.length === 0) {
+      error(`src/${domain}/01_index.md missing required "Verified: YYYY-MM-DD" timestamp.`);
+    } else {
+      const ageDays = Math.floor((now - indexVerified[0].date) / (1000 * 60 * 60 * 24));
+      if (ageDays > STALE_THRESHOLD_DAYS) {
+        stalePages.push({ page: `src/${domain}/01_index.md`, verified: indexVerified[0].raw, ageDays });
+      }
+    }
+
+    const mdFiles = fs.readdirSync(domainDir).filter(f => f.endsWith('.md'));
+    if (mdFiles.length < 2) {
+      error(`src/${domain}/ must contain 01_index.md plus at least one content page.`);
+    }
+  }
+  success(`All ${EXPECTED_DOMAINS.length} domain folders, disclaimers & Verified timestamps verified.`);
+
+  // 4. Walk all Markdown files under src/
+  const allMdFiles = fs.existsSync(SRC_DIR) ? walkMdFiles(SRC_DIR) : [];
+  let totalEntries = 0;
+  let perEntryVerifiedCount = 0;
+
+  for (const filePath of allMdFiles) {
+    const rel = path.relative(ROOT_DIR, filePath);
+    const content = fs.readFileSync(filePath, 'utf-8');
+    const lines = content.split('\n').length - 1;
+    if (lines >= MAX_MD_LINES) {
+      error(`${rel} has ${lines} lines (must be < ${MAX_MD_LINES} lines).`);
+    }
+    checkProhibitedTokens(content, rel);
+    checkUrls(content, rel);
+    parseVerifiedDates(content, rel);
+
+    const parts = path.relative(SRC_DIR, filePath).split(path.sep);
+    if (parts.length === 2 && EXPECTED_DOMAINS.includes(parts[0]) && !DOMAIN_META_FILES.has(parts[1])) {
+      const { entryCount, verifiedEntries } = countEntryVerification(content);
+      totalEntries += entryCount;
+      perEntryVerifiedCount += verifiedEntries;
+    }
+  }
+
+  checkSummaryCoverage(allMdFiles);
+  console.log(`ℹ️  Per-entry Verified dates present on ${perEntryVerifiedCount}/${totalEntries} domain entries.`);
+  console.log(`\n📊 Total verified Markdown pages under src/: ${allMdFiles.length}`);
+
+  if (allMdFiles.length === 0) {
+    error('Expected at least 1 Markdown file under src/');
+  }
+
+  let linkSummary = null;
+  if (checkLinks) {
+    linkSummary = await runLinkCheck({
+      rootDir: ROOT_DIR,
+      srcDir: SRC_DIR,
+      failOnWarn: failOnLinkWarn
+    });
+    if (linkSummary.shouldFail) {
+      error(`Live link/DOI check failed (${linkSummary.failed.length} broken links).`);
+    }
+  }
+
+  if (auditReportPath) {
+    const reportLines = [
+      `## Weekly Research Portal Audit`,
+      ``,
+      `- **Published Badge:** \`${publishedTimestamp || 'missing'}\``,
+      `- **Markdown Pages Validated:** ${allMdFiles.length}`,
+      `- **Domain Entries Tracked:** ${totalEntries}`,
+      `- **Per-Entry \`Verified:\` Coverage:** ${perEntryVerifiedCount}/${totalEntries}`,
+      `- **Guardrail Status:** ${hasErrors ? '❌ Failed' : '✅ Passed'}`,
+      ``
+    ];
+
+    if (stalePages.length > 0) {
+      reportLines.push(`### Pages Due for Freshness Re-Verification (> ${STALE_THRESHOLD_DAYS} days since \`Verified:\`)`);
+      for (const s of stalePages) {
+        reportLines.push(`- \`${s.page}\` — last verified \`${s.verified}\` (${s.ageDays} days ago)`);
+      }
+      reportLines.push('');
+    } else {
+      reportLines.push(`### Freshness Status`, `- All domain index pages were verified within the last ${STALE_THRESHOLD_DAYS} days.`, '');
+    }
+
+    if (linkSummary) {
+      reportLines.push(formatMarkdownReport(linkSummary));
+    }
+
+    fs.mkdirSync(path.dirname(auditReportPath), { recursive: true });
+    fs.writeFileSync(auditReportPath, reportLines.join('\n'), 'utf-8');
+    console.log(`📝 Audit report written to ${auditReportPath}`);
+  }
+
+  if (hasErrors) {
+    console.error('❌ Guardrail verification FAILED. Please correct errors before committing.\n');
+    process.exit(1);
+  } else {
+    console.log('✅ ALL MARKDOWN & HYGIENE GUARDRAILS PASSED SUCCESSFULLY.\n');
+    process.exit(0);
+  }
 }
 
-console.log(`\n📊 Total verified Markdown pages under src/: ${allMdFiles.length}`);
-
-if (allMdFiles.length === 0) {
-  error('Expected at least 1 Markdown file under src/');
-}
-
-if (hasErrors) {
-  console.error('❌ Guardrail verification FAILED. Please correct errors before committing.\n');
+main().catch((err) => {
+  console.error('❌ Validator crashed:', err);
   process.exit(1);
-} else {
-  console.log('✅ ALL MARKDOWN & HYGIENE GUARDRAILS PASSED SUCCESSFULLY.\n');
-  process.exit(0);
-}
+});

@@ -49,19 +49,25 @@ mdbook build --dest-dir /tmp/research
 Run the automated Markdown & hygiene validator before committing:
 
 ```bash
+# Validate Markdown pages, Verified/Published timestamps, SUMMARY.md coverage, paths, and URLs
 node validate.js
+
+# Also verify live DOI resolution and external HTTPS link liveness
+node validate.js --check-links
 ```
 
-Every Markdown page under `src/` must stay under **2000 lines** (no `-a`/`-b` file splitting needed). This check and `mdbook build` run automatically in GitHub Actions on every push to `main`.
+Every Markdown page under `src/` must stay under **2000 lines** (no `-a`/`-b` file splitting needed). GitHub Actions automates both publishing and weekly audits:
+
+* **Build & Deploy (`.github/workflows/deploy.yml`):** Runs `node validate.js`, builds the mdBook site, and deploys it to GitHub Pages on every push to `main` (and via `workflow_dispatch`).
+* **Weekly Audit (`.github/workflows/weekly-audit.yml`):** Runs every Monday at `06:00 UTC` (plus `workflow_dispatch`) to execute `node validate.js --check-links`, check `Verified:` freshness across domain pages, and open or update a `[Weekly Review]` GitHub issue.
 
 ---
 
 ## Maintenance & Deployment
 
-* Master execution context: [GEMINI.md](GEMINI.md)
-* On-demand site update runbook: [UPDATE.md](UPDATE.md)
-* Mention `/updatesite` in chat while operating in this repository to trigger on-demand updates.
-* Deployments to GitHub Pages are managed automatically via `.github/workflows/deploy.yml`.
+* Tool-agnostic update runbook & inclusion criteria: [UPDATE.md](UPDATE.md)
+* Assistant-oriented execution guidelines: [GEMINI.md](GEMINI.md)
+* If using an assistant with repository skills enabled, mentioning `/updatesite` in chat inside this repository triggers the same sequence automatically.
 
 ## License
-Code licensed under permissive terms; research notes licensed under Creative Commons Attribution 4.0 International. See [LICENSE](LICENSE) for details.
+Software code is licensed under the **MIT License**; research notes and syntheses are licensed under **Creative Commons Attribution 4.0 International (CC-BY-4.0)**. See [LICENSE](LICENSE) for details.

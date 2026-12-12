@@ -6,6 +6,8 @@ Research milestones, edge silicon, autonomous mobility, AI security, open-source
 
 `Published: 2026-12-12T08:19:26Z`
 
+*`Published:` reflects the latest portal build/update timestamp; `Verified:` on domain pages and entries records when those sources and links were last audited.*
+
 ---
 
 ## Core Domains

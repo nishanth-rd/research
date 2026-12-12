@@ -1,6 +1,6 @@
 # Artificial Intelligence & Foundations
 
-`56 curated entries` `Current Spending (2025–2026) & Next Horizon (2027–2030)`
+`56 curated entries` `Current Spending (2025–2026) & Next Horizon (2027–2030)` `Verified: 2026-12-12`
 
 > [!WARNING]
 > ⚠️ Notice: AI-Generated synthesis based on market analytics, patent filings, and corporate capital disclosures. Verify independently.

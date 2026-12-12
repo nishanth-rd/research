@@ -1,6 +1,6 @@
 # AI-Driven Engineering & Applied R&D Paradigms
 
-`51 curated entries` `Current Adoption (2025–2026) & Industry Standards (2027–2030)`
+`51 curated entries` `Current Adoption (2025–2026) & Industry Standards (2027–2030)` `Verified: 2026-12-11`
 
 > [!WARNING]
 > ⚠️ Notice: AI-Generated synthesis based on industry market research, corporate disclosures, and engineering practice surveys. Verify independently.

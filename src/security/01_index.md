@@ -1,6 +1,6 @@
 # AI Security, Safety & Trustworthy Systems
 
-`16 curated entries` `Active R&D & Enterprise Deployment (2025–2026) & Horizon (2027–2030)`
+`16 curated entries` `Active R&D & Enterprise Deployment (2025–2026) & Horizon (2027–2030)` `Verified: 2026-12-11`
 
 > [!WARNING]
 > ⚠️ Notice: AI-Generated synthesis based on security research benchmarks, systems literature, and industry adoption trends. Verify independently.

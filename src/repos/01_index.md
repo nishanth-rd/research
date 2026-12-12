@@ -1,6 +1,6 @@
 # Popular Open-Source Repos & ML Tools (10-Year Index)
 
-`52 curated entries` `Actively Maintained Core Stack (2016–2026)`
+`52 curated entries` `Actively Maintained Core Stack (2016–2026)` `Verified: 2026-12-11`
 
 > [!WARNING]
 > ⚠️ Notice: AI-Generated synthesis curating actively maintained open-source repositories regularly used by ML researchers, scientists, and engineers. Verify licensing and release compatibility independently.
