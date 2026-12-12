@@ -48,7 +48,7 @@ Master the highest-leverage mechanisms driving frontier AI today—from MLA and 
 
 - Cluster-Scale Deduplication & Educational Filtering: Study MinHash deduplication and classifier-based quality scoring (FineWeb-Edu) that dramatically raise downstream reasoning per FLOP.
 - Explanation-Trace & Synthetic Textbook Distillation: Learn how teacher reasoning traces (Orca) and multi-agent debate textbooks (Phi-4) compress frontier intelligence into 14B–32B models.
-- End-to-End Speech Tokenization: Explore how unified text-audio transformers tokenize waveforms directly to achieve sub-200ms conversational voice latency.
+- End-to-End Speech Tokenization: Explore how unified text-audio transformers tokenize waveforms directly for low-latency streaming conversational voice interaction.
 - Dynamic High-Resolution Vision Tiling: Understand how adaptive image cropping and token-pooling compression enable VLMs to parse dense charts, PDFs, and multi-image contexts.
 - 3D Spatio-Temporal Diffusion Transformers (DiT): Learn how patchified spatio-temporal attention replaces U-Nets to scale physically coherent 1080p generative video.
 
