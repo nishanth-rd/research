@@ -1,6 +1,6 @@
 [book]
 title = "Tech & AI Research Hub"
-description = "Curated research milestones, hardware architectures, AI-driven development paradigms, and open-source ML tooling."
+description = "Permanent topic-based knowledge library covering AI, hardware, mobility, engineering, security, science, open-source tooling, use cases, careers, and ambitious startups."
 src = "src"
 
 [build]
@@ -11,6 +11,7 @@ create-missing = false
 default-theme = "ayu"
 preferred-dark-theme = "ayu"
 site-url = "/research/"
+additional-css = ["theme/tiles.css"]
 
 [output.html.fold]
 enable = true
