@@ -29,7 +29,7 @@ Sub-topics are **not fixed**—they follow the themes in `01_index.md`:
 2. **Add** a new `NN_<subtopic>.md` when a durable theme appears in the macro trends and has at least 3 high-signal tiles.
 3. **Merge or rename** sub-topics if two pages heavily overlap or a page drops below 2 relevant tiles.
 4. Keep filenames zero-padded (`02_`, `03_`, …) in logical reading order.
-5. Keep `01_index.md` sub-topic links, `src/01_index.md`, and `src/SUMMARY.md` synchronized.
+5. Keep `01_index.md` sub-topic links and `src/01_index.md` synchronized (the VitePress sidebar updates automatically from `src/topics/`).
 
 ## 4. Add or Update Tile Cards
 
@@ -59,7 +59,7 @@ Rules for every tile:
 
 ```bash
 node validate.js --check-commit "feat(docs): update research topics and tiles"
-mdbook build --dest-dir /tmp/research
+npm run docs:build
 ```
 
 When online, also run:
@@ -68,4 +68,4 @@ When online, also run:
 node validate.js --check-links
 ```
 
-Do not commit if `validate.js` or `mdbook build` fails.
+Do not commit if `validate.js` or `npm run docs:build` fails.

@@ -10,8 +10,8 @@ Use this runbook whenever adding a new broad topic or splitting/merging dynamic 
 4. Add the link to:
    - `src/topics/<NN>_<topic>/01_index.md` under `## Sub-Topics`
    - `src/01_index.md` under that topic's entry
-   - `src/SUMMARY.md` nested under that topic
-5. Run `node validate.js` and `mdbook build --dest-dir /tmp/research`.
+   *(The VitePress sidebar updates automatically from `src/topics/`.)*
+5. Run `node validate.js` and `npm run docs:build`.
 
 ## Adding a New Broad Topic
 
@@ -24,12 +24,12 @@ Use this runbook whenever adding a new broad topic or splitting/merging dynamic 
    - `## General Summary` (one closing paragraph)
    - `## Sub-Topics` (bulleted links to `02_*.md` onward)
 3. Derive initial sub-topic pages (`02_<slug>.md`, …) directly from the topic summary and 5-year macro trends.
-4. Register the topic and its sub-topics in `src/01_index.md` and `src/SUMMARY.md`.
-5. Run `node validate.js` and `mdbook build --dest-dir /tmp/research`.
+4. Register the topic and its sub-topics in `src/01_index.md`.
+5. Run `node validate.js` and `npm run docs:build`.
 
 ## Merging or Retiring a Sub-Topic
 
 1. Move still-relevant `<article class="tile">` cards into the closest active sub-topic page.
 2. Delete the retired file.
-3. Update links in `01_index.md`, `src/01_index.md`, and `src/SUMMARY.md`.
-4. Run `node validate.js` and `mdbook build --dest-dir /tmp/research`.
+3. Update links in `01_index.md` and `src/01_index.md`.
+4. Run `node validate.js` and `npm run docs:build`.

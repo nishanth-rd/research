@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Maintain a permanent, minimalist, topic-based knowledge library published via mdBook at `https://nishanth-rd.github.io/research/`.
+Maintain a permanent, minimalist, topic-based knowledge library published via VitePress at `https://nishanth-rd.github.io/research/`.
 
 This repository is the source of truth for research scope, structure, and quality rules. Keep all documentation readable, modular, and usable by any AI assistant or agent platform.
 
@@ -17,13 +17,13 @@ This repository is the source of truth for research scope, structure, and qualit
 
 ## Repository Structure
 
-- `src/01_index.md` — Main Table of Contents only (links to broader topics and their current sub-topics).
-- `src/SUMMARY.md` — mdBook sidebar matching the numbered topics and sub-topics.
+- `src/01_index.md` — Main Table of Contents only (served as `/` via VitePress rewrite; links to all topics and current sub-topics).
+- `.vitepress/config.mts` — VitePress config that auto-generates the sidebar dynamically from `src/topics/`.
+- `.vitepress/theme/custom.css` — Single-column tile cards and keyword pill styling using VitePress theme variables.
 - `src/topics/<NN>_<topic>/` — Zero-padded broad topic folders (`01_` through `10_`, continuing sequentially).
   - `01_index.md` — **Mandatory.** Contains the broad topic summary, macro trends from the last 5 years, one general summary, and bulleted links to current sub-topic pages.
   - `02_<subtopic>.md`, `03_<subtopic>.md`, … — **Dynamic** sub-topic pages using tile-based cards.
-- `theme/tiles.css` — Responsive CSS grid and keyword pill styling for sub-topic tiles (works with mdBook's Ayu theme, zero JS required).
-- `validate.js` — Automated guardrails verifying naming, tile structure, URLs, paths, and `SUMMARY.md` coverage.
+- `validate.js` — Automated guardrails verifying naming, tile structure, URLs, paths, and Table of Contents coverage.
 
 ## Broad Topics Scope
 
@@ -58,7 +58,7 @@ This repository is the source of truth for research scope, structure, and qualit
 - **No personal paths or placeholders:** Never commit `/home/...`, `/Users/...`, `TODO`, `FIXME`, or synthetic URLs.
 - **Vendor-neutral commits:** Do not highlight company or university names in git commit messages.
 - **Timestamps:** Fetch UTC time via `node scripts/get_remote_time.js` when updating `Published:` in `src/01_index.md`. Only bump `Verified:` on pages actually audited during that run.
-- **Pre-commit check:** Always run `node validate.js` and `mdbook build --dest-dir /tmp/research` before committing.
+- **Pre-commit check:** Always run `node validate.js` and `npm run docs:build` before committing.
 
 ## Security & Portability
 

@@ -29,5 +29,5 @@ Review any reported errors:
 ## 4. Rebuild & Verify
 
 ```bash
-mdbook build --dest-dir /tmp/research
+npm run docs:build
 ```
