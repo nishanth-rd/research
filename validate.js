@@ -7,7 +7,7 @@
  * - Mandatory 01_index.md in every topic folder with summary, 5-year macro trends, and general summary
  * - Tile structure on dynamic sub-topic pages (title, keyword pills, 2–5 sentence summary, HTTPS link)
  * - Placeholder tokens, personal absolute paths, non-HTTPS URLs, synthetic arXiv links
- * - SUMMARY.md coverage for every file under src/topics/
+ * - Root Table of Contents (src/01_index.md) coverage for every file under src/topics/
  * - Published/Verified timestamp format & staleness warning (>30 days)
  * - Optional vendor-neutral commit message check (--check-commit "msg")
  * - Optional live link check (--check-links)
@@ -157,12 +157,9 @@ function main() {
   }
 
   const rootIndexPath = path.join(SRC_DIR, '01_index.md');
-  const summaryPath = path.join(SRC_DIR, 'SUMMARY.md');
   if (!fs.existsSync(rootIndexPath)) error('Missing src/01_index.md');
-  if (!fs.existsSync(summaryPath)) error('Missing src/SUMMARY.md');
 
   const rootIndex = fs.existsSync(rootIndexPath) ? fs.readFileSync(rootIndexPath, 'utf8') : '';
-  const summary = fs.existsSync(summaryPath) ? fs.readFileSync(summaryPath, 'utf8') : '';
 
   if (rootIndex) {
     checkTextHygiene(rootIndex, 'src/01_index.md');
@@ -213,8 +210,8 @@ function main() {
   }
 
   for (const rel of expectedSummaryPaths) {
-    if (!summary.includes(`(${rel})`)) {
-      error(`src/SUMMARY.md missing entry for ${rel}`);
+    if (!rootIndex.includes(`(${rel})`)) {
+      error(`src/01_index.md missing Table of Contents entry for ${rel}`);
     }
   }
 
