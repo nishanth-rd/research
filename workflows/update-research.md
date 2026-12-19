@@ -1,0 +1,71 @@
+# Workflow: Update Research Library
+
+Use this runbook when updating topics, refreshing 5-year macro trends, or adding new tiles.
+
+## 1. Sync UTC Timestamp (When Online)
+
+Run:
+
+```bash
+node scripts/get_remote_time.js
+```
+
+Use the returned UTC timestamp for `Published:` in `src/01_index.md`. Only update `Verified:` in a topic's `01_index.md` when you actually reviewed that topic's claims and links.
+
+## 2. Review Broad Topic First (`src/topics/<NN>_<topic>/01_index.md`)
+
+- Keep the **Topic Summary** to one short paragraph describing scope and purpose.
+- Update **Macro Trends (Last 5 Years)** as concise bullet points reflecting the rolling 5-year window.
+  - For **industry-based topics** (`02_edge-and-hardware`, `03_mobility-and-robotics`, `04_ai-engineering`, `07_open-source-ml-tools`, `08_production-use-cases`, `09_skills-and-careers`, `10_startups-and-frontier-bets`), include frontier labs and company developments alongside papers.
+  - For **`02_edge-and-hardware`**, explicitly cover (a) industry trends bringing genuinely new capabilities live and (b) major hardware engineering or manufacturing issues (thermals/overheating, power delivery, fab/packaging flaws, yield, memory/interconnect bottlenecks).
+- Keep **General Summary** to one closing paragraph summarizing where the field stands today.
+- Do not use tables unless strictly necessary.
+
+## 3. Re-evaluate Dynamic Sub-Topics
+
+Sub-topics are **not fixed**—they follow the themes in `01_index.md`:
+
+1. Compare the current `02_*.md`, `03_*.md`, … files against the updated Topic Summary and 5-year Macro Trends.
+2. **Add** a new `NN_<subtopic>.md` when a durable theme appears in the macro trends and has at least 3 high-signal tiles.
+3. **Merge or rename** sub-topics if two pages heavily overlap or a page drops below 2 relevant tiles.
+4. Keep filenames zero-padded (`02_`, `03_`, …) in logical reading order.
+5. Keep `01_index.md` sub-topic links, `src/01_index.md`, and `src/SUMMARY.md` synchronized.
+
+## 4. Add or Update Tile Cards
+
+On the matching sub-topic page, place each entry inside `<div class="tile-grid">`:
+
+```html
+<article class="tile">
+  <h3>Title of Paper, System, Tool, or Deployment</h3>
+  <div class="pills">
+    <span class="pill">Keyword 1</span>
+    <span class="pill">Keyword 2</span>
+    <span class="pill">Keyword 3</span>
+  </div>
+  <p>Two to five clear sentences explaining what it is, why it matters, and the key result or caveat. Keep jargon light and avoid duplicating links or bullet lists inside the tile.</p>
+  <a class="tile-link" href="https://example.org/primary-source">Read source →</a>
+</article>
+```
+
+Rules for every tile:
+
+- **2 to 5 sentences** in the `<p>` summary.
+- **3 to 5 keyword pills** (short, scannable phrases).
+- **One HTTPS link** at the end pointing to a primary source.
+- Check for duplicates by title and URL inside the topic before adding a new tile.
+
+## 5. Validate & Build
+
+```bash
+node validate.js --check-commit "feat(docs): update research topics and tiles"
+mdbook build --dest-dir /tmp/research
+```
+
+When online, also run:
+
+```bash
+node validate.js --check-links
+```
+
+Do not commit if `validate.js` or `mdbook build` fails.
