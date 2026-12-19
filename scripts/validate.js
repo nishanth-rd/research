@@ -15,9 +15,9 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { runLinkCheck, formatMarkdownReport } = require('./scripts/check_links');
+const { runLinkCheck, formatMarkdownReport } = require('./check_links');
 
-const ROOT_DIR = __dirname;
+const ROOT_DIR = path.resolve(__dirname, '..');
 const SRC_DIR = path.join(ROOT_DIR, 'src');
 const TOPICS_DIR = path.join(SRC_DIR, 'topics');
 const MAX_MD_LINES = 2000;

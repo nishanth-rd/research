@@ -5,8 +5,8 @@ Use this runbook for periodic audits and when investigating stale topics or brok
 ## 1. Run Guardrails & Live Link Check
 
 ```bash
-node validate.js
-node validate.js --check-links
+node scripts/validate.js
+node scripts/validate.js --check-links
 ```
 
 Review any reported errors:
@@ -25,9 +25,3 @@ Review any reported errors:
 
 - Only update `Verified: YYYY-MM-DD` inside `01_index.md` for topics you actually reviewed.
 - If content changed, run `node scripts/get_remote_time.js` and update `Published:` in `src/01_index.md`.
-
-## 4. Rebuild & Verify
-
-```bash
-npm run docs:build
-```
